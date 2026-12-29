@@ -1,0 +1,110 @@
+---
+title: "ScheduledTask"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/types.ts:304](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L304)
+
+Handle of a task registered with `bot.schedule`, `bot.every` or `bot.delay`.
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [core/types.ts:305](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L305)
+
+***
+
+### cron? {#cron}
+
+```ts
+readonly cron?: string;
+```
+
+Defined in: [core/types.ts:306](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L306)
+
+***
+
+### interval? {#interval}
+
+```ts
+readonly interval?: string | number;
+```
+
+Defined in: [core/types.ts:307](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L307)
+
+***
+
+### runAt? {#runat}
+
+```ts
+readonly runAt?: Date;
+```
+
+Defined in: [core/types.ts:308](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L308)
+
+***
+
+### nextRun {#nextrun}
+
+```ts
+readonly nextRun: Date | null;
+```
+
+Defined in: [core/types.ts:309](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L309)
+
+***
+
+### isRecurring {#isrecurring}
+
+```ts
+readonly isRecurring: boolean;
+```
+
+Defined in: [core/types.ts:310](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L310)
+
+***
+
+### durable? {#durable}
+
+```ts
+readonly durable?: boolean;
+```
+
+Defined in: [core/types.ts:316](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L316)
+
+`true` for a durable task (registered with [DurableTaskOptions](/api/core/interfaces/DurableTaskOptions)): its schedule
+lives in a `ScheduleStore`, and `cancel()` also deletes the stored row. Absent on
+in-memory tasks.
+
+***
+
+### timeZone? {#timezone}
+
+```ts
+readonly timeZone?: string;
+```
+
+Defined in: [core/types.ts:322](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L322)
+
+The IANA zone a cron task's fields are read in (`CronTaskOptions.timeZone`,
+`DurableTaskOptions.timeZone` or `SchedulerOptions.timeZone`). Absent when they are
+read in the process zone, and on interval and one-shot tasks.
+
+## Methods
+
+### cancel() {#cancel}
+
+```ts
+cancel(): void;
+```
+
+Defined in: [core/types.ts:323](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L323)
+
+#### Returns
+
+`void`

@@ -1,0 +1,52 @@
+---
+title: "FormContent"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [forms/types.ts:245](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L245)
+
+Outbound descriptor a native provider receives (OutboundContent kind `'form'`).
+
+## Properties
+
+### kind {#kind}
+
+```ts
+kind: "form";
+```
+
+Defined in: [forms/types.ts:246](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L246)
+
+***
+
+### form {#form}
+
+```ts
+form: FormDefinition;
+```
+
+Defined in: [forms/types.ts:247](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L247)
+
+***
+
+### token {#token}
+
+```ts
+token: string;
+```
+
+Defined in: [forms/types.ts:249](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L249)
+
+Opaque correlation token; the provider must echo it in the [FormReply](/api/core/interfaces/FormReply).
+
+***
+
+### nativeId? {#nativeid}
+
+```ts
+nativeId?: string;
+```
+
+Defined in: [forms/types.ts:251](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L251)
+
+See [FormStepOptions.nativeId](/api/core/interfaces/FormStepOptions#nativeid).

@@ -1,0 +1,18 @@
+---
+title: "InboxAppend"
+description: "Type alias exported by @botmesh/core/spi."
+---
+
+```ts
+type InboxAppend = Pick<InboxRecord, "id" | "partitionKey" | "kind" | "payload" | "receivedAt"> & object;
+```
+
+Defined in: [durability/types.ts:80](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L80)
+
+Fields the caller provides to [InboxJournal.append](/api/core/spi/interfaces/InboxJournal#append).
+
+## Type Declaration
+
+| Name | Type | Defined in |
+| ------ | ------ | ------ |
+| `idempotencyKey?` | `string` | [durability/types.ts:81](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L81) |

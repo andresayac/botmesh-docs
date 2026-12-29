@@ -1,0 +1,25 @@
+---
+title: "checkInboundContract()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function checkInboundContract(events, options?): InboundViolation[];
+```
+
+Defined in: [testing/inboundContract.ts:111](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/inboundContract.ts#L111)
+
+Check normalized events against the inbound shape contract (epoch-ms timestamps,
+message fields) and return every violation (empty array = conforming). Events without
+a timestamp (connection, reaction, group, …) are skipped but keep their index.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `events` | readonly [`InboundContractInput`](/api/core/testing/type-aliases/InboundContractInput)[] |
+| `options?` | [`InboundContractOptions`](/api/core/testing/interfaces/InboundContractOptions) |
+
+## Returns
+
+[`InboundViolation`](/api/core/testing/interfaces/InboundViolation)[]

@@ -1,0 +1,66 @@
+---
+title: "MemoryCoordinationHub"
+description: "Class exported by @botmesh/core/testing."
+---
+
+Defined in: [coordination/MemoryCoordinator.ts:112](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/MemoryCoordinator.ts#L112)
+
+Shared state of the replicas of one in-process cluster: pass the same hub to every
+[MemoryCoordinator](/api/core/testing/classes/MemoryCoordinator) that should coordinate with the others.
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new MemoryCoordinationHub(opts?): MemoryCoordinationHub;
+```
+
+Defined in: [coordination/MemoryCoordinator.ts:118](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/MemoryCoordinator.ts#L118)
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `opts?` | \{ `maxIdleKeys?`: `number`; \} | - |
+| `opts.maxIdleKeys?` | `number` | Idle chats kept (least recently used evicted first). Default `10_000`; `Infinity` keeps them all (the old behaviour). The chat being used is never evicted, so `0` keeps only the most recently used idle chat. |
+
+#### Returns
+
+`MemoryCoordinationHub`
+
+## Accessors
+
+### maxIdleKeys {#maxidlekeys}
+
+#### Get Signature
+
+```ts
+get maxIdleKeys(): number;
+```
+
+Defined in: [coordination/MemoryCoordinator.ts:127](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/MemoryCoordinator.ts#L127)
+
+Idle chats kept before the least recently used are evicted.
+
+##### Returns
+
+`number`
+
+***
+
+### size {#size}
+
+#### Get Signature
+
+```ts
+get size(): number;
+```
+
+Defined in: [coordination/MemoryCoordinator.ts:130](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/MemoryCoordinator.ts#L130)
+
+Chats the hub currently tracks (busy and idle).
+
+##### Returns
+
+`number`

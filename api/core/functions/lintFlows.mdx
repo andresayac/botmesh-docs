@@ -1,0 +1,29 @@
+---
+title: "lintFlows()"
+description: "Function exported by @botmesh/core."
+---
+
+```ts
+function lintFlows(source, options?): LintDiagnostic[];
+```
+
+Defined in: [flows/lint.ts:117](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/lint.ts#L117)
+
+Statically check a bot's flows (or a plain list of flows) and return
+structured diagnostics, most severe first (stable within a severity).
+
+Opaque code is never guessed at: async conversations, `.do()`/`then` actions,
+dynamic texts and predicate triggers are treated as "could do anything" —
+including `c.goto()` to any flow — so the linter only warns about what is
+certain from the declared structure. See [LintCode](/api/core/type-aliases/LintCode) for every check.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `source` | [`FlowSource`](/api/core/type-aliases/FlowSource) |
+| `options?` | [`LintOptions`](/api/core/interfaces/LintOptions) |
+
+## Returns
+
+[`LintDiagnostic`](/api/core/interfaces/LintDiagnostic)[]

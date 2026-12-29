@@ -1,0 +1,20 @@
+---
+title: "JsonValue"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type JsonValue = 
+  | null
+  | boolean
+  | number
+  | string
+  | JsonValue[]
+  | {
+[key: string]: JsonValue;
+};
+```
+
+Defined in: [core/json.ts:11](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/json.ts#L11)
+
+Any JSON value: what `JSON.stringify` / `JSON.parse` round-trip unchanged.

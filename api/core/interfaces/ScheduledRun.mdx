@@ -1,0 +1,82 @@
+---
+title: "ScheduledRun"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/types.ts:402](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L402)
+
+One occurrence of a durable task, passed to its handler.
+
+## Properties
+
+### taskId {#taskid}
+
+```ts
+taskId: string;
+```
+
+Defined in: [core/types.ts:404](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L404)
+
+The task's [DurableTaskOptions.id](/api/core/interfaces/DurableTaskOptions#id) (without the store namespace).
+
+***
+
+### scheduledAt {#scheduledat}
+
+```ts
+scheduledAt: Date;
+```
+
+Defined in: [core/types.ts:406](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L406)
+
+The slot this run covers (not the wall clock at which it started).
+
+***
+
+### occurrenceKey {#occurrencekey}
+
+```ts
+occurrenceKey: string;
+```
+
+Defined in: [core/types.ts:411](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L411)
+
+`${taskId}@${scheduledAt.toISOString()}`: stable per occurrence, so a run retried
+after a crash or a lost lease reuses it. Use it as an idempotency key.
+
+***
+
+### fencingToken {#fencingtoken}
+
+```ts
+fencingToken: number;
+```
+
+Defined in: [core/types.ts:416](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L416)
+
+Fencing token of this claim: strictly increasing per task id (also across deletes).
+Pass it downstream to reject stale writes. The runs of one catch-up share their claim.
+
+***
+
+### missed {#missed}
+
+```ts
+missed: boolean;
+```
+
+Defined in: [core/types.ts:418](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L418)
+
+`true` when the run comes from the `'run-once'`/`'catch-up'` missed-run policy.
+
+***
+
+### signal {#signal}
+
+```ts
+signal: AbortSignal;
+```
+
+Defined in: [core/types.ts:420](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L420)
+
+Aborted when the scheduler stops or the lease on this occurrence is lost.

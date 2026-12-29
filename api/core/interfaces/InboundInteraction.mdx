@@ -1,0 +1,171 @@
+---
+title: "InboundInteraction<TRaw>"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:300](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L300)
+
+A UI interaction that is NOT a free message: Telegram callback_query, Discord
+component click / slash command. `data` is the provider-defined id the bot set
+when building the control. `respondBy` is the ack deadline (Discord 3s /
+Telegram spinner). When the provider declares `capabilities.interactionsRequireAck`
+the core calls `acknowledgeInteraction` exactly once per interaction: with `text`
+from `ctx.acknowledge(text)`, otherwise deferred (`{ defer: true }`) before the
+handler's first send, shortly before `respondBy`, or when routing ends, whichever
+comes first. Without the capability the core acks only on `ctx.acknowledge()`.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-traw"></a> `TRaw` | `unknown` |
+
+## Properties
+
+### interactionId {#interactionid}
+
+```ts
+interactionId: string;
+```
+
+Defined in: [core/provider.ts:308](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L308)
+
+MUST be unique per logical interaction within its chat and stable across
+redelivery, or `''` when the transport cannot guarantee that. Never a
+per-user or per-control constant (sender id, payload): core dedupes on
+`chatId` + `interactionId`, so a reused id silently drops the user's next
+interaction. See the INBOUND ID CONTRACT on [IProvider](/api/core/interfaces/IProvider).
+
+***
+
+### ref {#ref}
+
+```ts
+ref: MessageRef;
+```
+
+Defined in: [core/provider.ts:309](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L309)
+
+***
+
+### chat {#chat}
+
+```ts
+chat: ChatInfo;
+```
+
+Defined in: [core/provider.ts:310](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L310)
+
+***
+
+### senderInfo {#senderinfo}
+
+```ts
+senderInfo: SenderInfo;
+```
+
+Defined in: [core/provider.ts:311](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L311)
+
+***
+
+### from {#from}
+
+```ts
+from: string;
+```
+
+Defined in: [core/provider.ts:312](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L312)
+
+***
+
+### sender {#sender}
+
+```ts
+sender: string;
+```
+
+Defined in: [core/provider.ts:313](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L313)
+
+***
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [core/provider.ts:314](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L314)
+
+***
+
+### senderId {#senderid}
+
+```ts
+senderId: string;
+```
+
+Defined in: [core/provider.ts:315](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L315)
+
+***
+
+### isGroup {#isgroup}
+
+```ts
+isGroup: boolean;
+```
+
+Defined in: [core/provider.ts:316](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L316)
+
+***
+
+### kind {#kind}
+
+```ts
+kind: "list" | "button" | "command" | "modal" | "autocomplete";
+```
+
+Defined in: [core/provider.ts:317](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L317)
+
+***
+
+### data {#data}
+
+```ts
+data: string;
+```
+
+Defined in: [core/provider.ts:318](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L318)
+
+***
+
+### respondBy? {#respondby}
+
+```ts
+respondBy?: number;
+```
+
+Defined in: [core/provider.ts:320](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L320)
+
+Epoch ms by which acknowledgeInteraction() must run, if the transport enforces one.
+
+***
+
+### timestamp {#timestamp}
+
+```ts
+timestamp: number;
+```
+
+Defined in: [core/provider.ts:322](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L322)
+
+When the interaction happened, in epoch milliseconds (see [InboundMessage.timestamp](/api/core/interfaces/InboundMessage#timestamp)).
+
+***
+
+### raw {#raw}
+
+```ts
+raw: TRaw;
+```
+
+Defined in: [core/provider.ts:323](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L323)

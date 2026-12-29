@@ -1,0 +1,46 @@
+---
+title: "IdentityContractError"
+description: "Class exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/identityContract.ts:131](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L131)
+
+Thrown by [assertStableIdentity](/api/core/testing/functions/assertStableIdentity); carries every violation found.
+
+## Extends
+
+- `Error`
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new IdentityContractError(violations): IdentityContractError;
+```
+
+Defined in: [testing/identityContract.ts:133](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L133)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `violations` | [`IdentityViolation`](/api/core/testing/interfaces/IdentityViolation)[] |
+
+#### Returns
+
+`IdentityContractError`
+
+#### Overrides
+
+`Error.constructor`
+
+## Properties
+
+### violations {#violations}
+
+```ts
+readonly violations: IdentityViolation[];
+```
+
+Defined in: [testing/identityContract.ts:132](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L132)

@@ -1,0 +1,48 @@
+---
+title: "RecipientUnreachableError"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:824](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L824)
+
+Recipient can't be initiated / permanently unreachable (Telegram 403). The chat is on
+[RecipientUnreachableError.chatId](#chatid); the default message leaves it out (it ends up in logs).
+
+## Extends
+
+- [`ProviderError`](/api/core/classes/ProviderError)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new RecipientUnreachableError(chatId, message?): RecipientUnreachableError;
+```
+
+Defined in: [core/provider.ts:825](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L825)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `message?` | `string` |
+
+#### Returns
+
+`RecipientUnreachableError`
+
+#### Overrides
+
+[`ProviderError`](/api/core/classes/ProviderError).[`constructor`](/api/core/classes/ProviderError#constructor)
+
+## Properties
+
+### chatId {#chatid}
+
+```ts
+readonly chatId: string;
+```
+
+Defined in: [core/provider.ts:825](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L825)

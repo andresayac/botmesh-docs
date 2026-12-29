@@ -1,0 +1,23 @@
+---
+title: "HookEvent"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type HookEvent = 
+  | "message"
+  | "send"
+  | "connection"
+  | "group"
+  | "call"
+  | "presence"
+  | "reaction"
+  | "poll"
+  | "status"
+  | "message-deleted"
+  | string & object;
+```
+
+Defined in: [core/types.ts:94](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L94)
+
+Events hooks attach to with `bot.before`, `bot.after` and `bot.onError`. Custom names are allowed.

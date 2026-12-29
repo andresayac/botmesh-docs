@@ -1,0 +1,58 @@
+---
+title: "Leadership"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [coordination/types.ts:125](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L125)
+
+A renewed lease on a named singleton (see [Coordinator.lead](/api/core/interfaces/Coordinator#lead)).
+
+## Properties
+
+### name {#name}
+
+```ts
+readonly name: string;
+```
+
+Defined in: [coordination/types.ts:126](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L126)
+
+***
+
+### fence {#fence}
+
+```ts
+readonly fence: number;
+```
+
+Defined in: [coordination/types.ts:128](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L128)
+
+Term number: strictly increasing every time the leadership changes hands.
+
+***
+
+### signal {#signal}
+
+```ts
+readonly signal: AbortSignal;
+```
+
+Defined in: [coordination/types.ts:130](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L130)
+
+Aborts once the leadership is lost (expired, coordinator unreachable, stopped).
+
+## Methods
+
+### release() {#release}
+
+```ts
+release(): Promise<void>;
+```
+
+Defined in: [coordination/types.ts:132](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L132)
+
+Step down (idempotent).
+
+#### Returns
+
+`Promise`\<`void`\>

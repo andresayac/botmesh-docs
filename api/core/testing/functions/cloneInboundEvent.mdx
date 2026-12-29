@@ -1,0 +1,23 @@
+---
+title: "cloneInboundEvent()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function cloneInboundEvent(event): InboundEvent;
+```
+
+Defined in: [testing/chaos.ts:822](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L822)
+
+Structural copy of a normalized inbound event (fresh `ref`/`chat`/`senderInfo`
+objects; `raw` and `media` shared) — what a re-parsed webhook body looks like.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `event` | [`InboundEvent`](/api/core/type-aliases/InboundEvent) |
+
+## Returns
+
+[`InboundEvent`](/api/core/type-aliases/InboundEvent)

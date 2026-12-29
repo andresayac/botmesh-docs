@@ -1,0 +1,22 @@
+---
+title: "ChaosErrorFactory"
+description: "Type alias exported by @botmesh/core/testing."
+---
+
+```ts
+type ChaosErrorFactory = (attempt) => Error;
+```
+
+Defined in: [testing/chaos.ts:189](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L189)
+
+Custom failure: build any error (ideally a `ProviderError` subclass) for an attempt.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `attempt` | [`ChaosSendAttempt`](/api/core/testing/interfaces/ChaosSendAttempt) |
+
+## Returns
+
+`Error`

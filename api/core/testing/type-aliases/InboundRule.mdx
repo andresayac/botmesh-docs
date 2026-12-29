@@ -1,0 +1,19 @@
+---
+title: "InboundRule"
+description: "Type alias exported by @botmesh/core/testing."
+---
+
+```ts
+type InboundRule = 
+  | "timestamp-missing"
+  | "timestamp-unit"
+  | "timestamp-future"
+  | "respond-by"
+  | "body"
+  | "mentions"
+  | "message-type";
+```
+
+Defined in: [testing/inboundContract.ts:58](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/inboundContract.ts#L58)
+
+Machine-readable rule ids reported in [InboundViolation.rule](/api/core/testing/interfaces/InboundViolation#rule).

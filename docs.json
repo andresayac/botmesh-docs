@@ -1,0 +1,1564 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "botmesh",
+  "description": "A transport-agnostic TypeScript framework for messaging bots: WhatsApp (Baileys or the Cloud API), Telegram, Discord and more behind one IProvider.",
+  "colors": {
+    "primary": "#3451B2",
+    "light": "#A8B1FF",
+    "dark": "#3451B2"
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "favicon": "/favicon.svg",
+  "icons": {
+    "library": "lucide"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "npm",
+        "href": "https://www.npmjs.com/package/@botmesh/core"
+      }
+    ],
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/andresayac/botmesh"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/andresayac/botmesh"
+    },
+    "links": [
+      {
+        "header": "Project",
+        "items": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/andresayac/botmesh"
+          },
+          {
+            "label": "npm",
+            "href": "https://www.npmjs.com/package/@botmesh/core"
+          },
+          {
+            "label": "MIT License",
+            "href": "https://github.com/andresayac/botmesh/blob/main/LICENSE"
+          },
+          {
+            "label": "Changelog",
+            "href": "https://github.com/andresayac/botmesh/blob/main/CHANGELOG.md"
+          }
+        ]
+      }
+    ]
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
+  },
+  "search": {
+    "prompt": "Search the botmesh docs…"
+  },
+  "seo": {
+    "indexing": "navigable"
+  },
+  "redirects": [
+    {
+      "source": "/es/guide/inicio",
+      "destination": "/es/guide/getting-started"
+    },
+    {
+      "source": "/es/guide/primer-bot",
+      "destination": "/es/guide/first-bot"
+    },
+    {
+      "source": "/es/guide/simulador",
+      "destination": "/es/guide/dev-simulator"
+    },
+    {
+      "source": "/es/guide/conceptos",
+      "destination": "/es/guide/concepts"
+    },
+    {
+      "source": "/es/guide/mensajes",
+      "destination": "/es/guide/messages"
+    },
+    {
+      "source": "/es/guide/flujos",
+      "destination": "/es/guide/flows"
+    },
+    {
+      "source": "/es/guide/formularios",
+      "destination": "/es/guide/forms"
+    },
+    {
+      "source": "/es/guide/mensajes-proactivos",
+      "destination": "/es/guide/proactive-messages"
+    },
+    {
+      "source": "/es/guide/integraciones",
+      "destination": "/es/guide/integrations"
+    },
+    {
+      "source": "/es/guide/canales",
+      "destination": "/es/guide/channels"
+    },
+    {
+      "source": "/es/guide/ventana-24h",
+      "destination": "/es/guide/session-window"
+    },
+    {
+      "source": "/es/guide/servidor",
+      "destination": "/es/guide/server"
+    },
+    {
+      "source": "/es/guide/ai-herramientas",
+      "destination": "/es/guide/ai-tools"
+    },
+    {
+      "source": "/es/guide/ai-memoria-rag",
+      "destination": "/es/guide/ai-memory-rag"
+    },
+    {
+      "source": "/es/guide/voz",
+      "destination": "/es/guide/voice"
+    },
+    {
+      "source": "/es/guide/datos-usuario",
+      "destination": "/es/guide/user-data"
+    },
+    {
+      "source": "/es/guide/produccion",
+      "destination": "/es/guide/production"
+    },
+    {
+      "source": "/es/guide/seguridad",
+      "destination": "/es/guide/security"
+    },
+    {
+      "source": "/es/guide/privacidad",
+      "destination": "/es/guide/privacy"
+    },
+    {
+      "source": "/es/guide/trazas",
+      "destination": "/es/guide/tracing"
+    },
+    {
+      "source": "/es/guide/durabilidad",
+      "destination": "/es/guide/durability"
+    },
+    {
+      "source": "/es/guide/transcripciones",
+      "destination": "/es/guide/golden-transcripts"
+    },
+    {
+      "source": "/es/guide/inspeccion-flujos",
+      "destination": "/es/guide/flow-tools"
+    },
+    {
+      "source": "/es/guide/configuracion",
+      "destination": "/es/guide/configuration"
+    },
+    {
+      "source": "/es/guide/paquetes",
+      "destination": "/es/guide/packages"
+    },
+    {
+      "source": "/es/guide/arquitectura",
+      "destination": "/es/guide/architecture"
+    },
+    {
+      "source": "/es/guide/modelo-amenazas",
+      "destination": "/es/guide/threat-model"
+    },
+    {
+      "source": "/es/guide/solucion-problemas",
+      "destination": "/es/guide/troubleshooting"
+    },
+    {
+      "source": "/es/guide/migracion-estable",
+      "destination": "/es/guide/stable-migration"
+    },
+    {
+      "source": "/es/guide/migracion",
+      "destination": "/es/guide/migration"
+    },
+    {
+      "source": "/es/guide/migracion-2",
+      "destination": "/es/guide/migration-2"
+    },
+    {
+      "source": "/es/guide/actualizar-canales-plugins",
+      "destination": "/es/guide/upgrade-channels-plugins"
+    },
+    {
+      "source": "/es/guide/migracion-v1",
+      "destination": "/es/guide/migration-v1"
+    },
+    {
+      "source": "/es/ejemplos/index",
+      "destination": "/es/examples/index"
+    },
+    {
+      "source": "/es/ejemplos/bot-saludo",
+      "destination": "/es/examples/greeting-bot"
+    },
+    {
+      "source": "/es/ejemplos/bot-faq",
+      "destination": "/es/examples/faq-bot"
+    },
+    {
+      "source": "/es/ejemplos/mensajes",
+      "destination": "/es/examples/messages"
+    },
+    {
+      "source": "/es/ejemplos/bot-menu",
+      "destination": "/es/examples/menu-bot"
+    },
+    {
+      "source": "/es/ejemplos/bot-encuesta",
+      "destination": "/es/examples/poll-bot"
+    },
+    {
+      "source": "/es/ejemplos/media",
+      "destination": "/es/examples/media"
+    },
+    {
+      "source": "/es/ejemplos/recordatorios",
+      "destination": "/es/examples/reminders"
+    },
+    {
+      "source": "/es/ejemplos/flujo-registro",
+      "destination": "/es/examples/registration-flow"
+    },
+    {
+      "source": "/es/ejemplos/flujo-compra",
+      "destination": "/es/examples/shopping-flow"
+    },
+    {
+      "source": "/es/ejemplos/flujo-soporte",
+      "destination": "/es/examples/support-flow"
+    },
+    {
+      "source": "/es/ejemplos/rate-limiter",
+      "destination": "/es/examples/rate-limiter"
+    },
+    {
+      "source": "/es/ejemplos/reserva-citas",
+      "destination": "/es/examples/appointment-booking"
+    },
+    {
+      "source": "/es/ejemplos/seguimiento-pedidos",
+      "destination": "/es/examples/order-tracking"
+    },
+    {
+      "source": "/es/ejemplos/handoff-humano",
+      "destination": "/es/examples/human-handoff"
+    },
+    {
+      "source": "/es/ejemplos/multi-idioma",
+      "destination": "/es/examples/multi-language"
+    },
+    {
+      "source": "/es/ejemplos/bot-de-grupo",
+      "destination": "/es/examples/group-bot"
+    },
+    {
+      "source": "/es/ejemplos/whatsapp-y-telegram",
+      "destination": "/es/examples/whatsapp-and-telegram"
+    },
+    {
+      "source": "/es/ejemplos/ia-faq",
+      "destination": "/es/examples/ai-faq"
+    },
+    {
+      "source": "/es/ejemplos/ia-herramientas-citas",
+      "destination": "/es/examples/ai-tools-booking"
+    },
+    {
+      "source": "/es/ejemplos/ia-rag",
+      "destination": "/es/examples/ai-rag"
+    },
+    {
+      "source": "/es/ejemplos/ia-streaming",
+      "destination": "/es/examples/ai-streaming"
+    },
+    {
+      "source": "/es/ejemplos/ia-enrutador",
+      "destination": "/es/examples/ai-router"
+    },
+    {
+      "source": "/es/ejemplos/ia-escalado-humano",
+      "destination": "/es/examples/ai-handoff"
+    },
+    {
+      "source": "/es/ejemplos/webhook-cloud-api",
+      "destination": "/es/examples/cloud-api-webhook"
+    },
+    {
+      "source": "/es/ejemplos/bot-produccion",
+      "destination": "/es/examples/production-bot"
+    },
+    {
+      "source": "/es/ejemplos/resumen-diario",
+      "destination": "/es/examples/daily-digest"
+    },
+    {
+      "source": "/es/ejemplos/probar-tu-bot",
+      "destination": "/es/examples/testing-your-bot"
+    },
+    {
+      "source": "/es/ejemplos/plugin-faq",
+      "destination": "/es/examples/faq-plugin"
+    },
+    {
+      "source": "/guide/di",
+      "destination": "/guide/plugins"
+    },
+    {
+      "source": "/es/guide/di",
+      "destination": "/es/guide/plugins"
+    }
+  ],
+  "navigation": {
+    "languages": [
+      {
+        "language": "en",
+        "default": true,
+        "tabs": [
+          {
+            "tab": "Guide",
+            "icon": "book-open",
+            "groups": [
+              {
+                "group": "Get started",
+                "pages": [
+                  "index",
+                  "guide/getting-started",
+                  "guide/first-bot",
+                  "guide/dev-simulator",
+                  "guide/concepts"
+                ]
+              },
+              {
+                "group": "Build bots",
+                "pages": [
+                  "guide/messages",
+                  "guide/flows",
+                  "guide/triggers",
+                  "guide/forms",
+                  "guide/proactive-messages",
+                  "guide/i18n",
+                  "guide/handoff",
+                  "guide/hooks",
+                  "guide/plugins",
+                  "guide/integrations"
+                ]
+              },
+              {
+                "group": "Channels",
+                "pages": [
+                  "guide/channels",
+                  "guide/baileys",
+                  "guide/rate-limiting",
+                  "guide/sub-apis",
+                  "guide/whatsapp-cloud-api",
+                  "guide/session-window",
+                  "guide/evolution",
+                  "guide/wppconnect",
+                  "guide/twilio",
+                  "guide/gupshup",
+                  "guide/gohighlevel",
+                  "guide/messenger",
+                  "guide/instagram",
+                  "guide/telegram",
+                  "guide/discord",
+                  "guide/email",
+                  "guide/server",
+                  {
+                    "group": "Experimental",
+                    "pages": [
+                      "guide/tiktok"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "AI",
+                "pages": [
+                  "guide/ai",
+                  "guide/ai-tools",
+                  "guide/ai-memory-rag",
+                  "guide/streaming",
+                  "guide/voice"
+                ]
+              },
+              {
+                "group": "Data and state",
+                "pages": [
+                  "guide/store",
+                  "guide/user-data"
+                ]
+              },
+              {
+                "group": "Production",
+                "pages": [
+                  "guide/production",
+                  "guide/deploy",
+                  "guide/security",
+                  "guide/privacy",
+                  "guide/operations",
+                  "guide/tracing",
+                  "guide/durability",
+                  "guide/scheduler",
+                  "guide/replicas",
+                  "guide/redis-cluster",
+                  {
+                    "group": "Experimental",
+                    "pages": [
+                      "guide/control-plane"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Testing and tools",
+                "pages": [
+                  "guide/testing",
+                  "guide/golden-transcripts",
+                  "guide/flow-tools",
+                  "guide/eslint",
+                  "guide/flow-schema",
+                  "guide/mcp",
+                  {
+                    "group": "Experimental",
+                    "pages": [
+                      "guide/sandbox"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Reference",
+                "pages": [
+                  "guide/configuration",
+                  "guide/packages",
+                  "guide/architecture",
+                  "guide/threat-model",
+                  "guide/troubleshooting",
+                  "guide/faq"
+                ]
+              },
+              {
+                "group": "Upgrading",
+                "pages": [
+                  "guide/stable-migration",
+                  "guide/migration",
+                  "guide/migration-2",
+                  "guide/upgrade-channels-plugins",
+                  "guide/migration-v1"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Examples",
+            "icon": "chef-hat",
+            "groups": [
+              {
+                "group": "Overview",
+                "pages": [
+                  "examples/index"
+                ]
+              },
+              {
+                "group": "Beginner",
+                "pages": [
+                  "examples/greeting-bot",
+                  "examples/faq-bot",
+                  "examples/messages",
+                  "examples/menu-bot",
+                  "examples/poll-bot",
+                  "examples/media",
+                  "examples/reminders",
+                  "examples/registration-flow"
+                ]
+              },
+              {
+                "group": "Intermediate",
+                "pages": [
+                  "examples/shopping-flow",
+                  "examples/support-flow",
+                  "examples/rate-limiter",
+                  "examples/appointment-booking",
+                  "examples/order-tracking",
+                  "examples/human-handoff",
+                  "examples/multi-language",
+                  "examples/group-bot",
+                  "examples/whatsapp-and-telegram"
+                ]
+              },
+              {
+                "group": "AI",
+                "pages": [
+                  "examples/ai-faq",
+                  "examples/ai-tools-booking",
+                  "examples/ai-rag",
+                  "examples/ai-streaming",
+                  "examples/ai-router",
+                  "examples/ai-handoff"
+                ]
+              },
+              {
+                "group": "Advanced",
+                "pages": [
+                  "examples/cloud-api-webhook",
+                  "examples/production-bot",
+                  "examples/daily-digest",
+                  "examples/testing-your-bot",
+                  "examples/faq-plugin"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "API reference",
+            "icon": "code",
+            "groups": [
+              {
+                "group": "@botmesh/core",
+                "pages": [
+                  "api/core/index",
+                  {
+                    "group": "Bot",
+                    "pages": [
+                      "api/core/type-aliases/MessageHandler",
+                      "api/core/type-aliases/CommandHandler",
+                      "api/core/interfaces/BotEvents",
+                      "api/core/interfaces/BotStoppingEvent",
+                      "api/core/type-aliases/BotEventArgs",
+                      "api/core/interfaces/StopOptions",
+                      "api/core/interfaces/ConversationTarget",
+                      "api/core/classes/Bot",
+                      "api/core/interfaces/InboundDedupeOptions",
+                      "api/core/interfaces/EchoFilterOptions",
+                      "api/core/interfaces/IdleEvent",
+                      "api/core/type-aliases/IdleHandler",
+                      "api/core/interfaces/LoggerLike",
+                      "api/core/interfaces/RateLimitRetryOptions",
+                      "api/core/interfaces/BotConfig",
+                      "api/core/interfaces/SubjectDataOptions",
+                      "api/core/interfaces/SubjectDataExport",
+                      "api/core/interfaces/SubjectDataFailure",
+                      "api/core/interfaces/SubjectDeletionResult",
+                      "api/core/type-aliases/Config",
+                      "api/core/functions/validateConfig"
+                    ]
+                  },
+                  {
+                    "group": "Messages & context",
+                    "pages": [
+                      "api/core/interfaces/LoadMediaOptions",
+                      "api/core/functions/loadMediaOf",
+                      "api/core/interfaces/SerializedMediaRef",
+                      "api/core/type-aliases/MediaUnavailableReason",
+                      "api/core/interfaces/TypingConfig",
+                      "api/core/interfaces/ReplyOptions",
+                      "api/core/type-aliases/MessagingSupport",
+                      "api/core/type-aliases/MessagingFeature",
+                      "api/core/interfaces/EditOptions",
+                      "api/core/interfaces/EditResult",
+                      "api/core/classes/PacedSendCancelled",
+                      "api/core/interfaces/MediaPayload",
+                      "api/core/type-aliases/MediaSource",
+                      "api/core/interfaces/Button",
+                      "api/core/interfaces/ListSection",
+                      "api/core/interfaces/SendOptions",
+                      "api/core/type-aliases/OutboundContent",
+                      "api/core/interfaces/SendResult",
+                      "api/core/type-aliases/TextFormat",
+                      "api/core/interfaces/DraftOptions",
+                      "api/core/interfaces/DefaultTools",
+                      "api/core/interfaces/MessageContext",
+                      "api/core/interfaces/SentMessage",
+                      "api/core/interfaces/ContextI18n",
+                      "api/core/interfaces/SplitTextOptions",
+                      "api/core/functions/splitMessage",
+                      "api/core/functions/streamText",
+                      "api/core/type-aliases/StreamSource",
+                      "api/core/type-aliases/StreamStrategy",
+                      "api/core/interfaces/StreamOptions",
+                      "api/core/interfaces/StreamResult",
+                      "api/core/interfaces/StreamTarget"
+                    ]
+                  },
+                  {
+                    "group": "Triggers",
+                    "pages": [
+                      "api/core/type-aliases/RegisteredFlowInfo",
+                      "api/core/interfaces/FlowTriggerTarget",
+                      "api/core/interfaces/FlowTriggerOptions",
+                      "api/core/interfaces/TypeTrigger",
+                      "api/core/interfaces/WelcomeTrigger",
+                      "api/core/functions/isTypeTrigger",
+                      "api/core/functions/isWelcomeTrigger",
+                      "api/core/functions/typeTrigger",
+                      "api/core/variables/WELCOME",
+                      "api/core/variables/MEDIA",
+                      "api/core/variables/IMAGE",
+                      "api/core/variables/VIDEO",
+                      "api/core/variables/AUDIO",
+                      "api/core/variables/VOICE_NOTE",
+                      "api/core/variables/DOCUMENT",
+                      "api/core/variables/STICKER",
+                      "api/core/variables/LOCATION",
+                      "api/core/variables/CONTACT",
+                      "api/core/variables/POLL",
+                      "api/core/variables/CALL",
+                      "api/core/type-aliases/MatchStrategy",
+                      "api/core/type-aliases/TriggerScope",
+                      "api/core/interfaces/TriggerObject",
+                      "api/core/type-aliases/Trigger"
+                    ]
+                  },
+                  {
+                    "group": "Flows",
+                    "pages": [
+                      "api/core/type-aliases/EmptyFlowState",
+                      "api/core/type-aliases/FlowControls",
+                      "api/core/type-aliases/FlowStateWith",
+                      "api/core/type-aliases/FlowStateMerge",
+                      "api/core/type-aliases/FlowStateOf",
+                      "api/core/type-aliases/DynamicText",
+                      "api/core/type-aliases/FlowAction",
+                      "api/core/type-aliases/FlowGuard",
+                      "api/core/type-aliases/FlowDelay",
+                      "api/core/interfaces/SayStepOptions",
+                      "api/core/interfaces/AskStepOptions",
+                      "api/core/interfaces/ChooseStepOptions",
+                      "api/core/type-aliases/GuardFailure",
+                      "api/core/type-aliases/ChooseOption",
+                      "api/core/type-aliases/CompiledAskOptions",
+                      "api/core/interfaces/CompiledChooseOption",
+                      "api/core/type-aliases/CompiledStep",
+                      "api/core/interfaces/CompiledFlow",
+                      "api/core/functions/isCompiledFlow",
+                      "api/core/functions/flow",
+                      "api/core/variables/addKeyword",
+                      "api/core/classes/FlowBuilder",
+                      "api/core/variables/FLOW_MEDIA_KINDS",
+                      "api/core/type-aliases/FlowMediaKind",
+                      "api/core/type-aliases/FlowFileMediaKind",
+                      "api/core/interfaces/FlowLocation",
+                      "api/core/interfaces/FlowMediaOptions",
+                      "api/core/type-aliases/DynamicMediaSource",
+                      "api/core/type-aliases/FlowMediaSource",
+                      "api/core/functions/isFlowMediaKind",
+                      "api/core/interfaces/SchemaIssueLike",
+                      "api/core/type-aliases/SchemaParseResult",
+                      "api/core/interfaces/SchemaLike",
+                      "api/core/type-aliases/InferSchema"
+                    ]
+                  },
+                  {
+                    "group": "Conversations",
+                    "pages": [
+                      "api/core/interfaces/RuntimeMessage",
+                      "api/core/type-aliases/WaitAccepts",
+                      "api/core/interfaces/ResolvedWaitOptions",
+                      "api/core/interfaces/ConversationControlsBase",
+                      "api/core/type-aliases/ConversationFn",
+                      "api/core/interfaces/ConversationRegistration",
+                      "api/core/type-aliases/ConversationOutcome",
+                      "api/core/interfaces/EnterOptions",
+                      "api/core/interfaces/ConversationStartInfo",
+                      "api/core/interfaces/ConversationEndInfo",
+                      "api/core/interfaces/ConversationObserver",
+                      "api/core/interfaces/ConversationSnapshot",
+                      "api/core/type-aliases/SchemaWaitOptions",
+                      "api/core/type-aliases/WaitMediaType",
+                      "api/core/interfaces/ConversationControls",
+                      "api/core/classes/ConversationTimeout",
+                      "api/core/classes/ConversationCancelled",
+                      "api/core/classes/RetriesExceeded",
+                      "api/core/classes/ConversationEnded",
+                      "api/core/classes/ConversationGoto",
+                      "api/core/type-aliases/ConversationHandler",
+                      "api/core/type-aliases/IdleCallback",
+                      "api/core/classes/ConversationRetry",
+                      "api/core/interfaces/WaitOptions"
+                    ]
+                  },
+                  {
+                    "group": "Forms",
+                    "pages": [
+                      "api/core/type-aliases/FormFieldType",
+                      "api/core/type-aliases/FormOptions",
+                      "api/core/interfaces/FormFieldBase",
+                      "api/core/interfaces/TextFormField",
+                      "api/core/interfaces/NumberFormField",
+                      "api/core/interfaces/EmailFormField",
+                      "api/core/interfaces/DateFormField",
+                      "api/core/interfaces/SelectFormField",
+                      "api/core/interfaces/MultiSelectFormField",
+                      "api/core/interfaces/OptInFormField",
+                      "api/core/type-aliases/FormField",
+                      "api/core/interfaces/FormDefinition",
+                      "api/core/type-aliases/FormValue",
+                      "api/core/type-aliases/FormValues",
+                      "api/core/interfaces/FormReply",
+                      "api/core/type-aliases/FormMode",
+                      "api/core/interfaces/FormStepOptions",
+                      "api/core/interfaces/FormContent"
+                    ]
+                  },
+                  {
+                    "group": "Hooks & plugins",
+                    "pages": [
+                      "api/core/interfaces/SubjectDataHandler",
+                      "api/core/type-aliases/HookEvent",
+                      "api/core/type-aliases/HookPhase",
+                      "api/core/type-aliases/HookHandler",
+                      "api/core/type-aliases/HookErrorHandler",
+                      "api/core/interfaces/SendHookContext",
+                      "api/core/interfaces/HookContextMap",
+                      "api/core/type-aliases/HookContextOf",
+                      "api/core/type-aliases/HookBeforeContext",
+                      "api/core/type-aliases/AnyHookHandler",
+                      "api/core/interfaces/HookRegistration",
+                      "api/core/interfaces/PluginContext",
+                      "api/core/interfaces/PluginSpec",
+                      "api/core/type-aliases/SyncInstallError",
+                      "api/core/type-aliases/Plugin",
+                      "api/core/functions/definePlugin",
+                      "api/core/functions/isPlugin",
+                      "api/core/interfaces/SlashCommandsConfig",
+                      "api/core/variables/slashCommandsPlugin"
+                    ]
+                  },
+                  {
+                    "group": "Handoff & access lists",
+                    "pages": [
+                      "api/core/type-aliases/AccessListName",
+                      "api/core/type-aliases/AccessListAction",
+                      "api/core/interfaces/AccessListChange",
+                      "api/core/interfaces/AccessListSnapshot",
+                      "api/core/interfaces/WhitelistSnapshot",
+                      "api/core/interfaces/AccessListsSnapshot",
+                      "api/core/type-aliases/AccessDecision",
+                      "api/core/classes/AccessList",
+                      "api/core/classes/Whitelist",
+                      "api/core/interfaces/HandoffConfig",
+                      "api/core/interfaces/HandoffOptions",
+                      "api/core/interfaces/ResumeOptions",
+                      "api/core/interfaces/StoredHandoff",
+                      "api/core/interfaces/HandoffState",
+                      "api/core/type-aliases/HandoffEvent",
+                      "api/core/interfaces/ResumeEvent"
+                    ]
+                  },
+                  {
+                    "group": "i18n",
+                    "pages": [
+                      "api/core/variables/CORE_MESSAGES",
+                      "api/core/type-aliases/CoreMessageKey",
+                      "api/core/variables/BUILTIN_LOCALES",
+                      "api/core/type-aliases/PluralCategory",
+                      "api/core/interfaces/PluralForms",
+                      "api/core/interfaces/LocaleMessages",
+                      "api/core/type-aliases/TranslateParams",
+                      "api/core/type-aliases/Translate",
+                      "api/core/type-aliases/LanguageDetector",
+                      "api/core/type-aliases/LangSource",
+                      "api/core/interfaces/I18nConfig"
+                    ]
+                  },
+                  {
+                    "group": "Store",
+                    "pages": [
+                      "api/core/interfaces/StoredMessage",
+                      "api/core/interfaces/AIMessage",
+                      "api/core/interfaces/StoredChat",
+                      "api/core/interfaces/StoredContact",
+                      "api/core/interfaces/FlowCheckpoint",
+                      "api/core/interfaces/StoreListOptions",
+                      "api/core/interfaces/IStore",
+                      "api/core/type-aliases/StoreKind",
+                      "api/core/interfaces/BuiltinStoreConfig",
+                      "api/core/interfaces/MemoryStoreLogger",
+                      "api/core/interfaces/MemoryStoreOptions",
+                      "api/core/classes/MemoryStore",
+                      "api/core/interfaces/StoreNamespace",
+                      "api/core/classes/NamespacedStore"
+                    ]
+                  },
+                  {
+                    "group": "User data",
+                    "pages": [
+                      "api/core/functions/userOf",
+                      "api/core/type-aliases/UserDataErrorCode",
+                      "api/core/interfaces/UserSetOptions",
+                      "api/core/interfaces/UserData"
+                    ]
+                  },
+                  {
+                    "group": "Scheduler",
+                    "pages": [
+                      "api/core/interfaces/ScheduledTask",
+                      "api/core/interfaces/CronTaskOptions",
+                      "api/core/type-aliases/MissedRunPolicy",
+                      "api/core/interfaces/DurableTaskOptions",
+                      "api/core/interfaces/ScheduledRun",
+                      "api/core/type-aliases/DurableTaskHandler",
+                      "api/core/interfaces/ScheduleStore",
+                      "api/core/interfaces/SchedulerOptions"
+                    ]
+                  },
+                  {
+                    "group": "Operations",
+                    "pages": [
+                      "api/core/interfaces/BroadcastProgress",
+                      "api/core/interfaces/BroadcastOptions",
+                      "api/core/interfaces/BroadcastFailure",
+                      "api/core/interfaces/BroadcastResult",
+                      "api/core/interfaces/ConversationCounters",
+                      "api/core/interfaces/BotMetricsSnapshot",
+                      "api/core/interfaces/ConversationStartedEvent",
+                      "api/core/interfaces/ConversationEndedEvent",
+                      "api/core/interfaces/PrometheusOptions",
+                      "api/core/variables/PROMETHEUS_CONTENT_TYPE",
+                      "api/core/functions/toPrometheus",
+                      "api/core/interfaces/StopOnSignalsOptions",
+                      "api/core/functions/stopOnSignals",
+                      "api/core/interfaces/TriggerOptions",
+                      "api/core/type-aliases/TriggerSkipReason",
+                      "api/core/interfaces/TriggerResult",
+                      "api/core/interfaces/TriggerRaw"
+                    ]
+                  },
+                  {
+                    "group": "Errors",
+                    "pages": [
+                      "api/core/classes/ConversationError",
+                      "api/core/classes/ConcurrentWaitError",
+                      "api/core/classes/RetryUnavailableError",
+                      "api/core/classes/ProviderNotLeaderError",
+                      "api/core/classes/LeaseLostError",
+                      "api/core/classes/CoordinationUnavailableError",
+                      "api/core/classes/BotNotRunningError",
+                      "api/core/classes/InvalidProviderEventError",
+                      "api/core/classes/MediaUnavailableError",
+                      "api/core/classes/ProviderError",
+                      "api/core/classes/UnsupportedContentError",
+                      "api/core/classes/RateLimitedError",
+                      "api/core/classes/RecipientUnreachableError",
+                      "api/core/classes/PayloadTooLargeError",
+                      "api/core/classes/MediaTooLargeError",
+                      "api/core/classes/OutsideSessionWindowError",
+                      "api/core/classes/SendDeferredError",
+                      "api/core/classes/UserDataError",
+                      "api/core/classes/TimeoutError",
+                      "api/core/classes/ConfigValidationError"
+                    ]
+                  },
+                  {
+                    "group": "Provider",
+                    "pages": [
+                      "api/core/type-aliases/ChatId",
+                      "api/core/type-aliases/UserId",
+                      "api/core/type-aliases/MessageId",
+                      "api/core/interfaces/MessageRef",
+                      "api/core/type-aliases/ChatKind",
+                      "api/core/interfaces/ChatInfo",
+                      "api/core/interfaces/SenderInfo",
+                      "api/core/type-aliases/MessageType",
+                      "api/core/interfaces/MediaRef",
+                      "api/core/interfaces/InboundLocation",
+                      "api/core/interfaces/QuotedRef",
+                      "api/core/interfaces/InboundMessage",
+                      "api/core/interfaces/InboundInteraction",
+                      "api/core/interfaces/DeliveryStatus",
+                      "api/core/interfaces/InboundContact",
+                      "api/core/interfaces/MessageDeletion",
+                      "api/core/interfaces/InboundReaction",
+                      "api/core/interfaces/PollVote",
+                      "api/core/type-aliases/InboundListener",
+                      "api/core/type-aliases/InboundEvent",
+                      "api/core/interfaces/GroupEvent",
+                      "api/core/interfaces/PresenceEvent",
+                      "api/core/interfaces/CallEvent",
+                      "api/core/interfaces/ProviderCapabilities",
+                      "api/core/type-aliases/StreamingMode",
+                      "api/core/type-aliases/ConnectionState",
+                      "api/core/type-aliases/DisconnectReason",
+                      "api/core/interfaces/ConnectionUpdate",
+                      "api/core/interfaces/SubjectRef",
+                      "api/core/interfaces/IProvider"
+                    ]
+                  },
+                  {
+                    "group": "Durability",
+                    "pages": [
+                      "api/core/interfaces/DurabilityMetrics",
+                      "api/core/interfaces/DurabilityControl",
+                      "api/core/interfaces/FileDurabilityOptions",
+                      "api/core/classes/FileDurability",
+                      "api/core/interfaces/DurableKv",
+                      "api/core/classes/MemoryDurability",
+                      "api/core/interfaces/DurabilityBackend",
+                      "api/core/type-aliases/RetryBackoff",
+                      "api/core/interfaces/DurabilityConfig"
+                    ]
+                  },
+                  {
+                    "group": "Coordination",
+                    "pages": [
+                      "api/core/type-aliases/SchedulerLease",
+                      "api/core/interfaces/LeaseProvider",
+                      "api/core/type-aliases/Fence",
+                      "api/core/type-aliases/LeaseLossReason",
+                      "api/core/interfaces/CoordinatorEvents",
+                      "api/core/interfaces/Coordinator",
+                      "api/core/interfaces/CoordinationConfig",
+                      "api/core/interfaces/ConversationHandoverConfig",
+                      "api/core/type-aliases/HandoverFallback",
+                      "api/core/interfaces/HandoverContext",
+                      "api/core/interfaces/InterruptedConversation",
+                      "api/core/interfaces/ConversationHandoverEvent"
+                    ]
+                  },
+                  {
+                    "group": "Tracing",
+                    "pages": [
+                      "api/core/variables/TRACE_ATTR",
+                      "api/core/variables/SPAN_NAMES",
+                      "api/core/type-aliases/TraceAttributeValue",
+                      "api/core/type-aliases/TraceAttributes",
+                      "api/core/type-aliases/SpanKind",
+                      "api/core/interfaces/SpanStatus",
+                      "api/core/interfaces/SpanContextRef",
+                      "api/core/interfaces/SpanLink",
+                      "api/core/interfaces/SpanException",
+                      "api/core/interfaces/BotSpan",
+                      "api/core/interfaces/SpanOptions",
+                      "api/core/interfaces/BotTracer",
+                      "api/core/interfaces/TelemetryConfig",
+                      "api/core/interfaces/BotTracing"
+                    ]
+                  },
+                  {
+                    "group": "Flow inspection",
+                    "pages": [
+                      "api/core/type-aliases/FlowGraphNodeKind",
+                      "api/core/type-aliases/FlowGraphTimeoutSource",
+                      "api/core/interfaces/FlowGraphOption",
+                      "api/core/interfaces/FlowGraphFormInfo",
+                      "api/core/interfaces/FlowGraphNode",
+                      "api/core/type-aliases/FlowGraphEdgeKind",
+                      "api/core/interfaces/FlowGraphEdge",
+                      "api/core/interfaces/FlowGraphGroup",
+                      "api/core/interfaces/FlowGraphFlow",
+                      "api/core/interfaces/FlowGraph",
+                      "api/core/interfaces/DescribeOptions",
+                      "api/core/functions/describeFlows",
+                      "api/core/interfaces/FlowRoute",
+                      "api/core/interfaces/FlowInventory",
+                      "api/core/interfaces/FlowInventoryProvider",
+                      "api/core/type-aliases/FlowSource",
+                      "api/core/type-aliases/TriggerPatternInfo",
+                      "api/core/interfaces/TriggerInfo",
+                      "api/core/functions/describeTrigger",
+                      "api/core/type-aliases/LintSeverity",
+                      "api/core/type-aliases/LintCode",
+                      "api/core/interfaces/LintDiagnostic",
+                      "api/core/interfaces/LintOptions",
+                      "api/core/functions/lintFlows"
+                    ]
+                  },
+                  {
+                    "group": "Golden transcripts",
+                    "pages": [
+                      "api/core/variables/TRANSCRIPT_FORMAT",
+                      "api/core/variables/TRANSCRIPT_VERSION",
+                      "api/core/interfaces/TranscriptInbound",
+                      "api/core/interfaces/TranscriptOutbound",
+                      "api/core/type-aliases/TranscriptTurn",
+                      "api/core/interfaces/Transcript",
+                      "api/core/classes/TranscriptFormatError",
+                      "api/core/functions/createTranscript",
+                      "api/core/functions/serializeTranscript",
+                      "api/core/functions/parseTranscript",
+                      "api/core/interfaces/FromMessagesOptions",
+                      "api/core/functions/transcriptFromMessages",
+                      "api/core/interfaces/TranscriptMessageSource",
+                      "api/core/interfaces/TranscriptStoreOwner",
+                      "api/core/functions/transcriptFromStore",
+                      "api/core/interfaces/RecordTranscriptOptions",
+                      "api/core/variables/DEFAULT_MAX_TURNS",
+                      "api/core/interfaces/TranscriptRecorder",
+                      "api/core/classes/RecordingProvider",
+                      "api/core/functions/recordTranscript",
+                      "api/core/interfaces/RedactionRule",
+                      "api/core/type-aliases/RedactionMap",
+                      "api/core/interfaces/RedactOptions",
+                      "api/core/functions/createRedactionMap",
+                      "api/core/functions/redactTranscript"
+                    ]
+                  },
+                  {
+                    "group": "Dev simulator",
+                    "pages": [
+                      "api/core/type-aliases/BotFactory",
+                      "api/core/functions/defineBot",
+                      "api/core/functions/isBotFactory",
+                      "api/core/functions/isMainModule"
+                    ]
+                  },
+                  {
+                    "group": "Utilities",
+                    "pages": [
+                      "api/core/type-aliases/JsonValue",
+                      "api/core/functions/parseDuration"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "@botmesh/core/spi",
+                "pages": [
+                  "api/core/spi/index",
+                  {
+                    "group": "Forms",
+                    "pages": [
+                      "api/core/spi/functions/formReplyBody",
+                      "api/core/spi/functions/parseFormReply",
+                      "api/core/spi/functions/formOptionEntries",
+                      "api/core/spi/functions/isFieldRequired",
+                      "api/core/spi/functions/assertFormDefinition",
+                      "api/core/spi/functions/selectionBounds",
+                      "api/core/spi/type-aliases/FieldCheck",
+                      "api/core/spi/functions/parseFormDate",
+                      "api/core/spi/functions/parseFieldAnswer",
+                      "api/core/spi/interfaces/FormFieldError",
+                      "api/core/spi/type-aliases/FormValidation",
+                      "api/core/spi/functions/validateFormValues"
+                    ]
+                  },
+                  {
+                    "group": "i18n",
+                    "pages": [
+                      "api/core/spi/interfaces/I18nLogger",
+                      "api/core/spi/interfaces/I18nOptions",
+                      "api/core/spi/functions/normalizeLocale",
+                      "api/core/spi/classes/I18n"
+                    ]
+                  },
+                  {
+                    "group": "Store",
+                    "pages": [
+                      "api/core/spi/interfaces/CheckpointAnswer",
+                      "api/core/spi/interfaces/CheckpointHandover",
+                      "api/core/spi/interfaces/UserDataEntry",
+                      "api/core/spi/functions/messageKey",
+                      "api/core/spi/functions/legacyMessageKey",
+                      "api/core/spi/interfaces/SessionStore"
+                    ]
+                  },
+                  {
+                    "group": "User data",
+                    "pages": [
+                      "api/core/spi/type-aliases/UserDataStore",
+                      "api/core/spi/functions/supportsUserData"
+                    ]
+                  },
+                  {
+                    "group": "Scheduler",
+                    "pages": [
+                      "api/core/spi/type-aliases/ScheduleKind",
+                      "api/core/spi/interfaces/ScheduleRecord",
+                      "api/core/spi/interfaces/ClaimResult",
+                      "api/core/spi/interfaces/CompletePatch",
+                      "api/core/spi/classes/MemoryScheduleStore",
+                      "api/core/spi/functions/isScheduleClaimable",
+                      "api/core/spi/functions/applyScheduleComplete"
+                    ]
+                  },
+                  {
+                    "group": "Errors",
+                    "pages": [
+                      "api/core/spi/classes/StaleLeaseError"
+                    ]
+                  },
+                  {
+                    "group": "Provider",
+                    "pages": [
+                      "api/core/spi/interfaces/InboundContactInput",
+                      "api/core/spi/functions/toInboundContacts",
+                      "api/core/spi/classes/InboundNotAcceptedError",
+                      "api/core/spi/classes/InboundFeed",
+                      "api/core/spi/functions/ingestStatus",
+                      "api/core/spi/interfaces/InboundLocationInput",
+                      "api/core/spi/functions/toInboundLocation"
+                    ]
+                  },
+                  {
+                    "group": "Durability",
+                    "pages": [
+                      "api/core/spi/variables/DEFAULT_BACKOFF",
+                      "api/core/spi/functions/computeBackoff",
+                      "api/core/spi/functions/markInboundInterrupted",
+                      "api/core/spi/classes/KvInbox",
+                      "api/core/spi/classes/KvOutbox",
+                      "api/core/spi/interfaces/KvDurabilityOptions",
+                      "api/core/spi/classes/KvDurability",
+                      "api/core/spi/type-aliases/DurableTable",
+                      "api/core/spi/interfaces/DurableKvEntry",
+                      "api/core/spi/interfaces/DurableKvIndex",
+                      "api/core/spi/type-aliases/KvMutation",
+                      "api/core/spi/interfaces/MemoryKvSnapshot",
+                      "api/core/spi/classes/MemoryKv",
+                      "api/core/spi/functions/assertKvMutation",
+                      "api/core/spi/type-aliases/InboxState",
+                      "api/core/spi/interfaces/InboxRecord",
+                      "api/core/spi/type-aliases/InboxAppend",
+                      "api/core/spi/interfaces/LeaseOptions",
+                      "api/core/spi/interfaces/ClaimOptions",
+                      "api/core/spi/interfaces/OutboxClaimOptions",
+                      "api/core/spi/interfaces/InboxJournal",
+                      "api/core/spi/type-aliases/OutboxState",
+                      "api/core/spi/interfaces/OutboxError",
+                      "api/core/spi/interfaces/OutboxRecord",
+                      "api/core/spi/type-aliases/OutboxPut",
+                      "api/core/spi/interfaces/ClaimedSend",
+                      "api/core/spi/interfaces/OutboxJournal"
+                    ]
+                  },
+                  {
+                    "group": "Coordination",
+                    "pages": [
+                      "api/core/spi/interfaces/LeaseGrant",
+                      "api/core/spi/classes/MemoryLeaseProvider",
+                      "api/core/spi/interfaces/LeaseInfo",
+                      "api/core/spi/interfaces/Ticket",
+                      "api/core/spi/interfaces/ChatTurn",
+                      "api/core/spi/interfaces/Leadership",
+                      "api/core/spi/interfaces/AcquireTurnOptions"
+                    ]
+                  },
+                  {
+                    "group": "Tracing",
+                    "pages": [
+                      "api/core/spi/variables/noopTracer",
+                      "api/core/spi/variables/NOOP_TRACING",
+                      "api/core/spi/functions/errorTypeOf",
+                      "api/core/spi/interfaces/CheckpointTrace",
+                      "api/core/spi/functions/formatTraceparent",
+                      "api/core/spi/functions/parseTraceparent"
+                    ]
+                  },
+                  {
+                    "group": "Also in @botmesh/core",
+                    "pages": [
+                      "api/core/spi/functions/pauseControls",
+                      "api/core/spi/interfaces/InboundFeedLogger",
+                      "api/core/spi/functions/runFormStep"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "@botmesh/core/testing",
+                "pages": [
+                  "api/core/testing/index",
+                  {
+                    "group": "Test bot",
+                    "pages": [
+                      "api/core/testing/interfaces/CreateTestBotOptions",
+                      "api/core/testing/interfaces/TestBot",
+                      "api/core/testing/functions/createTestBot",
+                      "api/core/testing/variables/DEFAULT_TEST_USER",
+                      "api/core/testing/variables/DEFAULT_TEST_NAME",
+                      "api/core/testing/classes/TestKitError",
+                      "api/core/testing/type-aliases/TestMediaKind",
+                      "api/core/testing/interfaces/PressedButton",
+                      "api/core/testing/interfaces/TestTranscriptOptions",
+                      "api/core/testing/interfaces/TestSent",
+                      "api/core/testing/interfaces/TestChat"
+                    ]
+                  },
+                  {
+                    "group": "MockProvider",
+                    "pages": [
+                      "api/core/testing/interfaces/MockOutgoing",
+                      "api/core/testing/interfaces/MockMediaToken",
+                      "api/core/testing/type-aliases/MockMediaSource",
+                      "api/core/testing/interfaces/MockMediaOptions",
+                      "api/core/testing/interfaces/MockIncomingOptions",
+                      "api/core/testing/type-aliases/MockJournalEntry",
+                      "api/core/testing/interfaces/MockProviderOptions",
+                      "api/core/testing/interfaces/MockProviderSupports",
+                      "api/core/testing/interfaces/MockEdit",
+                      "api/core/testing/interfaces/MockDraft",
+                      "api/core/testing/classes/MockProvider"
+                    ]
+                  },
+                  {
+                    "group": "Contract checks",
+                    "pages": [
+                      "api/core/testing/type-aliases/CapabilityRule",
+                      "api/core/testing/interfaces/CapabilityViolation",
+                      "api/core/testing/classes/CapabilityContractError",
+                      "api/core/testing/functions/checkCapabilityContract",
+                      "api/core/testing/functions/assertCapabilityContract",
+                      "api/core/testing/interfaces/PresenceProbe",
+                      "api/core/testing/functions/checkPresenceWhileDisconnected",
+                      "api/core/testing/functions/assertPresenceWhileDisconnected",
+                      "api/core/testing/type-aliases/IdentityEventInput",
+                      "api/core/testing/interfaces/IdentityExpectation",
+                      "api/core/testing/type-aliases/IdentityExpectations",
+                      "api/core/testing/interfaces/IdentityContractOptions",
+                      "api/core/testing/type-aliases/IdentityRule",
+                      "api/core/testing/interfaces/IdentityViolation",
+                      "api/core/testing/classes/IdentityContractError",
+                      "api/core/testing/functions/checkIdentityContract",
+                      "api/core/testing/functions/assertStableIdentity",
+                      "api/core/testing/interfaces/EventRecorder",
+                      "api/core/testing/functions/recordEvents",
+                      "api/core/testing/type-aliases/InboundContractInput",
+                      "api/core/testing/interfaces/InboundContractOptions",
+                      "api/core/testing/type-aliases/InboundRule",
+                      "api/core/testing/interfaces/InboundViolation",
+                      "api/core/testing/classes/InboundContractError",
+                      "api/core/testing/functions/checkInboundContract",
+                      "api/core/testing/functions/assertInboundContract"
+                    ]
+                  },
+                  {
+                    "group": "Chaos testing",
+                    "pages": [
+                      "api/core/testing/functions/createSeededRandom",
+                      "api/core/testing/interfaces/ChaosRange",
+                      "api/core/testing/type-aliases/ChaosDelay",
+                      "api/core/testing/interfaces/ChaosDuplicateOptions",
+                      "api/core/testing/interfaces/ChaosReorderOptions",
+                      "api/core/testing/type-aliases/ChaosSendErrorKind",
+                      "api/core/testing/interfaces/ChaosSendAttempt",
+                      "api/core/testing/type-aliases/ChaosErrorFactory",
+                      "api/core/testing/interfaces/ChaosSendFailureOptions",
+                      "api/core/testing/interfaces/ChaosDisconnectOptions",
+                      "api/core/testing/interfaces/ChaosAliasOptions",
+                      "api/core/testing/interfaces/ChaosOptions",
+                      "api/core/testing/type-aliases/ChaosLogEntry",
+                      "api/core/testing/classes/ChaosDisconnectedError",
+                      "api/core/testing/classes/ChaosProvider",
+                      "api/core/testing/functions/withChaos",
+                      "api/core/testing/functions/cloneInboundEvent"
+                    ]
+                  },
+                  {
+                    "group": "Crash testing",
+                    "pages": [
+                      "api/core/testing/type-aliases/JournalOp",
+                      "api/core/testing/interfaces/CrashableBackend",
+                      "api/core/testing/functions/crashable",
+                      "api/core/testing/classes/CrashableProvider"
+                    ]
+                  },
+                  {
+                    "group": "Coordination",
+                    "pages": [
+                      "api/core/testing/classes/MemoryCoordinationHub",
+                      "api/core/testing/interfaces/MemoryCoordinatorOptions",
+                      "api/core/testing/classes/MemoryCoordinator"
+                    ]
+                  },
+                  {
+                    "group": "Tracing",
+                    "pages": [
+                      "api/core/testing/interfaces/RecordedSpan",
+                      "api/core/testing/interfaces/RecordingTracerOptions",
+                      "api/core/testing/interfaces/RecordingTracer",
+                      "api/core/testing/functions/createRecordingTracer"
+                    ]
+                  },
+                  {
+                    "group": "Golden transcripts",
+                    "pages": [
+                      "api/core/testing/functions/outboundText",
+                      "api/core/testing/type-aliases/TranscriptInboundEvent",
+                      "api/core/testing/functions/inboundTurnOf",
+                      "api/core/testing/functions/outboundTurnOf",
+                      "api/core/testing/functions/transcriptToText",
+                      "api/core/testing/functions/serializeContent",
+                      "api/core/testing/type-aliases/ReplayBotFactory",
+                      "api/core/testing/type-aliases/ReplayMask",
+                      "api/core/testing/variables/REPLAY_MASKS",
+                      "api/core/testing/interfaces/ReplayOptions",
+                      "api/core/testing/interfaces/TranscriptDiff",
+                      "api/core/testing/interfaces/ReplayResult",
+                      "api/core/testing/classes/TranscriptMismatchError",
+                      "api/core/testing/functions/replayTranscript",
+                      "api/core/testing/functions/assertTranscript",
+                      "api/core/testing/functions/formatReplayReport"
+                    ]
+                  },
+                  {
+                    "group": "Also in @botmesh/core",
+                    "pages": [
+                      "api/core/testing/classes/MemorySessionStore"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "language": "es",
+        "footer": {
+          "socials": {
+            "github": "https://github.com/andresayac/botmesh"
+          },
+          "links": [
+            {
+              "header": "Proyecto",
+              "items": [
+                {
+                  "label": "GitHub",
+                  "href": "https://github.com/andresayac/botmesh"
+                },
+                {
+                  "label": "npm",
+                  "href": "https://www.npmjs.com/package/@botmesh/core"
+                },
+                {
+                  "label": "Licencia MIT",
+                  "href": "https://github.com/andresayac/botmesh/blob/main/LICENSE"
+                },
+                {
+                  "label": "Changelog",
+                  "href": "https://github.com/andresayac/botmesh/blob/main/CHANGELOG.md"
+                }
+              ]
+            }
+          ]
+        },
+        "tabs": [
+          {
+            "tab": "Guía",
+            "icon": "book-open",
+            "groups": [
+              {
+                "group": "Primeros pasos",
+                "pages": [
+                  "es/index",
+                  "es/guide/getting-started",
+                  "es/guide/first-bot",
+                  "es/guide/dev-simulator",
+                  "es/guide/concepts"
+                ]
+              },
+              {
+                "group": "Crear bots",
+                "pages": [
+                  "es/guide/messages",
+                  "es/guide/flows",
+                  "es/guide/triggers",
+                  "es/guide/forms",
+                  "es/guide/proactive-messages",
+                  "es/guide/i18n",
+                  "es/guide/handoff",
+                  "es/guide/hooks",
+                  "es/guide/plugins",
+                  "es/guide/integrations"
+                ]
+              },
+              {
+                "group": "Canales",
+                "pages": [
+                  "es/guide/channels",
+                  "es/guide/baileys",
+                  "es/guide/rate-limiting",
+                  "es/guide/sub-apis",
+                  "es/guide/whatsapp-cloud-api",
+                  "es/guide/session-window",
+                  "es/guide/evolution",
+                  "es/guide/wppconnect",
+                  "es/guide/twilio",
+                  "es/guide/gupshup",
+                  "es/guide/gohighlevel",
+                  "es/guide/messenger",
+                  "es/guide/instagram",
+                  "es/guide/telegram",
+                  "es/guide/discord",
+                  "es/guide/email",
+                  "es/guide/server",
+                  {
+                    "group": "Experimental",
+                    "pages": [
+                      "es/guide/tiktok"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "IA",
+                "pages": [
+                  "es/guide/ai",
+                  "es/guide/ai-tools",
+                  "es/guide/ai-memory-rag",
+                  "es/guide/streaming",
+                  "es/guide/voice"
+                ]
+              },
+              {
+                "group": "Datos y estado",
+                "pages": [
+                  "es/guide/store",
+                  "es/guide/user-data"
+                ]
+              },
+              {
+                "group": "Producción",
+                "pages": [
+                  "es/guide/production",
+                  "es/guide/deploy",
+                  "es/guide/security",
+                  "es/guide/privacy",
+                  "es/guide/operations",
+                  "es/guide/tracing",
+                  "es/guide/durability",
+                  "es/guide/scheduler",
+                  "es/guide/replicas",
+                  "es/guide/redis-cluster",
+                  {
+                    "group": "Experimental",
+                    "pages": [
+                      "es/guide/control-plane"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Tests y herramientas",
+                "pages": [
+                  "es/guide/testing",
+                  "es/guide/golden-transcripts",
+                  "es/guide/flow-tools",
+                  "es/guide/eslint",
+                  "es/guide/flow-schema",
+                  "es/guide/mcp",
+                  {
+                    "group": "Experimental",
+                    "pages": [
+                      "es/guide/sandbox"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Referencia",
+                "pages": [
+                  "es/guide/configuration",
+                  "es/guide/packages",
+                  "es/guide/architecture",
+                  "es/guide/threat-model",
+                  "es/guide/troubleshooting",
+                  "es/guide/faq"
+                ]
+              },
+              {
+                "group": "Actualizar",
+                "pages": [
+                  "es/guide/stable-migration",
+                  "es/guide/migration",
+                  "es/guide/migration-2",
+                  "es/guide/upgrade-channels-plugins",
+                  "es/guide/migration-v1"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Ejemplos",
+            "icon": "chef-hat",
+            "groups": [
+              {
+                "group": "Resumen",
+                "pages": [
+                  "es/examples/index"
+                ]
+              },
+              {
+                "group": "Principiante",
+                "pages": [
+                  "es/examples/greeting-bot",
+                  "es/examples/faq-bot",
+                  "es/examples/messages",
+                  "es/examples/menu-bot",
+                  "es/examples/poll-bot",
+                  "es/examples/media",
+                  "es/examples/reminders",
+                  "es/examples/registration-flow"
+                ]
+              },
+              {
+                "group": "Intermedio",
+                "pages": [
+                  "es/examples/shopping-flow",
+                  "es/examples/support-flow",
+                  "es/examples/rate-limiter",
+                  "es/examples/appointment-booking",
+                  "es/examples/order-tracking",
+                  "es/examples/human-handoff",
+                  "es/examples/multi-language",
+                  "es/examples/group-bot",
+                  "es/examples/whatsapp-and-telegram"
+                ]
+              },
+              {
+                "group": "IA",
+                "pages": [
+                  "es/examples/ai-faq",
+                  "es/examples/ai-tools-booking",
+                  "es/examples/ai-rag",
+                  "es/examples/ai-streaming",
+                  "es/examples/ai-router",
+                  "es/examples/ai-handoff"
+                ]
+              },
+              {
+                "group": "Avanzado",
+                "pages": [
+                  "es/examples/cloud-api-webhook",
+                  "es/examples/production-bot",
+                  "es/examples/daily-digest",
+                  "es/examples/testing-your-bot",
+                  "es/examples/faq-plugin"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Referencia de la API",
+            "icon": "code",
+            "href": "/api/core"
+          }
+        ]
+      }
+    ]
+  }
+}

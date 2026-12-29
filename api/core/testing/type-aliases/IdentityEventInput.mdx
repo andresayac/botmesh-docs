@@ -1,0 +1,15 @@
+---
+title: "IdentityEventInput"
+description: "Type alias exported by @botmesh/core/testing."
+---
+
+```ts
+type IdentityEventInput = 
+  | InboundEvent
+  | InboundMessage
+  | InboundInteraction;
+```
+
+Defined in: [testing/identityContract.ts:53](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L53)
+
+Anything a provider test may hold: the `InboundEvent` wrapper or the bare message/interaction.

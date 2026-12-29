@@ -1,0 +1,46 @@
+---
+title: "Ticket"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [coordination/types.ts:90](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L90)
+
+A reserved place in one key's cross-replica FIFO (see [Coordinator.reserve](/api/core/interfaces/Coordinator#reserve)).
+
+## Properties
+
+### key {#key}
+
+```ts
+readonly key: string;
+```
+
+Defined in: [coordination/types.ts:91](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L91)
+
+***
+
+### seq {#seq}
+
+```ts
+readonly seq: number;
+```
+
+Defined in: [coordination/types.ts:93](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L93)
+
+Position in the key's FIFO; becomes the turn's [ChatTurn.fence](/api/core/spi/interfaces/ChatTurn#fence).
+
+## Methods
+
+### cancel() {#cancel}
+
+```ts
+cancel(): Promise<void>;
+```
+
+Defined in: [coordination/types.ts:95](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L95)
+
+Give the place up without running (idempotent). Later tickets are not blocked by it.
+
+#### Returns
+
+`Promise`\<`void`\>

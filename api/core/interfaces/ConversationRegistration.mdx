@@ -1,0 +1,45 @@
+---
+title: "ConversationRegistration"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [conversations/ConversationRuntime.ts:108](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L108)
+
+One `register()` / `registerCompiled()` call, as recorded by `ConversationRuntime.listRegistrations`.
+Exactly one of `flow` / `fn` is set.
+
+## Properties
+
+### name {#name}
+
+```ts
+readonly name: string;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:110](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L110)
+
+Conversation name (the `CompiledFlow.id` for DSL flows).
+
+***
+
+### flow? {#flow}
+
+```ts
+readonly flow?: CompiledFlow;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:112](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L112)
+
+The DSL flow, when registered through `registerCompiled()` — fully introspectable.
+
+***
+
+### fn? {#fn}
+
+```ts
+readonly fn?: ConversationFn<ConversationControlsBase>;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:114](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L114)
+
+The async function, when registered through `register()` — opaque to introspection.

@@ -1,0 +1,61 @@
+---
+title: "BotTracer"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [telemetry/types.ts:121](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L121)
+
+The ONLY thing a tracing integration implements. Minimal on purpose, so it can be
+backed by OpenTelemetry (`@botmesh/otel`), Datadog, Sentry or a test recorder.
+
+## Methods
+
+### startSpan() {#startspan}
+
+```ts
+startSpan(name, options?): BotSpan;
+```
+
+Defined in: [telemetry/types.ts:122](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L122)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+| `options?` | [`SpanOptions`](/api/core/interfaces/SpanOptions) |
+
+#### Returns
+
+[`BotSpan`](/api/core/interfaces/BotSpan)
+
+***
+
+### withSpan()? {#withspan}
+
+```ts
+withSpan?<T>(span, fn): T;
+```
+
+Defined in: [telemetry/types.ts:128](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L128)
+
+Optional: run `fn` with `span` active in the backend's own context too, so the
+backend's auto-instrumentations (http, pg, undici…) nest under bot spans. Must call
+`fn` synchronously and return its result unchanged.
+
+#### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-t"></a> `T` |
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `span` | [`BotSpan`](/api/core/interfaces/BotSpan) |
+| `fn` | () => `T` |
+
+#### Returns
+
+`T`

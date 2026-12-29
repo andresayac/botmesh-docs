@@ -1,0 +1,24 @@
+---
+title: "loadMediaOf()"
+description: "Function exported by @botmesh/core."
+---
+
+```ts
+function loadMediaOf(ctx, options?): Promise<MediaPayload | undefined>;
+```
+
+Defined in: [core/context.ts:308](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/context.ts#L308)
+
+Public accessor — `ctx.media` is populated on first call via the provider's downloader.
+Resolves `undefined` when the message carries no media or (by default) the download fails.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ctx` | [`MessageContext`](/api/core/interfaces/MessageContext) |
+| `options?` | [`LoadMediaOptions`](/api/core/interfaces/LoadMediaOptions) |
+
+## Returns
+
+`Promise`\<[`MediaPayload`](/api/core/interfaces/MediaPayload) \| `undefined`\>

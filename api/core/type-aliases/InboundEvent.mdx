@@ -1,0 +1,58 @@
+---
+title: "InboundEvent<TRaw>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type InboundEvent<TRaw> = 
+  | {
+  kind: "message";
+  message: InboundMessage<TRaw>;
+}
+  | {
+  kind: "interaction";
+  interaction: InboundInteraction<TRaw>;
+}
+  | {
+  kind: "status";
+  status: DeliveryStatus;
+}
+  | {
+  kind: "reaction";
+  reaction: InboundReaction;
+}
+  | {
+  kind: "message-deleted";
+  deletion: MessageDeletion;
+}
+  | {
+  kind: "poll-vote";
+  vote: PollVote;
+}
+  | {
+  kind: "connection";
+  update: ConnectionUpdate;
+}
+  | {
+  kind: "group";
+  event: GroupEvent;
+}
+  | {
+  kind: "presence";
+  event: PresenceEvent;
+}
+  | {
+  kind: "call";
+  event: CallEvent;
+};
+```
+
+Defined in: [core/provider.ts:429](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L429)
+
+Everything a provider can emit to the bot, as a union tagged by `kind`.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-traw"></a> `TRaw` | `unknown` |

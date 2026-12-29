@@ -1,0 +1,30 @@
+---
+title: "PresenceProbe"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/capabilityContract.ts:115](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/capabilityContract.ts#L115)
+
+Target of [checkPresenceWhileDisconnected](/api/core/testing/functions/checkPresenceWhileDisconnected): a chat for `typing()`, a message for `markRead()`.
+
+## Properties
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [testing/capabilityContract.ts:116](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/capabilityContract.ts#L116)
+
+***
+
+### ref? {#ref}
+
+```ts
+ref?: MessageRef;
+```
+
+Defined in: [testing/capabilityContract.ts:118](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/capabilityContract.ts#L118)
+
+Message passed to `markRead()`; default `{ id: 'probe', chatId }`.

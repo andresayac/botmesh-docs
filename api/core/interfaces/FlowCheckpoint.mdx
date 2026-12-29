@@ -1,0 +1,164 @@
+---
+title: "FlowCheckpoint"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:1470](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1470)
+
+Saved position of a conversation (flow id, step and `c.state`), written by
+`.persistent()` flows so they can resume after a restart.
+
+## Properties
+
+### flowId {#flowid}
+
+```ts
+flowId: string;
+```
+
+Defined in: [core/provider.ts:1471](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1471)
+
+***
+
+### step {#step}
+
+```ts
+step: number;
+```
+
+Defined in: [core/provider.ts:1472](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1472)
+
+***
+
+### state {#state}
+
+```ts
+state: Record<string, unknown>;
+```
+
+Defined in: [core/provider.ts:1473](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1473)
+
+***
+
+### updatedAt {#updatedat}
+
+```ts
+updatedAt: number;
+```
+
+Defined in: [core/provider.ts:1474](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1474)
+
+***
+
+### parked? {#parked}
+
+```ts
+parked?: boolean;
+```
+
+Defined in: [core/provider.ts:1480](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1480)
+
+Multi-replica coordination only: `true` while the flow is parked on the FIRST wait of
+`step` with its prompt already sent, so the replica that resumes it takes the waking
+message as that wait's answer. Absent or `false`: the step re-runs from its start.
+
+***
+
+### inboundId? {#inboundid}
+
+```ts
+inboundId?: string;
+```
+
+Defined in: [core/provider.ts:1487](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1487)
+
+Durability (`BotConfig.durability`): id of the inbound journal record whose effects this
+checkpoint captures (the message that entered the flow or that the step consumed). A replay
+of that record after a crash resumes the flow's pending steps without delivering the message
+to it again. Stores persist it opaquely with the rest of the checkpoint.
+
+***
+
+### cause? {#cause}
+
+```ts
+cause?: object;
+```
+
+Defined in: [core/provider.ts:1493](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1493)
+
+Durability: the causation (inbound record id + send sequence) the next step's sends
+continue from. A step re-run on replay re-derives the same outbox keys, so a prompt
+that already went out is not sent twice.
+
+#### id
+
+```ts
+id: string;
+```
+
+#### seq
+
+```ts
+seq: number;
+```
+
+***
+
+### answer? {#answer}
+
+```ts
+answer?: CheckpointAnswer;
+```
+
+Defined in: [core/provider.ts:1501](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1501)
+
+Multi-replica coordination: the message the FIRST wait of `step` consumed while the step
+had not completed yet (a slow validator, a `.do()` running after its first `c.ask`). The
+replica that resumes the flow feeds it to that wait instead of asking again. The next
+step's checkpoint drops it; a later wait of the same step parking drops it too (the step
+then re-runs from its start, as without it).
+
+***
+
+### handover? {#handover}
+
+```ts
+handover?: CheckpointHandover;
+```
+
+Defined in: [core/provider.ts:1503](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1503)
+
+Multi-replica hand-over metadata (`coordination.handover`): an ephemeral checkpoint or a stub.
+
+***
+
+### trace? {#trace}
+
+```ts
+trace?: CheckpointTrace;
+```
+
+Defined in: [core/provider.ts:1511](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1511)
+
+Tracing (`BotConfig.telemetry`) only: the W3C trace context of the conversation turn
+that wrote this checkpoint. The replica (or restarted process) that resumes it LINKS
+its first turn to that span (the resumed turn's parent stays the waking message's
+dispatch). Absent without telemetry or when the tracer's ids are not W3C-shaped.
+Stores persist it opaquely, as JSON.
+
+***
+
+### revision? {#revision}
+
+```ts
+revision?: number;
+```
+
+Defined in: [core/provider.ts:1519](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1519)
+
+Store revision of this checkpoint row (compare-and-set writes only, see
+[IStore.setCheckpointIf](/api/core/interfaces/IStore#setcheckpointif)). Set by the runtime: the revision it last read or
+wrote for the key, plus one. Absent on rows written with `setCheckpoint()` (treated
+as revision `0` by the conditional writes). Stores persist it opaquely with the rest
+of the checkpoint and never interpret it beyond the comparison.

@@ -1,0 +1,32 @@
+---
+title: "CheckpointTrace"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [telemetry/w3c.ts:26](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/w3c.ts#L26)
+
+A span context as stored in a checkpoint (`FlowCheckpoint.trace`).
+
+## Properties
+
+### traceparent {#traceparent}
+
+```ts
+traceparent: string;
+```
+
+Defined in: [telemetry/w3c.ts:28](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/w3c.ts#L28)
+
+W3C `traceparent` of the turn that wrote the checkpoint.
+
+***
+
+### tracestate? {#tracestate}
+
+```ts
+tracestate?: string;
+```
+
+Defined in: [telemetry/w3c.ts:30](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/w3c.ts#L30)
+
+W3C `tracestate` of that turn, when its tracer reports one.

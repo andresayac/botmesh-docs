@@ -1,0 +1,24 @@
+---
+title: "inboundTurnOf()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function inboundTurnOf(event, t?): TranscriptInbound;
+```
+
+Defined in: [testing/transcripts/format.ts:213](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L213)
+
+The inbound turn of a message or interaction event, as the recorder writes it:
+`isGroup`, `displayName` and `id` only when the event carries them, `t` only when given.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `event` | [`TranscriptInboundEvent`](/api/core/testing/type-aliases/TranscriptInboundEvent) |
+| `t?` | `number` |
+
+## Returns
+
+[`TranscriptInbound`](/api/core/interfaces/TranscriptInbound)

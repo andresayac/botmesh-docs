@@ -1,0 +1,20 @@
+---
+title: "slashCommandsPlugin"
+description: "Variable exported by @botmesh/core."
+---
+
+```ts
+const slashCommandsPlugin: PluginSpec<SlashCommandsConfig>;
+```
+
+Defined in: [plugins/slashCommands.ts:60](https://github.com/andresayac/botmesh/blob/main/packages/core/src/plugins/slashCommands.ts#L60)
+
+Built-in plugin with `/start`, `/help`, `/reset`, `/cancel`, `/id` and `/ping`, plus a
+reply to unknown commands. Its texts are localized (`core.commands.*`). Plug it before catch-all
+plugins such as `aiPlugin` so its commands win.
+
+## Example
+
+```ts
+bot.plug(slashCommandsPlugin, { greeting: 'Hi! Type /reset to start over.' })
+```

@@ -1,0 +1,18 @@
+---
+title: "MockMediaSource"
+description: "Type alias exported by @botmesh/core/testing."
+---
+
+```ts
+type MockMediaSource = 
+  | Buffer
+  | Uint8Array
+  | {
+  url: string;
+  bytes?: Buffer | Uint8Array;
+};
+```
+
+Defined in: [testing/MockProvider.ts:77](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L77)
+
+Source of a simulated inbound media: the bytes, or a URL with optional bytes.

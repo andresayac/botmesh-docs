@@ -1,0 +1,55 @@
+---
+title: "TypeTrigger"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/triggers.ts:47](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/triggers.ts#L47)
+
+A trigger that matches on the inbound kind (`ctx.type`) instead of the body.
+Build one with [typeTrigger](/api/core/functions/typeTrigger) or use the exported constants.
+
+## Properties
+
+### kind {#kind}
+
+```ts
+readonly kind: "type";
+```
+
+Defined in: [core/triggers.ts:48](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/triggers.ts#L48)
+
+***
+
+### types {#types}
+
+```ts
+readonly types: readonly MessageType[];
+```
+
+Defined in: [core/triggers.ts:50](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/triggers.ts#L50)
+
+The `ctx.type` values this trigger accepts. An empty list never matches.
+
+***
+
+### scope? {#scope}
+
+```ts
+readonly scope?: TriggerScope;
+```
+
+Defined in: [core/triggers.ts:52](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/triggers.ts#L52)
+
+Restrict to DMs or groups, like `TriggerObject.scope`. Default `'all'`.
+
+***
+
+### label? {#label}
+
+```ts
+readonly label?: string;
+```
+
+Defined in: [core/triggers.ts:54](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/triggers.ts#L54)
+
+Human-readable name, for logs and debugging only.

@@ -1,0 +1,49 @@
+---
+title: "MediaUnavailableError"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [core/mediaRefs.ts:62](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/mediaRefs.ts#L62)
+
+The media of a replayed message (durable inbox) cannot be downloaded again. Rejected by
+`loadMediaOf(ctx, { throwOnError: true })`. Extends [ProviderError](/api/core/classes/ProviderError), so existing
+`instanceof ProviderError` checks still match.
+
+## Extends
+
+- [`ProviderError`](/api/core/classes/ProviderError)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new MediaUnavailableError(reason, message?): MediaUnavailableError;
+```
+
+Defined in: [core/mediaRefs.ts:63](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/mediaRefs.ts#L63)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `reason` | [`MediaUnavailableReason`](/api/core/type-aliases/MediaUnavailableReason) |
+| `message?` | `string` |
+
+#### Returns
+
+`MediaUnavailableError`
+
+#### Overrides
+
+[`ProviderError`](/api/core/classes/ProviderError).[`constructor`](/api/core/classes/ProviderError#constructor)
+
+## Properties
+
+### reason {#reason}
+
+```ts
+readonly reason: MediaUnavailableReason;
+```
+
+Defined in: [core/mediaRefs.ts:63](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/mediaRefs.ts#L63)

@@ -1,0 +1,30 @@
+---
+title: "outboundTurnOf()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function outboundTurnOf(
+   chatId, 
+   content, 
+   t?, 
+   id?
+): TranscriptOutbound;
+```
+
+Defined in: [testing/transcripts/format.ts:248](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L248)
+
+The outbound turn of a sent content: `kind`, readable `text` and the JSON-safe `content`.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `content` | [`OutboundContent`](/api/core/type-aliases/OutboundContent) |
+| `t?` | `number` |
+| `id?` | `string` |
+
+## Returns
+
+[`TranscriptOutbound`](/api/core/interfaces/TranscriptOutbound)

@@ -1,0 +1,32 @@
+---
+title: "RateLimitRetryOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:1831](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1831)
+
+Options of `BotConfig.rateLimitRetry`.
+
+## Properties
+
+### retries? {#retries}
+
+```ts
+retries?: number;
+```
+
+Defined in: [core/provider.ts:1833](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1833)
+
+Retries after the first attempt. Default `1`.
+
+***
+
+### maxWaitMs? {#maxwaitms}
+
+```ts
+maxWaitMs?: string | number;
+```
+
+Defined in: [core/provider.ts:1835](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1835)
+
+Longest `retryAfterMs` waited on (ms or `'5s'`). Default `5000`.

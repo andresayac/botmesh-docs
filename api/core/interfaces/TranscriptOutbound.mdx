@@ -1,0 +1,88 @@
+---
+title: "TranscriptOutbound"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [testing/transcripts/format.ts:60](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L60)
+
+A bot → user turn.
+
+## Properties
+
+### dir {#dir}
+
+```ts
+dir: "out";
+```
+
+Defined in: [testing/transcripts/format.ts:61](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L61)
+
+***
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [testing/transcripts/format.ts:62](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L62)
+
+***
+
+### kind {#kind}
+
+```ts
+kind: string;
+```
+
+Defined in: [testing/transcripts/format.ts:64](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L64)
+
+Outbound content kind (`'text'`, `'image'`, `'buttons'`, ...).
+
+***
+
+### text {#text}
+
+```ts
+text: string;
+```
+
+Defined in: [testing/transcripts/format.ts:66](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L66)
+
+Human-readable text of the content (text, caption, question...), `''` when none.
+
+***
+
+### content? {#content}
+
+```ts
+content?: JsonValue;
+```
+
+Defined in: [testing/transcripts/format.ts:68](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L68)
+
+Full JSON-safe content when recorded live (absent when built from a store log).
+
+***
+
+### id? {#id}
+
+```ts
+id?: string;
+```
+
+Defined in: [testing/transcripts/format.ts:70](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L70)
+
+Provider message id of the sent message.
+
+***
+
+### t? {#t}
+
+```ts
+t?: number;
+```
+
+Defined in: [testing/transcripts/format.ts:72](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L72)
+
+Milliseconds since the transcript started.

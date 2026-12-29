@@ -1,0 +1,38 @@
+---
+title: "CompletePatch"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [scheduler/ScheduleStore.ts:65](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L65)
+
+What [ScheduleStore.complete](/api/core/interfaces/ScheduleStore#complete) writes. Omitted `lastRunAt`/`lastStatus` keep their stored values.
+
+## Properties
+
+### nextRunAt {#nextrunat}
+
+```ts
+nextRunAt: number | null;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:66](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L66)
+
+***
+
+### lastRunAt? {#lastrunat}
+
+```ts
+lastRunAt?: number;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:67](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L67)
+
+***
+
+### lastStatus? {#laststatus}
+
+```ts
+lastStatus?: "ok" | "error";
+```
+
+Defined in: [scheduler/ScheduleStore.ts:68](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L68)

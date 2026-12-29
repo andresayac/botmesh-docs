@@ -1,0 +1,17 @@
+---
+title: "FlowMediaSource"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type FlowMediaSource = 
+  | MediaSource
+  | FlowLocation
+  | DynamicMediaSource<
+  | MediaSource
+| FlowLocation>;
+```
+
+Defined in: [flows/media.ts:70](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/media.ts#L70)
+
+What a compiled media step sends.

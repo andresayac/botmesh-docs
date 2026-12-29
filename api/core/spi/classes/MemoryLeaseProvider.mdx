@@ -1,0 +1,126 @@
+---
+title: "MemoryLeaseProvider"
+description: "Class exported by @botmesh/core/spi."
+---
+
+Defined in: [coordination/lease.ts:60](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/lease.ts#L60)
+
+In-process [LeaseProvider](/api/core/interfaces/LeaseProvider), the reference implementation of the contract. Only
+useful within one process (tests, or several schedulers sharing it).
+
+## Implements
+
+- [`LeaseProvider`](/api/core/interfaces/LeaseProvider)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new MemoryLeaseProvider(opts?): MemoryLeaseProvider;
+```
+
+Defined in: [coordination/lease.ts:64](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/lease.ts#L64)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `opts?` | \{ `now?`: () => `number`; \} |
+| `opts.now?` | () => `number` |
+
+#### Returns
+
+`MemoryLeaseProvider`
+
+## Methods
+
+### acquire() {#acquire}
+
+```ts
+acquire(
+   key, 
+   owner, 
+   ttlMs
+): Promise<LeaseGrant | null>;
+```
+
+Defined in: [coordination/lease.ts:68](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/lease.ts#L68)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `owner` | `string` |
+| `ttlMs` | `number` |
+
+#### Returns
+
+`Promise`\<[`LeaseGrant`](/api/core/spi/interfaces/LeaseGrant) \| `null`\>
+
+#### Implementation of
+
+[`LeaseProvider`](/api/core/interfaces/LeaseProvider).[`acquire`](/api/core/interfaces/LeaseProvider#acquire)
+
+***
+
+### renew() {#renew}
+
+```ts
+renew(
+   key, 
+   owner, 
+   token, 
+   ttlMs
+): Promise<boolean>;
+```
+
+Defined in: [coordination/lease.ts:82](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/lease.ts#L82)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `owner` | `string` |
+| `token` | `number` |
+| `ttlMs` | `number` |
+
+#### Returns
+
+`Promise`\<`boolean`\>
+
+#### Implementation of
+
+[`LeaseProvider`](/api/core/interfaces/LeaseProvider).[`renew`](/api/core/interfaces/LeaseProvider#renew)
+
+***
+
+### release() {#release}
+
+```ts
+release(
+   key, 
+   owner, 
+   token
+): Promise<void>;
+```
+
+Defined in: [coordination/lease.ts:91](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/lease.ts#L91)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `owner` | `string` |
+| `token` | `number` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`LeaseProvider`](/api/core/interfaces/LeaseProvider).[`release`](/api/core/interfaces/LeaseProvider#release)

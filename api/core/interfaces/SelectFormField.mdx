@@ -1,0 +1,129 @@
+---
+title: "SelectFormField"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [forms/types.ts:107](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L107)
+
+Pick exactly one option (`c.state` gets the option KEY).
+
+## Extends
+
+- [`FormFieldBase`](/api/core/interfaces/FormFieldBase)
+
+## Properties
+
+### name {#name}
+
+```ts
+name: string;
+```
+
+Defined in: [forms/types.ts:38](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L38)
+
+Key of the answer in the form's values (and in `c.state` with `flatten`).
+Letters, digits and `_`, starting with a letter or `_` (`/^[A-Za-z_][A-Za-z0-9_]*$/`).
+
+#### Inherited from
+
+[`FormFieldBase`](/api/core/interfaces/FormFieldBase).[`name`](/api/core/interfaces/FormFieldBase#name)
+
+***
+
+### label {#label}
+
+```ts
+label: string;
+```
+
+Defined in: [forms/types.ts:40](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L40)
+
+Short label shown next to the input (native) or used as the question (degraded).
+
+#### Inherited from
+
+[`FormFieldBase`](/api/core/interfaces/FormFieldBase).[`label`](/api/core/interfaces/FormFieldBase#label)
+
+***
+
+### required? {#required}
+
+```ts
+required?: boolean;
+```
+
+Defined in: [forms/types.ts:42](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L42)
+
+Whether an answer is mandatory. Default `true` (`false` for `optin`).
+
+#### Inherited from
+
+[`FormFieldBase`](/api/core/interfaces/FormFieldBase).[`required`](/api/core/interfaces/FormFieldBase#required)
+
+***
+
+### helper? {#helper}
+
+```ts
+helper?: string;
+```
+
+Defined in: [forms/types.ts:44](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L44)
+
+Extra hint under the input (native) / appended to the question (degraded).
+
+#### Inherited from
+
+[`FormFieldBase`](/api/core/interfaces/FormFieldBase).[`helper`](/api/core/interfaces/FormFieldBase#helper)
+
+***
+
+### prompt? {#prompt}
+
+```ts
+prompt?: string;
+```
+
+Defined in: [forms/types.ts:46](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L46)
+
+Degraded mode only: full question text instead of `label` (+ `helper`).
+
+#### Inherited from
+
+[`FormFieldBase`](/api/core/interfaces/FormFieldBase).[`prompt`](/api/core/interfaces/FormFieldBase#prompt)
+
+***
+
+### error? {#error}
+
+```ts
+error?: string;
+```
+
+Defined in: [forms/types.ts:48](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L48)
+
+Error message used when an answer for this field is invalid (overrides the built-in ones).
+
+#### Inherited from
+
+[`FormFieldBase`](/api/core/interfaces/FormFieldBase).[`error`](/api/core/interfaces/FormFieldBase#error)
+
+***
+
+### type {#type}
+
+```ts
+type: "select";
+```
+
+Defined in: [forms/types.ts:108](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L108)
+
+***
+
+### options {#options}
+
+```ts
+options: FormOptions;
+```
+
+Defined in: [forms/types.ts:109](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L109)

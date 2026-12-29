@@ -1,0 +1,166 @@
+---
+title: "InboxRecord"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [durability/types.ts:49](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L49)
+
+One journaled inbound event.
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [durability/types.ts:51](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L51)
+
+Stable id: a hash of the namespace + the event's idempotency key, or a random id for events without one.
+
+***
+
+### idempotencyKey? {#idempotencykey}
+
+```ts
+idempotencyKey?: string;
+```
+
+Defined in: [durability/types.ts:53](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L53)
+
+The inbound dedupe key + content fingerprint the id was derived from (diagnostics).
+
+***
+
+### partitionKey {#partitionkey}
+
+```ts
+partitionKey: string;
+```
+
+Defined in: [durability/types.ts:55](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L55)
+
+Ordering partition (namespace + chat): records of one partition are replayed in `receivedAt` order.
+
+***
+
+### kind {#kind}
+
+```ts
+kind: "message" | "interaction";
+```
+
+Defined in: [durability/types.ts:56](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L56)
+
+***
+
+### payload {#payload}
+
+```ts
+payload: JsonValue;
+```
+
+Defined in: [durability/types.ts:58](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L58)
+
+The serialized inbound event (`raw` is never stored).
+
+***
+
+### state {#state}
+
+```ts
+state: InboxState;
+```
+
+Defined in: [durability/types.ts:59](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L59)
+
+***
+
+### attempts {#attempts}
+
+```ts
+attempts: number;
+```
+
+Defined in: [durability/types.ts:61](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L61)
+
+Claims charged so far (a `release` is not charged).
+
+***
+
+### nextAttemptAt {#nextattemptat}
+
+```ts
+nextAttemptAt: number;
+```
+
+Defined in: [durability/types.ts:63](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L63)
+
+Epoch ms when a `pending`/`failed` record becomes due.
+
+***
+
+### leaseUntil? {#leaseuntil}
+
+```ts
+leaseUntil?: number;
+```
+
+Defined in: [durability/types.ts:65](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L65)
+
+Epoch ms when the current `processing` lease expires.
+
+***
+
+### owner? {#owner}
+
+```ts
+owner?: string;
+```
+
+Defined in: [durability/types.ts:67](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L67)
+
+Lease owner (`DurabilityConfig.instanceId`).
+
+***
+
+### fencingToken {#fencingtoken}
+
+```ts
+fencingToken: number;
+```
+
+Defined in: [durability/types.ts:69](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L69)
+
+Strictly increasing per record; `0` before the first claim.
+
+***
+
+### receivedAt {#receivedat}
+
+```ts
+receivedAt: number;
+```
+
+Defined in: [durability/types.ts:70](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L70)
+
+***
+
+### completedAt? {#completedat}
+
+```ts
+completedAt?: number;
+```
+
+Defined in: [durability/types.ts:71](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L71)
+
+***
+
+### lastError? {#lasterror}
+
+```ts
+lastError?: string;
+```
+
+Defined in: [durability/types.ts:72](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L72)

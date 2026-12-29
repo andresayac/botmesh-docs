@@ -1,0 +1,711 @@
+---
+title: "IStore"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:1619](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1619)
+
+Persistence contract of the bot: message log, chats, contacts, flow checkpoints,
+AI history, delivery cursors and (optionally) `ctx.user` data. [MemoryStore](/api/core/classes/MemoryStore) is the
+reference implementation; `@botmesh/sqlite-store` and `@botmesh/redis-store` provide durable ones.
+Pass a store as [BotConfig.store](/api/core/interfaces/BotConfig#store).
+
+## Methods
+
+### saveMessage() {#savemessage}
+
+```ts
+saveMessage(msg): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1620](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1620)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `msg` | [`StoredMessage`](/api/core/interfaces/StoredMessage) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### getMessage() {#getmessage}
+
+```ts
+getMessage(ref): Promise<StoredMessage | undefined>;
+```
+
+Defined in: [core/provider.ts:1621](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1621)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+
+#### Returns
+
+`Promise`\<[`StoredMessage`](/api/core/interfaces/StoredMessage) \| `undefined`\>
+
+***
+
+### getMessagesByChat() {#getmessagesbychat}
+
+```ts
+getMessagesByChat(chatId, limit?): Promise<StoredMessage[]>;
+```
+
+Defined in: [core/provider.ts:1622](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1622)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `limit?` | `number` |
+
+#### Returns
+
+`Promise`\<[`StoredMessage`](/api/core/interfaces/StoredMessage)[]\>
+
+***
+
+### getMessagesBySender()? {#getmessagesbysender}
+
+```ts
+getMessagesBySender?(senderId): Promise<StoredMessage[]>;
+```
+
+Defined in: [core/provider.ts:1627](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1627)
+
+Every message whose `senderId` is `senderId`, in any chat; order unspecified. Optional:
+without it, `bot.exportSubject()` and `bot.deleteSubject()` read every message of every chat.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `senderId` | `string` |
+
+#### Returns
+
+`Promise`\<[`StoredMessage`](/api/core/interfaces/StoredMessage)[]\>
+
+***
+
+### deleteMessage() {#deletemessage}
+
+```ts
+deleteMessage(ref): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1628](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1628)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### upsertChat() {#upsertchat}
+
+```ts
+upsertChat(chat): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1634](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1634)
+
+Shallow-merge `chat` onto the stored record. An own field set to `undefined` UNSETS
+that field, so a partial upsert must omit what it does not know (the Bot does).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chat` | [`StoredChat`](/api/core/interfaces/StoredChat) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### getChat() {#getchat}
+
+```ts
+getChat(chatId): Promise<StoredChat | undefined>;
+```
+
+Defined in: [core/provider.ts:1635](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1635)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+
+#### Returns
+
+`Promise`\<[`StoredChat`](/api/core/interfaces/StoredChat) \| `undefined`\>
+
+***
+
+### listChats() {#listchats}
+
+```ts
+listChats(options?): Promise<StoredChat[]>;
+```
+
+Defined in: [core/provider.ts:1641](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1641)
+
+Every chat, or only those whose id starts with `options.prefix`. A store may ignore the
+options and return more than asked (callers filter), but then a backend shared by several
+bots sends all of their records to each one. Same for the other listings.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `options?` | [`StoreListOptions`](/api/core/interfaces/StoreListOptions) |
+
+#### Returns
+
+`Promise`\<[`StoredChat`](/api/core/interfaces/StoredChat)[]\>
+
+***
+
+### deleteChat() {#deletechat}
+
+```ts
+deleteChat(chatId): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1642](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1642)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### upsertContact() {#upsertcontact}
+
+```ts
+upsertContact(contact): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1645](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1645)
+
+Shallow-merge `contact` onto the stored record; same `undefined` = unset rule as [upsertChat](#upsertchat).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `contact` | [`StoredContact`](/api/core/interfaces/StoredContact) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### getContact() {#getcontact}
+
+```ts
+getContact(userId): Promise<StoredContact | undefined>;
+```
+
+Defined in: [core/provider.ts:1646](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1646)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+
+#### Returns
+
+`Promise`\<[`StoredContact`](/api/core/interfaces/StoredContact) \| `undefined`\>
+
+***
+
+### listContacts() {#listcontacts}
+
+```ts
+listContacts(options?): Promise<StoredContact[]>;
+```
+
+Defined in: [core/provider.ts:1647](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1647)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `options?` | [`StoreListOptions`](/api/core/interfaces/StoreListOptions) |
+
+#### Returns
+
+`Promise`\<[`StoredContact`](/api/core/interfaces/StoredContact)[]\>
+
+***
+
+### deleteContact() {#deletecontact}
+
+```ts
+deleteContact(userId): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1648](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1648)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### getCursor()? {#getcursor}
+
+```ts
+getCursor?(key): Promise<string | undefined>;
+```
+
+Defined in: [core/provider.ts:1651](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1651)
+
+Delivery cursor for long-poll/webhook transports (Telegram update_id).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<`string` \| `undefined`\>
+
+***
+
+### setCursor()? {#setcursor}
+
+```ts
+setCursor?(key, value): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1652](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1652)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `value` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### getConversation() {#getconversation}
+
+```ts
+getConversation(key): Promise<AIMessage[] | undefined>;
+```
+
+Defined in: [core/provider.ts:1655](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1655)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<[`AIMessage`](/api/core/interfaces/AIMessage)[] \| `undefined`\>
+
+***
+
+### setConversation() {#setconversation}
+
+```ts
+setConversation(key, messages): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1656](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1656)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `messages` | [`AIMessage`](/api/core/interfaces/AIMessage)[] |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### clearConversation() {#clearconversation}
+
+```ts
+clearConversation(key): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1657](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1657)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### listConversations()? {#listconversations}
+
+```ts
+listConversations?(options?): Promise<string[]>;
+```
+
+Defined in: [core/provider.ts:1662](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1662)
+
+Keys that hold a conversation, all or those starting with `options.prefix`. Optional:
+without it, a data-subject request derives the keys from the stored chats and messages.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `options?` | [`StoreListOptions`](/api/core/interfaces/StoreListOptions) |
+
+#### Returns
+
+`Promise`\<`string`[]\>
+
+***
+
+### getCheckpoint() {#getcheckpoint}
+
+```ts
+getCheckpoint(key): Promise<FlowCheckpoint | undefined>;
+```
+
+Defined in: [core/provider.ts:1664](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1664)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<[`FlowCheckpoint`](/api/core/interfaces/FlowCheckpoint) \| `undefined`\>
+
+***
+
+### setCheckpoint() {#setcheckpoint}
+
+```ts
+setCheckpoint(key, cp): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1665](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1665)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `cp` | [`FlowCheckpoint`](/api/core/interfaces/FlowCheckpoint) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### clearCheckpoint() {#clearcheckpoint}
+
+```ts
+clearCheckpoint(key): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1666](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1666)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### listCheckpoints() {#listcheckpoints}
+
+```ts
+listCheckpoints(options?): Promise<[string, FlowCheckpoint][]>;
+```
+
+Defined in: [core/provider.ts:1667](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1667)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `options?` | [`StoreListOptions`](/api/core/interfaces/StoreListOptions) |
+
+#### Returns
+
+`Promise`\<\[`string`, [`FlowCheckpoint`](/api/core/interfaces/FlowCheckpoint)\][]\>
+
+***
+
+### setCheckpointIf()? {#setcheckpointif}
+
+```ts
+setCheckpointIf?(
+   key, 
+   cp, 
+   expectedRevision
+): Promise<boolean>;
+```
+
+Defined in: [core/provider.ts:1678](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1678)
+
+Compare-and-set checkpoint write (multi-replica coordination). Succeeds (resolves
+`true`) only when the stored row's [FlowCheckpoint.revision](/api/core/interfaces/FlowCheckpoint#revision) equals
+`expectedRevision`, where `0` means "no row, or a row without `revision`"; otherwise
+the row is left untouched and it resolves `false`. ONE atomic statement per store
+(never a read-modify-write), so two replicas racing on one key see exactly one winner.
+`expectedRevision` is a non-negative integer (`RangeError` otherwise). Optional: a
+store without it keeps the local-fence behaviour; all six built-in stores implement it
+and pass the shared conformance block (`test-utils/store-conformance.ts`).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `cp` | [`FlowCheckpoint`](/api/core/interfaces/FlowCheckpoint) |
+| `expectedRevision` | `number` |
+
+#### Returns
+
+`Promise`\<`boolean`\>
+
+***
+
+### clearCheckpointIf()? {#clearcheckpointif}
+
+```ts
+clearCheckpointIf?(key, expectedRevision): Promise<boolean>;
+```
+
+Defined in: [core/provider.ts:1684](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1684)
+
+Conditional delete: `true` when the row is absent, or its revision (`0` without one)
+matched `expectedRevision` and it was deleted; `false` when a different revision is
+stored (the row is left untouched). Same atomicity rule as [setCheckpointIf](#setcheckpointif).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `expectedRevision` | `number` |
+
+#### Returns
+
+`Promise`\<`boolean`\>
+
+***
+
+### getUserData()? {#getuserdata}
+
+```ts
+getUserData?(
+   userId, 
+   namespace, 
+   key
+): Promise<UserDataEntry | undefined>;
+```
+
+Defined in: [core/provider.ts:1697](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1697)
+
+Read one entry. MUST return `undefined` when the entry is missing OR its
+`expiresAt` is `<= Date.now()` (lazy expiry — expired rows may still exist
+physically until purged).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+| `namespace` | `string` |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<[`UserDataEntry`](/api/core/spi/interfaces/UserDataEntry) \| `undefined`\>
+
+***
+
+### setUserData()? {#setuserdata}
+
+```ts
+setUserData?(entry): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1703](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1703)
+
+Upsert one entry as a SINGLE atomic write that replaces both `value` and
+`expiresAt` (no read-modify-write inside the store). An entry whose
+`expiresAt` is already in the past may be dropped instead of written.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `entry` | [`UserDataEntry`](/api/core/spi/interfaces/UserDataEntry) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### deleteUserData()? {#deleteuserdata}
+
+```ts
+deleteUserData?(
+   userId, 
+   namespace?, 
+   key?
+): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1709](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1709)
+
+Delete one key (`namespace` + `key`), one whole namespace (`key` omitted)
+or every namespace of the user (`namespace` omitted; `key` is then ignored).
+Deleting missing data is a no-op.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+| `namespace?` | `string` |
+| `key?` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### listUserData()? {#listuserdata}
+
+```ts
+listUserData?(userId, namespace?): Promise<UserDataEntry[]>;
+```
+
+Defined in: [core/provider.ts:1711](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1711)
+
+Live (non-expired) entries of a user — all namespaces, or just `namespace`. Order unspecified.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+| `namespace?` | `string` |
+
+#### Returns
+
+`Promise`\<[`UserDataEntry`](/api/core/spi/interfaces/UserDataEntry)[]\>
+
+***
+
+### purgeExpiredUserData()? {#purgeexpireduserdata}
+
+```ts
+purgeExpiredUserData?(now?): Promise<number>;
+```
+
+Defined in: [core/provider.ts:1717](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1717)
+
+Physically remove entries whose `expiresAt <= now` (default `Date.now()`)
+across the whole store; resolves with how many were removed. Stores with
+native expiry (Redis) resolve `0`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `now?` | `number` |
+
+#### Returns
+
+`Promise`\<`number`\>
+
+***
+
+### start() {#start}
+
+```ts
+start(): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1719](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1719)
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### stop() {#stop}
+
+```ts
+stop(): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1720](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1720)
+
+#### Returns
+
+`Promise`\<`void`\>

@@ -1,0 +1,25 @@
+---
+title: "transcriptToText()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function transcriptToText(transcript): string;
+```
+
+Defined in: [testing/transcripts/format.ts:268](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L268)
+
+Readable rendering of a transcript, one turn per line: `user-1> hola`,
+`bot< Your name?`, `bot< [buttons] Elige` (non-text kinds are tagged),
+`user-1> (button) a` (interactions). Lines carry a `[chatId]` prefix when the
+transcript spans several chats.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `transcript` | [`Transcript`](/api/core/interfaces/Transcript) |
+
+## Returns
+
+`string`

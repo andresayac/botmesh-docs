@@ -1,0 +1,66 @@
+---
+title: "CoordinationUnavailableError"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [coordination/types.ts:74](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L74)
+
+The coordinator could not grant a turn: the backend is unreachable, or the turn did
+not come within `coordination.turnWaitMs`. The message is dropped unprocessed (its
+dedupe key is released, so a transport redelivery is processed) and this error is
+reported through the bot's `'error'` event.
+
+## Extends
+
+- `Error`
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new CoordinationUnavailableError(
+   key, 
+   reason, 
+   options?
+): CoordinationUnavailableError;
+```
+
+Defined in: [coordination/types.ts:75](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L75)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `reason` | `"timeout"` \| `"unavailable"` |
+| `options?` | \{ `cause?`: `unknown`; \} |
+| `options.cause?` | `unknown` |
+
+#### Returns
+
+`CoordinationUnavailableError`
+
+#### Overrides
+
+`Error.constructor`
+
+## Properties
+
+### key {#key}
+
+```ts
+readonly key: string;
+```
+
+Defined in: [coordination/types.ts:76](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L76)
+
+***
+
+### reason {#reason}
+
+```ts
+readonly reason: "timeout" | "unavailable";
+```
+
+Defined in: [coordination/types.ts:77](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L77)

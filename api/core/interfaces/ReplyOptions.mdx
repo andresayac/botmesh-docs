@@ -1,0 +1,54 @@
+---
+title: "ReplyOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/messaging.ts:62](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L62)
+
+Per-reply pacing options accepted by `ctx.reply/say/answer/text/quote(text, opts)`.
+
+## Properties
+
+### typing? {#typing}
+
+```ts
+typing?: boolean | TypingConfig;
+```
+
+Defined in: [core/messaging.ts:68](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L68)
+
+Override the bot-wide typing policy for this reply: `true` shows it with the
+bot's timing, `false` suppresses it, an object enables it with these overrides
+(set `enabled: false` inside it to suppress).
+
+***
+
+### delay? {#delay}
+
+```ts
+delay?: string | number;
+```
+
+Defined in: [core/messaging.ts:73](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L73)
+
+Pause before this reply (before the typing indicator, if any). Milliseconds or a
+duration string (`'1.5s'`, `'500ms'`). Honored on every transport.
+
+***
+
+### cancelIf? {#cancelif}
+
+```ts
+cancelIf?: () => boolean;
+```
+
+Defined in: [core/messaging.ts:80](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L80)
+
+Checked after the delay / typing wait (only when there was one): when it returns
+`true` the reply is dropped and resolves a `skipped` result. Flow `.say` uses it so
+an aborted conversation does not speak after the fact. The bot also drops a paced
+reply when it stops or the chat is handed off during the wait.
+
+#### Returns
+
+`boolean`

@@ -1,0 +1,69 @@
+---
+title: "MessageDeletion"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:365](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L365)
+
+A user (or a group admin) deleted a message for everyone, as emitted on
+`bot.on('message-deleted', …)`.
+
+## Properties
+
+### ref {#ref}
+
+```ts
+ref: MessageRef;
+```
+
+Defined in: [core/provider.ts:366](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L366)
+
+***
+
+### deletedBy? {#deletedby}
+
+```ts
+deletedBy?: string;
+```
+
+Defined in: [core/provider.ts:372](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L372)
+
+Who deleted it. Omitted when the platform does not say, or vouches for the deletion itself.
+Core ignores a deletion whose `deletedBy` is not the author of the stored message, unless
+`byAdmin` is set.
+
+***
+
+### byAdmin? {#byadmin}
+
+```ts
+byAdmin?: boolean;
+```
+
+Defined in: [core/provider.ts:374](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L374)
+
+The provider checked that `deletedBy` is an admin of the group.
+
+***
+
+### timestamp {#timestamp}
+
+```ts
+timestamp: number;
+```
+
+Defined in: [core/provider.ts:376](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L376)
+
+When it was deleted, in epoch milliseconds (receive time when the transport sends none).
+
+***
+
+### message? {#message}
+
+```ts
+message?: StoredMessage;
+```
+
+Defined in: [core/provider.ts:378](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L378)
+
+Set by core: the message as it was stored, before its content was erased.

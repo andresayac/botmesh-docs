@@ -1,0 +1,92 @@
+---
+title: "ContextI18n"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:1364](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1364)
+
+What `buildMessageContext` needs to localize a context (implemented by the Bot's `I18n`).
+
+## Properties
+
+### defaultLocale {#defaultlocale}
+
+```ts
+readonly defaultLocale: string;
+```
+
+Defined in: [core/provider.ts:1366](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1366)
+
+Initial `ctx.lang` (the bot re-resolves it inside the per-chat queue).
+
+***
+
+### userKey {#userkey}
+
+```ts
+readonly userKey: string;
+```
+
+Defined in: [core/provider.ts:1368](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1368)
+
+`ctx.user` key `ctx.setLang()` writes.
+
+***
+
+### enabled {#enabled}
+
+```ts
+readonly enabled: boolean;
+```
+
+Defined in: [core/provider.ts:1370](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1370)
+
+Whether per-message language resolution is on; `ctx.setLang()` refuses otherwise.
+
+## Methods
+
+### supported() {#supported}
+
+```ts
+supported(code): string | undefined;
+```
+
+Defined in: [core/provider.ts:1372](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1372)
+
+The registered locale serving `code` (itself or its base language), else `undefined`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `code` | `unknown` |
+
+#### Returns
+
+`string` \| `undefined`
+
+***
+
+### translate() {#translate}
+
+```ts
+translate(
+   lang, 
+   key, 
+   params?
+): string;
+```
+
+Defined in: [core/provider.ts:1373](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1373)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `lang` | `string` \| `undefined` |
+| `key` | `string` |
+| `params?` | [`TranslateParams`](/api/core/type-aliases/TranslateParams) |
+
+#### Returns
+
+`string`

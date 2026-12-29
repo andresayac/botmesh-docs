@@ -1,0 +1,82 @@
+---
+title: "FormDefinition"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [forms/types.ts:155](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L155)
+
+A transport-agnostic form.
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [forms/types.ts:161](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L161)
+
+Stable form id: default `c.state` key of the answers, the key a native
+provider uses to find the published form (e.g. a WhatsApp Flow id mapping),
+and the node label in `describe()`. Same charset as field names.
+
+***
+
+### title? {#title}
+
+```ts
+title?: string;
+```
+
+Defined in: [forms/types.ts:163](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L163)
+
+Title shown on the native form screen.
+
+***
+
+### intro? {#intro}
+
+```ts
+intro?: string;
+```
+
+Defined in: [forms/types.ts:165](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L165)
+
+Text sent with the form (native message body) or before the first question (degraded).
+
+***
+
+### cta? {#cta}
+
+```ts
+cta?: string;
+```
+
+Defined in: [forms/types.ts:167](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L167)
+
+Label of the button that opens a native form. Default: `core.form.cta` in `ctx.lang` (`'Abrir formulario'` / `'Open form'`).
+
+***
+
+### submitLabel? {#submitlabel}
+
+```ts
+submitLabel?: string;
+```
+
+Defined in: [forms/types.ts:169](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L169)
+
+Label of the submit button of a native form. Default: `core.form.submit` in `ctx.lang` (`'Enviar'` / `'Submit'`).
+
+***
+
+### fields {#fields}
+
+```ts
+fields: readonly FormField[];
+```
+
+Defined in: [forms/types.ts:171](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L171)
+
+Fields, in order. At least one; names must be unique.

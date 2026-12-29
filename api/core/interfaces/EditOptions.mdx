@@ -1,0 +1,23 @@
+---
+title: "EditOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/messaging.ts:102](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L102)
+
+Options for `ctx.edit()`.
+
+## Properties
+
+### fallback? {#fallback}
+
+```ts
+fallback?: "send" | "skip";
+```
+
+Defined in: [core/messaging.ts:109](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L109)
+
+What to do when the provider cannot edit (no `capabilities.edit`, no
+`editMessage`, the content kind is not editable there, or there is no message to
+edit): `'send'` (default) sends the content as a new message; `'skip'` sends
+nothing and resolves `{ edited: false, skipped: true }`.

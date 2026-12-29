@@ -1,0 +1,32 @@
+---
+title: "HookHandler<TCtx>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type HookHandler<TCtx> = (ctx, next) => void | Promise<void>;
+```
+
+Defined in: [core/types.ts:124](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L124)
+
+A `before`/`after` hook: `(ctx, next)`. `before` hooks must call `next()` to let the event
+through (returning without it stops the event, like `ctx.abort()`); `after` hooks receive
+no usable `next`. The context type is inferred from the event name through
+[HookContextMap](/api/core/interfaces/HookContextMap); for a custom event it is `unknown` unless the handler annotates it.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-tctx"></a> `TCtx` | `unknown` |
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ctx` | `TCtx` |
+| `next` | () => `Promise`\<`void`\> |
+
+## Returns
+
+`void` \| `Promise`\<`void`\>

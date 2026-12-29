@@ -1,0 +1,66 @@
+---
+title: "HandoffState"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [gates/handoff.ts:115](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/handoff.ts#L115)
+
+A chat's current handoff state (`bot.getHandoff()` / `bot.listHandoffs()`).
+
+## Extends
+
+- [`StoredHandoff`](/api/core/interfaces/StoredHandoff)
+
+## Properties
+
+### since {#since}
+
+```ts
+since: number;
+```
+
+Defined in: [gates/handoff.ts:105](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/handoff.ts#L105)
+
+Epoch ms when the handoff started.
+
+#### Inherited from
+
+[`StoredHandoff`](/api/core/interfaces/StoredHandoff).[`since`](/api/core/interfaces/StoredHandoff#since)
+
+***
+
+### reason? {#reason}
+
+```ts
+reason?: string;
+```
+
+Defined in: [gates/handoff.ts:106](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/handoff.ts#L106)
+
+#### Inherited from
+
+[`StoredHandoff`](/api/core/interfaces/StoredHandoff).[`reason`](/api/core/interfaces/StoredHandoff#reason)
+
+***
+
+### meta? {#meta}
+
+```ts
+meta?: Record<string, unknown>;
+```
+
+Defined in: [gates/handoff.ts:107](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/handoff.ts#L107)
+
+#### Inherited from
+
+[`StoredHandoff`](/api/core/interfaces/StoredHandoff).[`meta`](/api/core/interfaces/StoredHandoff#meta)
+
+***
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [gates/handoff.ts:116](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/handoff.ts#L116)

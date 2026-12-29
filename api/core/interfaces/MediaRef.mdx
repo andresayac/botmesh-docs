@@ -1,0 +1,72 @@
+---
+title: "MediaRef"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:156](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L156)
+
+Opaque, lazy media reference on an inbound event. The bytes are NOT inline;
+`IProvider.downloadMedia(ref)` retrieves them. This single shape covers:
+ - Baileys (decrypt + CDN fetch + possible reupload),
+ - Cloud API / Telegram (resolve id -\> short-lived URL -\> fetch bytes),
+ - Discord (plain HTTPS GET).
+
+## Properties
+
+### kind {#kind}
+
+```ts
+kind: 
+  | "image"
+  | "video"
+  | "audio"
+  | "voice"
+  | "document"
+  | "sticker"
+  | "location"
+  | "contact";
+```
+
+Defined in: [core/provider.ts:157](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L157)
+
+***
+
+### mimetype? {#mimetype}
+
+```ts
+mimetype?: string;
+```
+
+Defined in: [core/provider.ts:158](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L158)
+
+***
+
+### filename? {#filename}
+
+```ts
+filename?: string;
+```
+
+Defined in: [core/provider.ts:159](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L159)
+
+***
+
+### size? {#size}
+
+```ts
+size?: number;
+```
+
+Defined in: [core/provider.ts:160](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L160)
+
+***
+
+### token {#token}
+
+```ts
+token: unknown;
+```
+
+Defined in: [core/provider.ts:162](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L162)
+
+Provider-internal handle (Baileys message, Telegram file_id, Discord url).

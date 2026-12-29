@@ -1,0 +1,14 @@
+---
+title: "WaitAccepts"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type WaitAccepts = "text" | "any" | readonly string[];
+```
+
+Defined in: [conversations/ConversationRuntime.ts:65](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L65)
+
+What a pending wait takes as an answer (diagnostics / plugins, see
+[ConversationSnapshot.accepts](/api/core/interfaces/ConversationSnapshot#accepts)): `'text'` (`ask`, `waitText`), a list of
+message types (`waitMedia`), or `'any'` (`choose`, which reads `body`, and `waitAny`).

@@ -1,0 +1,150 @@
+---
+title: "BroadcastOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [ops/broadcast.ts:35](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L35)
+
+Options of `bot.broadcast()`: batching, pacing, retries on rate limits, progress
+callbacks and cancellation.
+
+## Properties
+
+### batchSize? {#batchsize}
+
+```ts
+batchSize?: number;
+```
+
+Defined in: [ops/broadcast.ts:37](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L37)
+
+Chats per batch (default 10).
+
+***
+
+### delayBetween? {#delaybetween}
+
+```ts
+delayBetween?: string | number;
+```
+
+Defined in: [ops/broadcast.ts:39](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L39)
+
+Pause between batches: ms or a duration string (`'2s'`, `'1m'`). Default 0.
+
+***
+
+### concurrency? {#concurrency}
+
+```ts
+concurrency?: number;
+```
+
+Defined in: [ops/broadcast.ts:41](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L41)
+
+Parallel sends inside a batch (default 1 — strictly sequential).
+
+***
+
+### retries? {#retries}
+
+```ts
+retries?: number;
+```
+
+Defined in: [ops/broadcast.ts:46](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L46)
+
+Retries per chat AFTER the first attempt, on a [RateLimitedError](/api/core/classes/RateLimitedError) (default 3, so up
+to 4 sends). Other errors are not retried. Same meaning as every `retries` option.
+
+***
+
+### ~~maxRetries?~~ {#maxretries}
+
+```ts
+maxRetries?: number;
+```
+
+Defined in: [ops/broadcast.ts:48](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L48)
+
+#### Deprecated
+
+Use [retries](#retries) (same meaning).
+
+***
+
+### sendOptions? {#sendoptions}
+
+```ts
+sendOptions?: 
+  | SendOptions
+  | ((chatId) => 
+  | SendOptions
+  | Promise<SendOptions | undefined>
+  | undefined);
+```
+
+Defined in: [ops/broadcast.ts:54](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L54)
+
+Options forwarded to every send (`quoted`, `mentions`, …), or a function that returns those of
+one chat (e.g. its `idempotencyKey`). It is awaited once per chat, right before its first
+send; if it throws, nothing is sent and the chat counts as failed.
+
+***
+
+### onProgress? {#onprogress}
+
+```ts
+onProgress?: (done, total, last) => void;
+```
+
+Defined in: [ops/broadcast.ts:56](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L56)
+
+Called after each chat settles: `(done, total, last)`. Errors thrown here are reported, never fatal.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `done` | `number` |
+| `total` | `number` |
+| `last` | [`BroadcastProgress`](/api/core/interfaces/BroadcastProgress) |
+
+#### Returns
+
+`void`
+
+***
+
+### onFail? {#onfail}
+
+```ts
+onFail?: (chatId, error) => void;
+```
+
+Defined in: [ops/broadcast.ts:58](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L58)
+
+Called for each chat that finally failed. Errors thrown here are reported, never fatal.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `error` | `Error` |
+
+#### Returns
+
+`void`
+
+***
+
+### signal? {#signal}
+
+```ts
+signal?: AbortSignal;
+```
+
+Defined in: [ops/broadcast.ts:60](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L60)
+
+Abort to stop: no new send starts; in-flight sends finish; the rest land in `pending`.

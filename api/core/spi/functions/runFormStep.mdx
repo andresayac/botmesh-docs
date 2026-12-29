@@ -1,0 +1,33 @@
+---
+title: "runFormStep()"
+description: "Function exported by @botmesh/core/spi."
+---
+
+```ts
+function runFormStep(
+   def, 
+   ctx, 
+   c, 
+   opts?, 
+   flowTimeoutMs?
+): Promise<FormValues>;
+```
+
+Defined in: [forms/runForm.ts:48](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/runForm.ts#L48)
+
+Run a form step and store its answers (`c.state[opts.stateKey ?? def.id]`,
+plus each field with `flatten`). Resolves with the answers.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `def` | [`FormDefinition`](/api/core/interfaces/FormDefinition) |
+| `ctx` | [`RuntimeMessage`](/api/core/interfaces/RuntimeMessage) |
+| `c` | [`ConversationControls`](/api/core/interfaces/ConversationControls) |
+| `opts?` | [`FormStepOptions`](/api/core/interfaces/FormStepOptions) |
+| `flowTimeoutMs?` | `number` |
+
+## Returns
+
+`Promise`\<[`FormValues`](/api/core/type-aliases/FormValues)\>

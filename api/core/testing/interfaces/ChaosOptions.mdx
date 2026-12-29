@@ -1,0 +1,127 @@
+---
+title: "ChaosOptions"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/chaos.ts:265](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L265)
+
+All chaos knobs. Every field is optional; `{}` is a transparent wrapper.
+
+## Properties
+
+### seed? {#seed}
+
+```ts
+seed?: number;
+```
+
+Defined in: [testing/chaos.ts:267](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L267)
+
+PRNG seed. Same seed + same call sequence → same chaos. Default `1`.
+
+***
+
+### duplicates? {#duplicates}
+
+```ts
+duplicates?: number | ChaosDuplicateOptions;
+```
+
+Defined in: [testing/chaos.ts:269](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L269)
+
+A probability, or full [ChaosDuplicateOptions](/api/core/testing/interfaces/ChaosDuplicateOptions).
+
+***
+
+### reorder? {#reorder}
+
+```ts
+reorder?: number | ChaosReorderOptions;
+```
+
+Defined in: [testing/chaos.ts:271](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L271)
+
+A window size, or full [ChaosReorderOptions](/api/core/testing/interfaces/ChaosReorderOptions).
+
+***
+
+### latency? {#latency}
+
+```ts
+latency?: ChaosDelay;
+```
+
+Defined in: [testing/chaos.ts:273](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L273)
+
+Inbound delay per event.
+
+***
+
+### sendFailures? {#sendfailures}
+
+```ts
+sendFailures?: number | ChaosSendFailureOptions;
+```
+
+Defined in: [testing/chaos.ts:275](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L275)
+
+A probability, or full [ChaosSendFailureOptions](/api/core/testing/interfaces/ChaosSendFailureOptions).
+
+***
+
+### sendLatency? {#sendlatency}
+
+```ts
+sendLatency?: ChaosDelay;
+```
+
+Defined in: [testing/chaos.ts:277](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L277)
+
+Outbound delay per send.
+
+***
+
+### disconnects? {#disconnects}
+
+```ts
+disconnects?: ChaosDisconnectOptions;
+```
+
+Defined in: [testing/chaos.ts:279](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L279)
+
+Automatic connection drops (manual ones: [ChaosProvider.disconnect](/api/core/testing/classes/ChaosProvider#disconnect)).
+
+***
+
+### aliases? {#aliases}
+
+```ts
+aliases?: ChaosAliasOptions;
+```
+
+Defined in: [testing/chaos.ts:281](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L281)
+
+Alias identities for the same human.
+
+***
+
+### kinds? {#kinds}
+
+```ts
+kinds?: readonly (
+  | "call"
+  | "group"
+  | "status"
+  | "reaction"
+  | "message-deleted"
+  | "poll-vote"
+  | "connection"
+  | "presence"
+  | "message"
+  | "interaction")[];
+```
+
+Defined in: [testing/chaos.ts:286](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L286)
+
+Inbound event kinds the chaos applies to. Default `['message', 'interaction']`.
+`connection` events always pass straight through.

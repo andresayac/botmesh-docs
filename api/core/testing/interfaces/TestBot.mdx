@@ -1,0 +1,103 @@
+---
+title: "TestBot"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/createTestBot.ts:57](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/createTestBot.ts#L57)
+
+What [createTestBot](/api/core/testing/functions/createTestBot) returns.
+
+## Properties
+
+### bot {#bot}
+
+```ts
+bot: Bot;
+```
+
+Defined in: [testing/createTestBot.ts:58](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/createTestBot.ts#L58)
+
+***
+
+### provider {#provider}
+
+```ts
+provider: MockProvider;
+```
+
+Defined in: [testing/createTestBot.ts:60](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/createTestBot.ts#L60)
+
+The MockProvider (drive inbound traffic and read `outbox` / `journal` here).
+
+***
+
+### chat {#chat}
+
+```ts
+chat: TestChat;
+```
+
+Defined in: [testing/createTestBot.ts:62](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/createTestBot.ts#L62)
+
+The default DM (`user@s.whatsapp.net`).
+
+***
+
+### chaos? {#chaos}
+
+```ts
+chaos?: ChaosProvider<MockProvider>;
+```
+
+Defined in: [testing/createTestBot.ts:64](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/createTestBot.ts#L64)
+
+The chaos wrapper the bot talks to — present only when `options.chaos` was given.
+
+## Methods
+
+### dm() {#dm}
+
+```ts
+dm(userId, opts?): TestChat;
+```
+
+Defined in: [testing/createTestBot.ts:66](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/createTestBot.ts#L66)
+
+Another DM chat (`chatId === senderId === userId`).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+| `opts?` | \{ `displayName?`: `string`; \} |
+| `opts.displayName?` | `string` |
+
+#### Returns
+
+[`TestChat`](/api/core/testing/interfaces/TestChat)
+
+***
+
+### group() {#group}
+
+```ts
+group(groupId, opts?): TestChat;
+```
+
+Defined in: [testing/createTestBot.ts:68](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/createTestBot.ts#L68)
+
+A group chat driven by participant `as` (default `'user@s.whatsapp.net'`); `chat.as(other)` adds participants.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `groupId` | `string` |
+| `opts?` | \{ `as?`: `string`; `displayName?`: `string`; \} |
+| `opts.as?` | `string` |
+| `opts.displayName?` | `string` |
+
+#### Returns
+
+[`TestChat`](/api/core/testing/interfaces/TestChat)

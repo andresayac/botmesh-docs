@@ -1,0 +1,29 @@
+---
+title: "flow()"
+description: "Function exported by @botmesh/core."
+---
+
+```ts
+function flow<S>(trigger): FlowBuilder<S>;
+```
+
+Defined in: [flows/FlowBuilder.ts:255](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L255)
+
+Start a DSL flow. `S` optionally declares state the flow expects up front; `.ask()`,
+`.choose()` and `.use()` add the keys they capture, so `c.state` is typed without casts.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-s"></a> `S` *extends* `object` | [`EmptyFlowState`](/api/core/type-aliases/EmptyFlowState) |
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `trigger` | [`Trigger`](/api/core/type-aliases/Trigger) |
+
+## Returns
+
+[`FlowBuilder`](/api/core/classes/FlowBuilder)\<`S`\>

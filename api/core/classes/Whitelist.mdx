@@ -1,0 +1,311 @@
+---
+title: "Whitelist"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [gates/accessList.ts:209](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L209)
+
+`bot.whitelist` — an [AccessList](/api/core/classes/AccessList) plus a mode switch. While **disabled**
+(the default) its entries have no effect. While **enabled**, only messages whose
+senderId OR chatId is on the list are processed; an enabled, empty whitelist
+blocks everyone. The blacklist always wins over the whitelist.
+
+## Extends
+
+- [`AccessList`](/api/core/classes/AccessList)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new Whitelist(): Whitelist;
+```
+
+Defined in: [gates/accessList.ts:212](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L212)
+
+#### Returns
+
+`Whitelist`
+
+#### Overrides
+
+[`AccessList`](/api/core/classes/AccessList).[`constructor`](/api/core/classes/AccessList#constructor)
+
+## Properties
+
+### name {#name}
+
+```ts
+readonly name: AccessListName;
+```
+
+Defined in: [gates/accessList.ts:119](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L119)
+
+#### Inherited from
+
+[`AccessList`](/api/core/classes/AccessList).[`name`](/api/core/classes/AccessList#name)
+
+## Methods
+
+### add() {#add}
+
+```ts
+add(ids): this;
+```
+
+Defined in: [gates/accessList.ts:122](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L122)
+
+Add one id or many. Duplicates are ignored. Throws `TypeError` on an empty/non-string id.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ids` | `string` \| readonly `string`[] |
+
+#### Returns
+
+`this`
+
+#### Inherited from
+
+[`AccessList`](/api/core/classes/AccessList).[`add`](/api/core/classes/AccessList#add)
+
+***
+
+### remove() {#remove}
+
+```ts
+remove(ids): this;
+```
+
+Defined in: [gates/accessList.ts:134](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L134)
+
+Remove one id or many. Unknown ids are ignored. Throws `TypeError` on an empty/non-string id.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ids` | `string` \| readonly `string`[] |
+
+#### Returns
+
+`this`
+
+#### Inherited from
+
+[`AccessList`](/api/core/classes/AccessList).[`remove`](/api/core/classes/AccessList#remove)
+
+***
+
+### has() {#has}
+
+```ts
+has(id): boolean;
+```
+
+Defined in: [gates/accessList.ts:144](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L144)
+
+Is `id` on the list? Exact, case-sensitive match. Never throws.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+
+#### Returns
+
+`boolean`
+
+#### Inherited from
+
+[`AccessList`](/api/core/classes/AccessList).[`has`](/api/core/classes/AccessList#has)
+
+***
+
+### list() {#list}
+
+```ts
+list(): string[];
+```
+
+Defined in: [gates/accessList.ts:149](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L149)
+
+The ids on the list, in insertion order (a copy).
+
+#### Returns
+
+`string`[]
+
+#### Inherited from
+
+[`AccessList`](/api/core/classes/AccessList).[`list`](/api/core/classes/AccessList#list)
+
+***
+
+### clear() {#clear}
+
+```ts
+clear(): this;
+```
+
+Defined in: [gates/accessList.ts:159](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L159)
+
+Remove every id.
+
+#### Returns
+
+`this`
+
+#### Inherited from
+
+[`AccessList`](/api/core/classes/AccessList).[`clear`](/api/core/classes/AccessList#clear)
+
+***
+
+### onChange() {#onchange}
+
+```ts
+onChange(listener): () => void;
+```
+
+Defined in: [gates/accessList.ts:188](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L188)
+
+Subscribe to effective mutations (no-op calls do not notify). Returns an
+unsubscriber. A throwing listener never breaks the mutation that triggered it.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `listener` | (`change`) => `void` |
+
+#### Returns
+
+() => `void`
+
+#### Inherited from
+
+[`AccessList`](/api/core/classes/AccessList).[`onChange`](/api/core/classes/AccessList#onchange)
+
+***
+
+### enable() {#enable}
+
+```ts
+enable(): this;
+```
+
+Defined in: [gates/accessList.ts:220](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L220)
+
+Turn whitelist mode on.
+
+#### Returns
+
+`this`
+
+***
+
+### disable() {#disable}
+
+```ts
+disable(): this;
+```
+
+Defined in: [gates/accessList.ts:229](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L229)
+
+Turn whitelist mode off (open access, subject to the blacklist).
+
+#### Returns
+
+`this`
+
+***
+
+### load() {#load}
+
+```ts
+load(snapshot): this;
+```
+
+Defined in: [gates/accessList.ts:241](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L241)
+
+Replace the contents from a snapshot. A bare id array, or a snapshot without
+`enabled`, leaves the current mode untouched.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `snapshot` | \| readonly `string`[] \| `Partial`\<[`WhitelistSnapshot`](/api/core/interfaces/WhitelistSnapshot)\> |
+
+#### Returns
+
+`this`
+
+#### Overrides
+
+[`AccessList`](/api/core/classes/AccessList).[`load`](/api/core/classes/AccessList#load)
+
+***
+
+### export() {#export}
+
+```ts
+export(): WhitelistSnapshot;
+```
+
+Defined in: [gates/accessList.ts:249](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L249)
+
+JSON-serializable snapshot for host-side persistence.
+
+#### Returns
+
+[`WhitelistSnapshot`](/api/core/interfaces/WhitelistSnapshot)
+
+#### Overrides
+
+[`AccessList`](/api/core/classes/AccessList).[`export`](/api/core/classes/AccessList#export)
+
+## Accessors
+
+### size {#size}
+
+#### Get Signature
+
+```ts
+get size(): number;
+```
+
+Defined in: [gates/accessList.ts:154](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L154)
+
+Number of ids on the list.
+
+##### Returns
+
+`number`
+
+#### Inherited from
+
+[`AccessList`](/api/core/classes/AccessList).[`size`](/api/core/classes/AccessList#size)
+
+***
+
+### enabled {#enabled}
+
+#### Get Signature
+
+```ts
+get enabled(): boolean;
+```
+
+Defined in: [gates/accessList.ts:215](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L215)
+
+Is whitelist mode active?
+
+##### Returns
+
+`boolean`

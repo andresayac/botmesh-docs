@@ -1,0 +1,23 @@
+---
+title: "CommandHandler"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type CommandHandler = (ctx, args) => unknown | Promise<unknown>;
+```
+
+Defined in: [core/Bot.ts:111](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L111)
+
+A slash-command handler — receives the context plus the parsed argument list.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ctx` | [`MessageContext`](/api/core/interfaces/MessageContext) |
+| `args` | `string`[] |
+
+## Returns
+
+`unknown` \| `Promise`\<`unknown`\>

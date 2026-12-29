@@ -1,0 +1,54 @@
+---
+title: "TestTranscriptOptions"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/testChat.ts:83](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/testChat.ts#L83)
+
+Options of [TestChat.transcript](/api/core/testing/interfaces/TestChat#transcript).
+
+## Properties
+
+### name? {#name}
+
+```ts
+name?: string;
+```
+
+Defined in: [testing/testChat.ts:84](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/testChat.ts#L84)
+
+***
+
+### timestamps? {#timestamps}
+
+```ts
+timestamps?: boolean;
+```
+
+Defined in: [testing/testChat.ts:86](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/testChat.ts#L86)
+
+Keep `t` offsets (default `false`: snapshots must be stable).
+
+***
+
+### ids? {#ids}
+
+```ts
+ids?: boolean;
+```
+
+Defined in: [testing/testChat.ts:88](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/testChat.ts#L88)
+
+Keep message ids (default `false`: the mock's `in-N`/`mock-N` counters depend on test order).
+
+***
+
+### scope? {#scope}
+
+```ts
+scope?: "all" | "chat";
+```
+
+Defined in: [testing/testChat.ts:90](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/testChat.ts#L90)
+
+`'chat'` (default): this chat only; `'all'`: every chat the mock saw, interleaved as it happened.

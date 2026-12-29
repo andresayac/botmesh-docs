@@ -1,0 +1,46 @@
+---
+title: "TranscriptMismatchError"
+description: "Class exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/transcripts/replay.ts:144](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L144)
+
+Thrown by [assertTranscript](/api/core/testing/functions/assertTranscript) when a replay does not match.
+
+## Extends
+
+- `Error`
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new TranscriptMismatchError(result): TranscriptMismatchError;
+```
+
+Defined in: [testing/transcripts/replay.ts:146](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L146)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `result` | [`ReplayResult`](/api/core/testing/interfaces/ReplayResult) |
+
+#### Returns
+
+`TranscriptMismatchError`
+
+#### Overrides
+
+`Error.constructor`
+
+## Properties
+
+### result {#result}
+
+```ts
+readonly result: ReplayResult;
+```
+
+Defined in: [testing/transcripts/replay.ts:145](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L145)

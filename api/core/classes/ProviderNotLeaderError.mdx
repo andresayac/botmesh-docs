@@ -1,0 +1,47 @@
+---
+title: "ProviderNotLeaderError"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [coordination/botCoordination.ts:22](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/botCoordination.ts#L22)
+
+`bot.send()` (or a reply) on a replica that is not the provider session's leader, with
+`providerSession: 'leader'`: this replica's transport is not connected.
+
+## Extends
+
+- [`ProviderError`](/api/core/classes/ProviderError)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new ProviderNotLeaderError(providerId): ProviderNotLeaderError;
+```
+
+Defined in: [coordination/botCoordination.ts:23](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/botCoordination.ts#L23)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `providerId` | `string` |
+
+#### Returns
+
+`ProviderNotLeaderError`
+
+#### Overrides
+
+[`ProviderError`](/api/core/classes/ProviderError).[`constructor`](/api/core/classes/ProviderError#constructor)
+
+## Properties
+
+### providerId {#providerid}
+
+```ts
+readonly providerId: string;
+```
+
+Defined in: [coordination/botCoordination.ts:23](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/botCoordination.ts#L23)

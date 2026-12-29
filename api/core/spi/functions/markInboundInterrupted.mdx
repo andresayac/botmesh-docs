@@ -1,0 +1,18 @@
+---
+title: "markInboundInterrupted()"
+description: "Function exported by @botmesh/core/spi."
+---
+
+```ts
+function markInboundInterrupted(): void;
+```
+
+Defined in: [durability/causation.ts:100](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/causation.ts#L100)
+
+The work done for the current inbound message was cut short (the bot is stopping) and its
+reply never went out: with `BotConfig.durability` the message goes back to the inbox and is
+processed again on the next start, instead of being acknowledged. No-op without durability.
+
+## Returns
+
+`void`

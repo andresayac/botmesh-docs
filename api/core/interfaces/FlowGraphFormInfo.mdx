@@ -1,0 +1,84 @@
+---
+title: "FlowGraphFormInfo"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [flows/describe.ts:114](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L114)
+
+Summary of a `form` node: what it collects and how it renders.
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [flows/describe.ts:116](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L116)
+
+Form id.
+
+***
+
+### title? {#title}
+
+```ts
+title?: string;
+```
+
+Defined in: [flows/describe.ts:118](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L118)
+
+Form title, when set.
+
+***
+
+### mode {#mode}
+
+```ts
+mode: "auto" | "native" | "degraded";
+```
+
+Defined in: [flows/describe.ts:120](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L120)
+
+Forced rendering mode (`'auto'` when not forced).
+
+***
+
+### fields {#fields}
+
+```ts
+fields: object[];
+```
+
+Defined in: [flows/describe.ts:121](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L121)
+
+#### name
+
+```ts
+name: string;
+```
+
+#### type
+
+```ts
+type: string;
+```
+
+#### label
+
+```ts
+label: string;
+```
+
+#### required
+
+```ts
+required: boolean;
+```
+
+#### options?
+
+```ts
+options?: string[];
+```

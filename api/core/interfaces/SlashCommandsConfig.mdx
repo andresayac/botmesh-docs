@@ -1,0 +1,32 @@
+---
+title: "SlashCommandsConfig"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [plugins/slashCommands.ts:36](https://github.com/andresayac/botmesh/blob/main/packages/core/src/plugins/slashCommands.ts#L36)
+
+Options of [slashCommandsPlugin](/api/core/variables/slashCommandsPlugin).
+
+## Properties
+
+### greeting? {#greeting}
+
+```ts
+greeting?: string;
+```
+
+Defined in: [plugins/slashCommands.ts:38](https://github.com/andresayac/botmesh/blob/main/packages/core/src/plugins/slashCommands.ts#L38)
+
+Greeting/help text shown on /start and /help. Defaults to the localized `core.commands.help`.
+
+***
+
+### unknownMessage? {#unknownmessage}
+
+```ts
+unknownMessage?: string;
+```
+
+Defined in: [plugins/slashCommands.ts:40](https://github.com/andresayac/botmesh/blob/main/packages/core/src/plugins/slashCommands.ts#L40)
+
+Reply sent for an unrecognized `/command`. Defaults to the localized `core.commands.unknown`.

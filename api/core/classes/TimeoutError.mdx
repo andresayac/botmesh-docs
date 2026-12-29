@@ -1,0 +1,36 @@
+---
+title: "TimeoutError"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [utils/timers.ts:78](https://github.com/andresayac/botmesh/blob/main/packages/core/src/utils/timers.ts#L78)
+
+Race a promise against a timeout — rejects with `TimeoutError` if exceeded.
+
+## Extends
+
+- `Error`
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new TimeoutError(message?): TimeoutError;
+```
+
+Defined in: [utils/timers.ts:79](https://github.com/andresayac/botmesh/blob/main/packages/core/src/utils/timers.ts#L79)
+
+#### Parameters
+
+| Parameter | Type | Default value |
+| ------ | ------ | ------ |
+| `message?` | `string` | `'Operation timed out'` |
+
+#### Returns
+
+`TimeoutError`
+
+#### Overrides
+
+`Error.constructor`

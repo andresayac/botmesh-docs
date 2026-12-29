@@ -1,0 +1,137 @@
+---
+title: "DurabilityControl"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [durability/engine.ts:83](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L83)
+
+`bot.durability`: the journals plus operator controls.
+
+## Properties
+
+### backend {#backend}
+
+```ts
+readonly backend: DurabilityBackend;
+```
+
+Defined in: [durability/engine.ts:84](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L84)
+
+***
+
+### inbox {#inbox}
+
+```ts
+readonly inbox: InboxJournal;
+```
+
+Defined in: [durability/engine.ts:85](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L85)
+
+***
+
+### outbox {#outbox}
+
+```ts
+readonly outbox: OutboxJournal;
+```
+
+Defined in: [durability/engine.ts:86](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L86)
+
+***
+
+### instanceId {#instanceid}
+
+```ts
+readonly instanceId: string;
+```
+
+Defined in: [durability/engine.ts:88](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L88)
+
+This process's lease owner id.
+
+***
+
+### scope {#scope}
+
+```ts
+readonly scope: string | undefined;
+```
+
+Defined in: [durability/engine.ts:93](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L93)
+
+The scope of this bot's records in a shared backend (derived from its namespace), or
+`undefined` when the backend has no `scope()`. `journal.scope(scope)` opens the same view.
+
+## Methods
+
+### replayInbound() {#replayinbound}
+
+```ts
+replayInbound(id): Promise<void>;
+```
+
+Defined in: [durability/engine.ts:95](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L95)
+
+Operator replay of an inbound record (e.g. from the DLQ): it is processed again by the sweeper.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### retrySend() {#retrysend}
+
+```ts
+retrySend(key): Promise<void>;
+```
+
+Defined in: [durability/engine.ts:97](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L97)
+
+Operator retry of a `failed`/`dead`/`unknown` send.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### sweep() {#sweep}
+
+```ts
+sweep(): Promise<void>;
+```
+
+Defined in: [durability/engine.ts:99](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L99)
+
+Run one sweeper pass now (retries, expired leases, purge).
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### metrics() {#metrics}
+
+```ts
+metrics(): DurabilityMetrics;
+```
+
+Defined in: [durability/engine.ts:100](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L100)
+
+#### Returns
+
+[`DurabilityMetrics`](/api/core/interfaces/DurabilityMetrics)

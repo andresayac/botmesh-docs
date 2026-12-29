@@ -1,0 +1,152 @@
+---
+title: "RuntimeMessage"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [conversations/ConversationRuntime.ts:42](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L42)
+
+The message shape conversations work with. Every [MessageContext](/api/core/interfaces/MessageContext) satisfies it.
+
+## Properties
+
+### from {#from}
+
+```ts
+from: string;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:43](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L43)
+
+***
+
+### sender {#sender}
+
+```ts
+sender: string;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:43](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L43)
+
+***
+
+### body {#body}
+
+```ts
+body: string;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:43](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L43)
+
+***
+
+### type {#type}
+
+```ts
+type: string;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:43](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L43)
+
+***
+
+### isGroup {#isgroup}
+
+```ts
+isGroup: boolean;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:43](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L43)
+
+***
+
+### user? {#user}
+
+```ts
+user?: UserData;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:47](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L47)
+
+Sender profile when the message came through a Bot (`userOf(ctx)` gives a non-optional handle).
+
+***
+
+### lang? {#lang}
+
+```ts
+lang?: string;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:49](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L49)
+
+Resolved language when the message came through a Bot (see `MessageContext.lang`).
+
+***
+
+### sharedLocation? {#sharedlocation}
+
+```ts
+sharedLocation?: InboundLocation;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:53](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L53)
+
+Normalized shared location, when the message is one (see `MessageContext.sharedLocation`).
+
+***
+
+### threadId? {#threadid}
+
+```ts
+threadId?: string;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:55](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L55)
+
+Topic or thread of the chat (see `ChatInfo.threadId`): conversations are separate per thread.
+
+## Methods
+
+### reply() {#reply}
+
+```ts
+reply(text, opts?): Promise<unknown>;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:45](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L45)
+
+`opts` is honored by bot contexts (pacing, `cancelIf`); other implementations may ignore it.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `text` | `string` |
+| `opts?` | [`ReplyOptions`](/api/core/interfaces/ReplyOptions) |
+
+#### Returns
+
+`Promise`\<`unknown`\>
+
+***
+
+### t()? {#t}
+
+```ts
+t?(key, params?): string;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:51](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L51)
+
+Bound translator when the message came through a Bot (see `MessageContext.t`).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `params?` | [`TranslateParams`](/api/core/type-aliases/TranslateParams) |
+
+#### Returns
+
+`string`

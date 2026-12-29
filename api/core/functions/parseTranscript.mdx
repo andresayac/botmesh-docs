@@ -1,0 +1,23 @@
+---
+title: "parseTranscript()"
+description: "Function exported by @botmesh/core."
+---
+
+```ts
+function parseTranscript(input): Transcript;
+```
+
+Defined in: [testing/transcripts/format.ts:137](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L137)
+
+Parse and validate a transcript (a JSON string or an already-parsed object).
+Throws [TranscriptFormatError](/api/core/classes/TranscriptFormatError) when the shape or version is wrong.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `input` | `unknown` |
+
+## Returns
+
+[`Transcript`](/api/core/interfaces/Transcript)

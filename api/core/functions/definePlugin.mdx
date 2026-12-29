@@ -1,0 +1,42 @@
+---
+title: "definePlugin()"
+description: "Function exported by @botmesh/core."
+---
+
+```ts
+function definePlugin<TConfig>(spec): PluginSpec<TConfig>;
+```
+
+Defined in: [plugins/definePlugin.ts:62](https://github.com/andresayac/botmesh/blob/main/packages/core/src/plugins/definePlugin.ts#L62)
+
+Types a plugin spec (it returns `spec` unchanged). `install()` must be synchronous.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-tconfig"></a> `TConfig` | `Record`\<`string`, `unknown`\> |
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `spec` | [`PluginSpec`](/api/core/interfaces/PluginSpec)\<`TConfig`\> |
+
+## Returns
+
+[`PluginSpec`](/api/core/interfaces/PluginSpec)\<`TConfig`\>
+
+## Example
+
+```ts
+const greeter = definePlugin<{ text?: string }>({
+  name: 'greeter',
+  version: '1.0.0',
+  install({ bot }, config) {
+    bot.when('hello', (ctx) => ctx.reply(config?.text ?? 'Hi!'))
+  },
+})
+
+bot.plug(greeter, { text: 'Welcome!' })
+```

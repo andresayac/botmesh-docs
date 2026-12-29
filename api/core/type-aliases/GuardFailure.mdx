@@ -1,0 +1,48 @@
+---
+title: "GuardFailure<S>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type GuardFailure<S> = 
+  | string
+  | DynamicText<S>
+  | {
+  message?: string | DynamicText<S>;
+  redirect?: string | FlowBuilder<object>;
+};
+```
+
+Defined in: [flows/FlowBuilder.ts:156](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L156)
+
+What a `.guard()` does when its predicate fails. A string / dynamic text is a farewell message (the conversation ends).
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-s"></a> `S` *extends* `object` | [`EmptyFlowState`](/api/core/type-aliases/EmptyFlowState) |
+
+## Union Members
+
+`string`
+
+***
+
+[`DynamicText`](/api/core/type-aliases/DynamicText)\<`S`\>
+
+***
+
+### Type Literal
+
+```ts
+{
+  message?: string | DynamicText<S>;
+  redirect?: string | FlowBuilder<object>;
+}
+```
+
+| Name | Type | Description | Defined in |
+| ------ | ------ | ------ | ------ |
+| `message?` | `string` \| [`DynamicText`](/api/core/type-aliases/DynamicText)\<`S`\> | Message sent before ending (or before redirecting). | [flows/FlowBuilder.ts:161](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L161) |
+| `redirect?` | `string` \| [`FlowBuilder`](/api/core/classes/FlowBuilder)\<`object`\> | Jump to another conversation instead of ending (like `c.goto(name)`). | [flows/FlowBuilder.ts:163](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L163) |

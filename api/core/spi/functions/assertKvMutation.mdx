@@ -1,0 +1,23 @@
+---
+title: "assertKvMutation()"
+description: "Function exported by @botmesh/core/spi."
+---
+
+```ts
+function assertKvMutation(value): asserts value is KvMutation;
+```
+
+Defined in: [durability/kv.ts:212](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/kv.ts#L212)
+
+Throw unless `value` is a [KvMutation](/api/core/spi/type-aliases/KvMutation) (what an append-only log replays): a
+damaged log entry must be refused, never applied as a malformed row.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | `unknown` |
+
+## Returns
+
+`asserts value is KvMutation`

@@ -1,0 +1,66 @@
+---
+title: "Trigger"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type Trigger = 
+  | string
+  | RegExp
+  | (string | RegExp)[]
+  | TriggerObject
+  | ((ctx) => boolean)
+  | TypeTrigger
+  | WelcomeTrigger;
+```
+
+Defined in: [core/types.ts:486](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L486)
+
+What `bot.when()` and `flow()` match: a text (normalized equality), a `RegExp`
+(tested against the raw body), a list of them, a [TriggerObject](/api/core/interfaces/TriggerObject), a predicate, a type
+trigger (`IMAGE`, `CALL`…) or `WELCOME`.
+
+## Union Members
+
+`string`
+
+***
+
+`RegExp`
+
+***
+
+(`string` \| `RegExp`)[]
+
+***
+
+[`TriggerObject`](/api/core/interfaces/TriggerObject)
+
+***
+
+### Function {#function}
+
+```ts
+(ctx) => boolean
+```
+
+***
+
+[`TypeTrigger`](/api/core/interfaces/TypeTrigger)
+
+`IMAGE`, `MEDIA`, `CALL`, … or `typeTrigger(...)` — see `core/triggers.ts`.
+
+***
+
+[`WelcomeTrigger`](/api/core/interfaces/WelcomeTrigger)
+
+The first-contact `WELCOME` trigger — see `core/triggers.ts`.
+
+## Example
+
+```ts
+bot.when('menu', showMenu) // "Menu" and "MENÚ " match too
+bot.when(/^order\s+\d+$/i, showOrder)
+bot.when(['hi', 'hello'], greet)
+bot.when(IMAGE, (ctx) => ctx.reply('Nice picture!'))
+```

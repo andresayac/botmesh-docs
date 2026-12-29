@@ -1,0 +1,25 @@
+---
+title: "ChaosSendErrorKind"
+description: "Type alias exported by @botmesh/core/testing."
+---
+
+```ts
+type ChaosSendErrorKind = 
+  | "rate-limited"
+  | "unreachable"
+  | "payload-too-large"
+  | "outside-window"
+  | "unsupported"
+  | "disconnected";
+```
+
+Defined in: [testing/chaos.ts:164](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L164)
+
+Built-in failure kinds, each mapped to the typed core error a real provider
+would reject with:
+- `'rate-limited'` → `RateLimitedError(retryAfterMs)`
+- `'unreachable'` → `RecipientUnreachableError(chatId)`
+- `'payload-too-large'` → `PayloadTooLargeError`
+- `'outside-window'` → `OutsideSessionWindowError(chatId)`
+- `'unsupported'` → `UnsupportedContentError(content.kind)`
+- `'disconnected'` → [ChaosDisconnectedError](/api/core/testing/classes/ChaosDisconnectedError) (a `ProviderError`)

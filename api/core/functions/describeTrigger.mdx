@@ -1,0 +1,31 @@
+---
+title: "describeTrigger()"
+description: "Function exported by @botmesh/core."
+---
+
+```ts
+function describeTrigger(trigger): TriggerInfo;
+```
+
+Defined in: [flows/inventory.ts:206](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/inventory.ts#L206)
+
+Describe a [Trigger](/api/core/type-aliases/Trigger) as plain data, following the dispatcher's rules
+(`matchTrigger`): strings default to normalized `equals`, RegExps run on the
+raw body, predicates are opaque.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `trigger` | [`Trigger`](/api/core/type-aliases/Trigger) |
+
+## Returns
+
+[`TriggerInfo`](/api/core/interfaces/TriggerInfo)
+
+## Example
+
+```ts
+describeTrigger({ pattern: 'factura', match: 'contains', scope: 'dm' }).label
+// → 'contains "factura" (dm only)'
+```

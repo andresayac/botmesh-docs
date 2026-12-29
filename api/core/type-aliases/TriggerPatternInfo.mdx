@@ -1,0 +1,21 @@
+---
+title: "TriggerPatternInfo"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type TriggerPatternInfo = 
+  | {
+  type: "text";
+  value: string;
+}
+  | {
+  type: "regex";
+  source: string;
+  flags: string;
+};
+```
+
+Defined in: [flows/inventory.ts:72](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/inventory.ts#L72)
+
+A text or regex pattern of a trigger.

@@ -1,0 +1,31 @@
+---
+title: "streamText()"
+description: "Function exported by @botmesh/core."
+---
+
+```ts
+function streamText(
+   target, 
+   source, 
+   opts?
+): Promise<StreamResult>;
+```
+
+Defined in: [streaming/streamText.ts:464](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/streamText.ts#L464)
+
+Stream `source` into `target`. `ctx.stream(source, opts)` is this function
+bound to the current chat; use it directly for custom sinks (and tests).
+Rejects with the source's error (after flushing what was produced) or with the
+first send error.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `target` | [`StreamTarget`](/api/core/interfaces/StreamTarget) |
+| `source` | [`StreamSource`](/api/core/type-aliases/StreamSource) |
+| `opts?` | [`StreamOptions`](/api/core/interfaces/StreamOptions) |
+
+## Returns
+
+`Promise`\<[`StreamResult`](/api/core/interfaces/StreamResult)\>

@@ -1,0 +1,33 @@
+---
+title: "StopOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/Bot.ts:212](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L212)
+
+Options of [Bot.stop](/api/core/classes/Bot#stop).
+
+## Properties
+
+### drain? {#drain}
+
+```ts
+drain?: boolean;
+```
+
+Defined in: [core/Bot.ts:217](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L217)
+
+Finish what the bot already accepted before stopping (default `false`): handlers preparing
+their reply, messages queued behind them, conversation steps running and sends in flight.
+
+***
+
+### timeout? {#timeout}
+
+```ts
+timeout?: string | number;
+```
+
+Defined in: [core/Bot.ts:219](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L219)
+
+Max time to wait for the drain before forcing the stop: a duration (`'5s'`) or ms. Default `10000`.

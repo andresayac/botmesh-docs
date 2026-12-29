@@ -1,0 +1,106 @@
+---
+title: "SubjectDeletionResult"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/subjectData.ts:91](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L91)
+
+How many records of each kind `bot.deleteSubject(userId)` erased.
+
+## Properties
+
+### contacts {#contacts}
+
+```ts
+contacts: number;
+```
+
+Defined in: [core/subjectData.ts:92](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L92)
+
+***
+
+### chats {#chats}
+
+```ts
+chats: number;
+```
+
+Defined in: [core/subjectData.ts:93](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L93)
+
+***
+
+### messages {#messages}
+
+```ts
+messages: number;
+```
+
+Defined in: [core/subjectData.ts:94](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L94)
+
+***
+
+### conversations {#conversations}
+
+```ts
+conversations: number;
+```
+
+Defined in: [core/subjectData.ts:95](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L95)
+
+***
+
+### checkpoints {#checkpoints}
+
+```ts
+checkpoints: number;
+```
+
+Defined in: [core/subjectData.ts:96](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L96)
+
+***
+
+### userData {#userdata}
+
+```ts
+userData: number;
+```
+
+Defined in: [core/subjectData.ts:98](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L98)
+
+Live `ctx.user` profile entries erased (every namespace).
+
+***
+
+### journal {#journal}
+
+```ts
+journal: number;
+```
+
+Defined in: [core/subjectData.ts:100](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L100)
+
+Records erased from the durable journals (`BotConfig.durability`).
+
+***
+
+### plugins {#plugins}
+
+```ts
+plugins: Record<string, number>;
+```
+
+Defined in: [core/subjectData.ts:102](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L102)
+
+Records erased by each plugin (by name) and by the channel (`provider`).
+
+***
+
+### failures {#failures}
+
+```ts
+failures: SubjectDataFailure[];
+```
+
+Defined in: [core/subjectData.ts:104](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L104)
+
+What could NOT be erased: while it is not empty, repeat the call.

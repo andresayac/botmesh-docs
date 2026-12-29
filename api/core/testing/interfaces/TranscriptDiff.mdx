@@ -1,0 +1,106 @@
+---
+title: "TranscriptDiff"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/transcripts/replay.ts:108](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L108)
+
+One difference between the expected and the actual conversation.
+
+## Properties
+
+### kind {#kind}
+
+```ts
+kind: "missing" | "unexpected" | "mismatch" | "timing";
+```
+
+Defined in: [testing/transcripts/replay.ts:109](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L109)
+
+***
+
+### step {#step}
+
+```ts
+step: number;
+```
+
+Defined in: [testing/transcripts/replay.ts:111](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L111)
+
+Index of the inbound turn the replies belong to (`-1` = before the first inbound turn).
+
+***
+
+### trigger? {#trigger}
+
+```ts
+trigger?: string;
+```
+
+Defined in: [testing/transcripts/replay.ts:113](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L113)
+
+Text of that inbound turn.
+
+***
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [testing/transcripts/replay.ts:114](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L114)
+
+***
+
+### position {#position}
+
+```ts
+position: number;
+```
+
+Defined in: [testing/transcripts/replay.ts:116](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L116)
+
+Position of the reply within its step (and chat, when `order` is `'per-chat'`).
+
+***
+
+### expected? {#expected}
+
+```ts
+expected?: TranscriptOutbound;
+```
+
+Defined in: [testing/transcripts/replay.ts:117](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L117)
+
+***
+
+### actual? {#actual}
+
+```ts
+actual?: TranscriptOutbound;
+```
+
+Defined in: [testing/transcripts/replay.ts:118](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L118)
+
+***
+
+### field? {#field}
+
+```ts
+field?: string;
+```
+
+Defined in: [testing/transcripts/replay.ts:120](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L120)
+
+First field that differs (`'kind'`, `'text'`, `'content.buttons.0.text'`, `'t'`, `'id'`).
+
+***
+
+### message {#message}
+
+```ts
+message: string;
+```
+
+Defined in: [testing/transcripts/replay.ts:121](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L121)

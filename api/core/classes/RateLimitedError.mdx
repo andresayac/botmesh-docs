@@ -1,0 +1,50 @@
+---
+title: "RateLimitedError"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:805](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L805)
+
+Server-signalled quota (Telegram 429 retry_after, Discord bucket, Cloud API tier).
+
+## Extends
+
+- [`ProviderError`](/api/core/classes/ProviderError)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new RateLimitedError(retryAfterMs, message?): RateLimitedError;
+```
+
+Defined in: [core/provider.ts:811](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L811)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `retryAfterMs` | `number` |
+| `message?` | `string` |
+
+#### Returns
+
+`RateLimitedError`
+
+#### Overrides
+
+[`ProviderError`](/api/core/classes/ProviderError).[`constructor`](/api/core/classes/ProviderError#constructor)
+
+## Properties
+
+### retryAfterMs {#retryafterms}
+
+```ts
+readonly retryAfterMs: number;
+```
+
+Defined in: [core/provider.ts:810](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L810)
+
+How long the transport asked to wait, in ms. Capped at 24 h (`86_400_000`), so a
+wait built on it never overflows `setTimeout` (which fires at once past ~24.8 days).

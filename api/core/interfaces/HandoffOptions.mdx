@@ -1,0 +1,32 @@
+---
+title: "HandoffOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [gates/handoff.ts:81](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/handoff.ts#L81)
+
+Options for `bot.handoff()` / `ctx.handoff()`.
+
+## Properties
+
+### reason? {#reason}
+
+```ts
+reason?: string;
+```
+
+Defined in: [gates/handoff.ts:83](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/handoff.ts#L83)
+
+Free-form reason, forwarded to the `'handoff'` event and persisted.
+
+***
+
+### meta? {#meta}
+
+```ts
+meta?: Record<string, unknown>;
+```
+
+Defined in: [gates/handoff.ts:85](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/handoff.ts#L85)
+
+Host-defined, JSON-serializable metadata (agent id, ticket id, …). Persisted.

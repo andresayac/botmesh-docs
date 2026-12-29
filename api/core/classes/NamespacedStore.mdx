@@ -1,0 +1,870 @@
+---
+title: "NamespacedStore"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [store/NamespacedStore.ts:40](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L40)
+
+Isolates every opaque store key by tenant/bot/provider connection while
+preserving the public, unprefixed ids seen by callers.
+
+## Implements
+
+- [`IStore`](/api/core/interfaces/IStore)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new NamespacedStore(innerStore, namespace): NamespacedStore;
+```
+
+Defined in: [store/NamespacedStore.ts:63](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L63)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `innerStore` | [`IStore`](/api/core/interfaces/IStore) |
+| `namespace` | [`StoreNamespace`](/api/core/interfaces/StoreNamespace) |
+
+#### Returns
+
+`NamespacedStore`
+
+## Properties
+
+### getUserData? {#getuserdata}
+
+```ts
+readonly getUserData?: (userId, namespace, key) => Promise<UserDataEntry | undefined>;
+```
+
+Defined in: [store/NamespacedStore.ts:48](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L48)
+
+Read one entry. MUST return `undefined` when the entry is missing OR its
+`expiresAt` is `<= Date.now()` (lazy expiry — expired rows may still exist
+physically until purged).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+| `namespace` | `string` |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<[`UserDataEntry`](/api/core/spi/interfaces/UserDataEntry) \| `undefined`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getUserData`](/api/core/interfaces/IStore#getuserdata)
+
+***
+
+### setUserData? {#setuserdata}
+
+```ts
+readonly setUserData?: (entry) => Promise<void>;
+```
+
+Defined in: [store/NamespacedStore.ts:49](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L49)
+
+Upsert one entry as a SINGLE atomic write that replaces both `value` and
+`expiresAt` (no read-modify-write inside the store). An entry whose
+`expiresAt` is already in the past may be dropped instead of written.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `entry` | [`UserDataEntry`](/api/core/spi/interfaces/UserDataEntry) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`setUserData`](/api/core/interfaces/IStore#setuserdata)
+
+***
+
+### deleteUserData? {#deleteuserdata}
+
+```ts
+readonly deleteUserData?: (userId, namespace?, key?) => Promise<void>;
+```
+
+Defined in: [store/NamespacedStore.ts:50](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L50)
+
+Delete one key (`namespace` + `key`), one whole namespace (`key` omitted)
+or every namespace of the user (`namespace` omitted; `key` is then ignored).
+Deleting missing data is a no-op.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+| `namespace?` | `string` |
+| `key?` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`deleteUserData`](/api/core/interfaces/IStore#deleteuserdata)
+
+***
+
+### listUserData? {#listuserdata}
+
+```ts
+readonly listUserData?: (userId, namespace?) => Promise<UserDataEntry[]>;
+```
+
+Defined in: [store/NamespacedStore.ts:51](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L51)
+
+Live (non-expired) entries of a user — all namespaces, or just `namespace`. Order unspecified.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+| `namespace?` | `string` |
+
+#### Returns
+
+`Promise`\<[`UserDataEntry`](/api/core/spi/interfaces/UserDataEntry)[]\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`listUserData`](/api/core/interfaces/IStore#listuserdata)
+
+***
+
+### purgeExpiredUserData? {#purgeexpireduserdata}
+
+```ts
+readonly purgeExpiredUserData?: (now?) => Promise<number>;
+```
+
+Defined in: [store/NamespacedStore.ts:52](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L52)
+
+Physically remove entries whose `expiresAt <= now` (default `Date.now()`)
+across the whole store; resolves with how many were removed. Stores with
+native expiry (Redis) resolve `0`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `now?` | `number` |
+
+#### Returns
+
+`Promise`\<`number`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`purgeExpiredUserData`](/api/core/interfaces/IStore#purgeexpireduserdata)
+
+***
+
+### setCheckpointIf? {#setcheckpointif}
+
+```ts
+readonly setCheckpointIf?: (key, cp, expectedRevision) => Promise<boolean>;
+```
+
+Defined in: [store/NamespacedStore.ts:56](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L56)
+
+Compare-and-set checkpoint write (multi-replica coordination). Succeeds (resolves
+`true`) only when the stored row's [FlowCheckpoint.revision](/api/core/interfaces/FlowCheckpoint#revision) equals
+`expectedRevision`, where `0` means "no row, or a row without `revision`"; otherwise
+the row is left untouched and it resolves `false`. ONE atomic statement per store
+(never a read-modify-write), so two replicas racing on one key see exactly one winner.
+`expectedRevision` is a non-negative integer (`RangeError` otherwise). Optional: a
+store without it keeps the local-fence behaviour; all six built-in stores implement it
+and pass the shared conformance block (`test-utils/store-conformance.ts`).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `cp` | [`FlowCheckpoint`](/api/core/interfaces/FlowCheckpoint) |
+| `expectedRevision` | `number` |
+
+#### Returns
+
+`Promise`\<`boolean`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`setCheckpointIf`](/api/core/interfaces/IStore#setcheckpointif)
+
+***
+
+### clearCheckpointIf? {#clearcheckpointif}
+
+```ts
+readonly clearCheckpointIf?: (key, expectedRevision) => Promise<boolean>;
+```
+
+Defined in: [store/NamespacedStore.ts:57](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L57)
+
+Conditional delete: `true` when the row is absent, or its revision (`0` without one)
+matched `expectedRevision` and it was deleted; `false` when a different revision is
+stored (the row is left untouched). Same atomicity rule as [setCheckpointIf](/api/core/interfaces/IStore#setcheckpointif).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `expectedRevision` | `number` |
+
+#### Returns
+
+`Promise`\<`boolean`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`clearCheckpointIf`](/api/core/interfaces/IStore#clearcheckpointif)
+
+***
+
+### getMessagesBySender? {#getmessagesbysender}
+
+```ts
+readonly getMessagesBySender?: (senderId) => Promise<StoredMessage[]>;
+```
+
+Defined in: [store/NamespacedStore.ts:60](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L60)
+
+Every message whose `senderId` is `senderId`, in any chat; order unspecified. Optional:
+without it, `bot.exportSubject()` and `bot.deleteSubject()` read every message of every chat.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `senderId` | `string` |
+
+#### Returns
+
+`Promise`\<[`StoredMessage`](/api/core/interfaces/StoredMessage)[]\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getMessagesBySender`](/api/core/interfaces/IStore#getmessagesbysender)
+
+***
+
+### listConversations? {#listconversations}
+
+```ts
+readonly listConversations?: (options?) => Promise<string[]>;
+```
+
+Defined in: [store/NamespacedStore.ts:61](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L61)
+
+Keys that hold a conversation, all or those starting with `options.prefix`. Optional:
+without it, a data-subject request derives the keys from the stored chats and messages.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `options?` | [`StoreListOptions`](/api/core/interfaces/StoreListOptions) |
+
+#### Returns
+
+`Promise`\<`string`[]\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`listConversations`](/api/core/interfaces/IStore#listconversations)
+
+***
+
+### innerStore {#innerstore}
+
+```ts
+readonly innerStore: IStore;
+```
+
+Defined in: [store/NamespacedStore.ts:64](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L64)
+
+***
+
+### namespace {#namespace}
+
+```ts
+readonly namespace: StoreNamespace;
+```
+
+Defined in: [store/NamespacedStore.ts:65](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L65)
+
+## Methods
+
+### saveMessage() {#savemessage}
+
+```ts
+saveMessage(message): Promise<void>;
+```
+
+Defined in: [store/NamespacedStore.ts:171](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L171)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `message` | [`StoredMessage`](/api/core/interfaces/StoredMessage) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`saveMessage`](/api/core/interfaces/IStore#savemessage)
+
+***
+
+### getMessage() {#getmessage}
+
+```ts
+getMessage(ref): Promise<StoredMessage | undefined>;
+```
+
+Defined in: [store/NamespacedStore.ts:174](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L174)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+
+#### Returns
+
+`Promise`\<[`StoredMessage`](/api/core/interfaces/StoredMessage) \| `undefined`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getMessage`](/api/core/interfaces/IStore#getmessage)
+
+***
+
+### getMessagesByChat() {#getmessagesbychat}
+
+```ts
+getMessagesByChat(chatId, limit?): Promise<StoredMessage[]>;
+```
+
+Defined in: [store/NamespacedStore.ts:177](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L177)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `limit?` | `number` |
+
+#### Returns
+
+`Promise`\<[`StoredMessage`](/api/core/interfaces/StoredMessage)[]\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getMessagesByChat`](/api/core/interfaces/IStore#getmessagesbychat)
+
+***
+
+### deleteMessage() {#deletemessage}
+
+```ts
+deleteMessage(ref): Promise<void>;
+```
+
+Defined in: [store/NamespacedStore.ts:181](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L181)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`deleteMessage`](/api/core/interfaces/IStore#deletemessage)
+
+***
+
+### upsertChat() {#upsertchat}
+
+```ts
+upsertChat(chat): Promise<void>;
+```
+
+Defined in: [store/NamespacedStore.ts:185](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L185)
+
+Shallow-merge `chat` onto the stored record. An own field set to `undefined` UNSETS
+that field, so a partial upsert must omit what it does not know (the Bot does).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chat` | [`StoredChat`](/api/core/interfaces/StoredChat) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`upsertChat`](/api/core/interfaces/IStore#upsertchat)
+
+***
+
+### getChat() {#getchat}
+
+```ts
+getChat(chatId): Promise<StoredChat | undefined>;
+```
+
+Defined in: [store/NamespacedStore.ts:188](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L188)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+
+#### Returns
+
+`Promise`\<[`StoredChat`](/api/core/interfaces/StoredChat) \| `undefined`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getChat`](/api/core/interfaces/IStore#getchat)
+
+***
+
+### listChats() {#listchats}
+
+```ts
+listChats(options?): Promise<StoredChat[]>;
+```
+
+Defined in: [store/NamespacedStore.ts:192](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L192)
+
+Every chat, or only those whose id starts with `options.prefix`. A store may ignore the
+options and return more than asked (callers filter), but then a backend shared by several
+bots sends all of their records to each one. Same for the other listings.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `options?` | [`StoreListOptions`](/api/core/interfaces/StoreListOptions) |
+
+#### Returns
+
+`Promise`\<[`StoredChat`](/api/core/interfaces/StoredChat)[]\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`listChats`](/api/core/interfaces/IStore#listchats)
+
+***
+
+### deleteChat() {#deletechat}
+
+```ts
+deleteChat(chatId): Promise<void>;
+```
+
+Defined in: [store/NamespacedStore.ts:197](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L197)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`deleteChat`](/api/core/interfaces/IStore#deletechat)
+
+***
+
+### upsertContact() {#upsertcontact}
+
+```ts
+upsertContact(contact): Promise<void>;
+```
+
+Defined in: [store/NamespacedStore.ts:201](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L201)
+
+Shallow-merge `contact` onto the stored record; same `undefined` = unset rule as [upsertChat](/api/core/interfaces/IStore#upsertchat).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `contact` | [`StoredContact`](/api/core/interfaces/StoredContact) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`upsertContact`](/api/core/interfaces/IStore#upsertcontact)
+
+***
+
+### getContact() {#getcontact}
+
+```ts
+getContact(userId): Promise<StoredContact | undefined>;
+```
+
+Defined in: [store/NamespacedStore.ts:204](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L204)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+
+#### Returns
+
+`Promise`\<[`StoredContact`](/api/core/interfaces/StoredContact) \| `undefined`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getContact`](/api/core/interfaces/IStore#getcontact)
+
+***
+
+### listContacts() {#listcontacts}
+
+```ts
+listContacts(options?): Promise<StoredContact[]>;
+```
+
+Defined in: [store/NamespacedStore.ts:208](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L208)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `options?` | [`StoreListOptions`](/api/core/interfaces/StoreListOptions) |
+
+#### Returns
+
+`Promise`\<[`StoredContact`](/api/core/interfaces/StoredContact)[]\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`listContacts`](/api/core/interfaces/IStore#listcontacts)
+
+***
+
+### deleteContact() {#deletecontact}
+
+```ts
+deleteContact(userId): Promise<void>;
+```
+
+Defined in: [store/NamespacedStore.ts:213](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L213)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`deleteContact`](/api/core/interfaces/IStore#deletecontact)
+
+***
+
+### getCursor() {#getcursor}
+
+```ts
+getCursor(key): Promise<string | undefined>;
+```
+
+Defined in: [store/NamespacedStore.ts:217](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L217)
+
+Delivery cursor for long-poll/webhook transports (Telegram update_id).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<`string` \| `undefined`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getCursor`](/api/core/interfaces/IStore#getcursor)
+
+***
+
+### setCursor() {#setcursor}
+
+```ts
+setCursor(key, value): Promise<void>;
+```
+
+Defined in: [store/NamespacedStore.ts:220](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L220)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `value` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`setCursor`](/api/core/interfaces/IStore#setcursor)
+
+***
+
+### getConversation() {#getconversation}
+
+```ts
+getConversation(key): Promise<AIMessage[] | undefined>;
+```
+
+Defined in: [store/NamespacedStore.ts:224](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L224)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<[`AIMessage`](/api/core/interfaces/AIMessage)[] \| `undefined`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getConversation`](/api/core/interfaces/IStore#getconversation)
+
+***
+
+### setConversation() {#setconversation}
+
+```ts
+setConversation(key, messages): Promise<void>;
+```
+
+Defined in: [store/NamespacedStore.ts:227](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L227)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `messages` | [`AIMessage`](/api/core/interfaces/AIMessage)[] |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`setConversation`](/api/core/interfaces/IStore#setconversation)
+
+***
+
+### clearConversation() {#clearconversation}
+
+```ts
+clearConversation(key): Promise<void>;
+```
+
+Defined in: [store/NamespacedStore.ts:230](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L230)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`clearConversation`](/api/core/interfaces/IStore#clearconversation)
+
+***
+
+### getCheckpoint() {#getcheckpoint}
+
+```ts
+getCheckpoint(key): Promise<FlowCheckpoint | undefined>;
+```
+
+Defined in: [store/NamespacedStore.ts:234](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L234)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<[`FlowCheckpoint`](/api/core/interfaces/FlowCheckpoint) \| `undefined`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getCheckpoint`](/api/core/interfaces/IStore#getcheckpoint)
+
+***
+
+### setCheckpoint() {#setcheckpoint}
+
+```ts
+setCheckpoint(key, checkpoint): Promise<void>;
+```
+
+Defined in: [store/NamespacedStore.ts:237](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L237)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `checkpoint` | [`FlowCheckpoint`](/api/core/interfaces/FlowCheckpoint) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`setCheckpoint`](/api/core/interfaces/IStore#setcheckpoint)
+
+***
+
+### clearCheckpoint() {#clearcheckpoint}
+
+```ts
+clearCheckpoint(key): Promise<void>;
+```
+
+Defined in: [store/NamespacedStore.ts:240](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L240)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`clearCheckpoint`](/api/core/interfaces/IStore#clearcheckpoint)
+
+***
+
+### listCheckpoints() {#listcheckpoints}
+
+```ts
+listCheckpoints(options?): Promise<[string, FlowCheckpoint][]>;
+```
+
+Defined in: [store/NamespacedStore.ts:243](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L243)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `options?` | [`StoreListOptions`](/api/core/interfaces/StoreListOptions) |
+
+#### Returns
+
+`Promise`\<\[`string`, [`FlowCheckpoint`](/api/core/interfaces/FlowCheckpoint)\][]\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`listCheckpoints`](/api/core/interfaces/IStore#listcheckpoints)
+
+***
+
+### start() {#start}
+
+```ts
+start(): Promise<void>;
+```
+
+Defined in: [store/NamespacedStore.ts:250](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L250)
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`start`](/api/core/interfaces/IStore#start)
+
+***
+
+### stop() {#stop}
+
+```ts
+stop(): Promise<void>;
+```
+
+Defined in: [store/NamespacedStore.ts:251](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/NamespacedStore.ts#L251)
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`stop`](/api/core/interfaces/IStore#stop)

@@ -1,0 +1,70 @@
+---
+title: "EditResult"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/messaging.ts:117](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L117)
+
+Result of `ctx.edit()`: a [SentMessage](/api/core/interfaces/SentMessage)-shaped object plus whether it was edited in place.
+
+## Properties
+
+### ref {#ref}
+
+```ts
+ref: MessageRef;
+```
+
+Defined in: [core/messaging.ts:118](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L118)
+
+***
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [core/messaging.ts:119](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L119)
+
+***
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [core/messaging.ts:120](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L120)
+
+***
+
+### raw? {#raw}
+
+```ts
+raw?: unknown;
+```
+
+Defined in: [core/messaging.ts:121](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L121)
+
+***
+
+### skipped? {#skipped}
+
+```ts
+skipped?: boolean;
+```
+
+Defined in: [core/messaging.ts:122](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L122)
+
+***
+
+### edited {#edited}
+
+```ts
+edited: boolean;
+```
+
+Defined in: [core/messaging.ts:124](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L124)
+
+`true` when the provider edited the message in place; `false` on fallback or skip.

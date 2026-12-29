@@ -1,0 +1,49 @@
+---
+title: "ConversationHandoverEvent"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [coordination/types.ts:331](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L331)
+
+Payload of the `'coordination:handover'` bot event.
+
+## Properties
+
+### key {#key}
+
+```ts
+key: string;
+```
+
+Defined in: [coordination/types.ts:332](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L332)
+
+***
+
+### name {#name}
+
+```ts
+name: string;
+```
+
+Defined in: [coordination/types.ts:333](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L333)
+
+***
+
+### outcome {#outcome}
+
+```ts
+outcome: 
+  | "expired"
+  | "changed"
+  | "resumed"
+  | "notified"
+  | "restarted"
+  | "migrated"
+  | "dropped";
+```
+
+Defined in: [coordination/types.ts:339](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L339)
+
+`'resumed'` a forwarded flow continued; `'notified'` / `'restarted'` / `'migrated'` the
+fallback ran; `'dropped'` nothing was done (the message routed normally); `'expired'`
+the entry outlived its TTL; `'changed'` a forwarded flow changed and was dropped.

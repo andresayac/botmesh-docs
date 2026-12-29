@@ -1,0 +1,47 @@
+---
+title: "CapabilityContractError"
+description: "Class exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/capabilityContract.ts:48](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/capabilityContract.ts#L48)
+
+Thrown by [assertCapabilityContract](/api/core/testing/functions/assertCapabilityContract); carries every violation found.
+
+## Extends
+
+- `Error`
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new CapabilityContractError(providerId, violations): CapabilityContractError;
+```
+
+Defined in: [testing/capabilityContract.ts:50](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/capabilityContract.ts#L50)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `providerId` | `string` |
+| `violations` | [`CapabilityViolation`](/api/core/testing/interfaces/CapabilityViolation)[] |
+
+#### Returns
+
+`CapabilityContractError`
+
+#### Overrides
+
+`Error.constructor`
+
+## Properties
+
+### violations {#violations}
+
+```ts
+readonly violations: CapabilityViolation[];
+```
+
+Defined in: [testing/capabilityContract.ts:49](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/capabilityContract.ts#L49)

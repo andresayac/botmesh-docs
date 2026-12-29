@@ -1,0 +1,94 @@
+---
+title: "CallEvent"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:468](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L468)
+
+An inbound call notification. Transports may emit several per call (one per
+status update) with the same `id`.
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [core/provider.ts:469](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L469)
+
+***
+
+### from {#from}
+
+```ts
+from: string;
+```
+
+Defined in: [core/provider.ts:474](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L474)
+
+The caller, resolved to the SAME canonical id their messages carry as
+`senderId` (the identity-stability contract applies to calls too).
+
+***
+
+### status {#status}
+
+```ts
+status: string;
+```
+
+Defined in: [core/provider.ts:476](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L476)
+
+Transport status, e.g. WhatsApp `offer` / `ringing` / `reject` / `timeout` / `terminate`.
+
+***
+
+### chatId? {#chatid}
+
+```ts
+chatId?: string;
+```
+
+Defined in: [core/provider.ts:481](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L481)
+
+The chat the call belongs to: the group for a group call. Omitted → the DM
+with the caller (`from`).
+
+***
+
+### isGroup? {#isgroup}
+
+```ts
+isGroup?: boolean;
+```
+
+Defined in: [core/provider.ts:483](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L483)
+
+`true` when `chatId` is a group (a group call). Provider-set, like `ChatInfo.isGroup`.
+
+***
+
+### isVideo? {#isvideo}
+
+```ts
+isVideo?: boolean;
+```
+
+Defined in: [core/provider.ts:485](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L485)
+
+`true` for a video call, when the transport says so.
+
+***
+
+### offline? {#offline}
+
+```ts
+offline?: boolean;
+```
+
+Defined in: [core/provider.ts:490](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L490)
+
+`true` when the notification was delivered late (e.g. replayed after the bot
+reconnected) rather than while the call was ringing.

@@ -1,0 +1,54 @@
+---
+title: "ResumeEvent"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [gates/handoff.ts:131](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/handoff.ts#L131)
+
+Payload of the `'resume'` bot event.
+
+## Properties
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [gates/handoff.ts:132](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/handoff.ts#L132)
+
+***
+
+### at {#at}
+
+```ts
+at: number;
+```
+
+Defined in: [gates/handoff.ts:134](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/handoff.ts#L134)
+
+Epoch ms when the bot resumed.
+
+***
+
+### reason? {#reason}
+
+```ts
+reason?: string;
+```
+
+Defined in: [gates/handoff.ts:136](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/handoff.ts#L136)
+
+The reason passed to `bot.resume()`, if any.
+
+***
+
+### handoff {#handoff}
+
+```ts
+handoff: HandoffState;
+```
+
+Defined in: [gates/handoff.ts:138](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/handoff.ts#L138)
+
+The handoff that just ended.

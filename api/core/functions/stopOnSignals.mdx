@@ -1,0 +1,37 @@
+---
+title: "stopOnSignals()"
+description: "Function exported by @botmesh/core."
+---
+
+```ts
+function stopOnSignals(bot, options?): () => void;
+```
+
+Defined in: [ops/signals.ts:40](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/signals.ts#L40)
+
+Stop `bot` in order on `SIGINT`/`SIGTERM`, then exit: `docker stop`, systemd, Kubernetes and
+Ctrl-C let it finish the replies in progress instead of cutting them. A second signal, or a
+stop that takes 10 s more than `timeout`, exits at once with code 1. Give the platform's own
+grace period (`stop_grace_period`, `TimeoutStopSec`…) more time than that.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `bot` | \{ `stop`(`options`): `Promise`\<`void`\>; `logger`: [`LoggerLike`](/api/core/interfaces/LoggerLike); \} |
+| `bot.stop` | (`options`) => `Promise`\<`void`\> |
+| `bot.logger` | [`LoggerLike`](/api/core/interfaces/LoggerLike) |
+| `options?` | [`StopOnSignalsOptions`](/api/core/interfaces/StopOnSignalsOptions) |
+
+## Returns
+
+a function that removes the handlers.
+
+() => `void`
+
+## Example
+
+```ts
+stopOnSignals(bot)
+await bot.start()
+```

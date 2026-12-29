@@ -1,0 +1,50 @@
+---
+title: "ResolvedWaitOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [conversations/ConversationRuntime.ts:72](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L72)
+
+Wait options after defaults are applied and durations converted to milliseconds.
+
+## Properties
+
+### timeoutMs? {#timeoutms}
+
+```ts
+timeoutMs?: number;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:73](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L73)
+
+***
+
+### filter? {#filter}
+
+```ts
+filter?: (ctx) => boolean;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:74](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L74)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ctx` | [`RuntimeMessage`](/api/core/interfaces/RuntimeMessage) |
+
+#### Returns
+
+`boolean`
+
+***
+
+### accepts? {#accepts}
+
+```ts
+accepts?: WaitAccepts;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:76](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L76)
+
+What this wait takes as an answer; surfaced by `ConversationRuntime.inspect`.

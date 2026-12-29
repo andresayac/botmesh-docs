@@ -1,0 +1,1146 @@
+---
+title: "MessageContext<TTools, TRaw>"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:1068](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1068)
+
+The ergonomic context handed to every handler. Generic over `TRaw`. The
+reply helpers keep IDENTICAL signatures to v1 — internally each now builds an
+`OutboundContent` descriptor and calls `provider.send`, instead of hand-rolling
+Baileys JSON. `from`/`sender`/`body`/`type`/`isGroup` are read straight off the
+normalized `InboundMessage`, so user code and `keyFor` are unchanged.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-ttools"></a> `TTools` *extends* `object` | [`DefaultTools`](/api/core/interfaces/DefaultTools) |
+| <a id="type-parameter-traw"></a> `TRaw` | `unknown` |
+
+## Properties
+
+### body {#body}
+
+```ts
+body: string;
+```
+
+Defined in: [core/provider.ts:1070](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1070)
+
+***
+
+### from {#from}
+
+```ts
+from: string;
+```
+
+Defined in: [core/provider.ts:1071](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1071)
+
+***
+
+### sender {#sender}
+
+```ts
+sender: string;
+```
+
+Defined in: [core/provider.ts:1072](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1072)
+
+***
+
+### senderInfo {#senderinfo}
+
+```ts
+senderInfo: SenderInfo;
+```
+
+Defined in: [core/provider.ts:1073](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1073)
+
+***
+
+### pushName? {#pushname}
+
+```ts
+pushName?: string;
+```
+
+Defined in: [core/provider.ts:1074](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1074)
+
+***
+
+### chat {#chat}
+
+```ts
+chat: ChatInfo;
+```
+
+Defined in: [core/provider.ts:1075](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1075)
+
+***
+
+### type {#type}
+
+```ts
+type: MessageType;
+```
+
+Defined in: [core/provider.ts:1076](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1076)
+
+***
+
+### isGroup {#isgroup}
+
+```ts
+isGroup: boolean;
+```
+
+Defined in: [core/provider.ts:1077](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1077)
+
+***
+
+### isPrivate {#isprivate}
+
+```ts
+isPrivate: boolean;
+```
+
+Defined in: [core/provider.ts:1078](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1078)
+
+***
+
+### isFromMe {#isfromme}
+
+```ts
+isFromMe: boolean;
+```
+
+Defined in: [core/provider.ts:1079](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1079)
+
+***
+
+### mentions {#mentions}
+
+```ts
+mentions: string[];
+```
+
+Defined in: [core/provider.ts:1080](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1080)
+
+***
+
+### quoted? {#quoted}
+
+```ts
+quoted?: QuotedRef;
+```
+
+Defined in: [core/provider.ts:1081](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1081)
+
+***
+
+### media? {#media}
+
+```ts
+media?: MediaPayload;
+```
+
+Defined in: [core/provider.ts:1082](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1082)
+
+***
+
+### sharedLocation? {#sharedlocation}
+
+```ts
+sharedLocation?: InboundLocation;
+```
+
+Defined in: [core/provider.ts:1087](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1087)
+
+The location the user shared (`type === 'location'`), normalized by the provider;
+`undefined` otherwise. Named `sharedLocation` because `ctx.location()` SENDS one.
+
+***
+
+### sharedContacts? {#sharedcontacts}
+
+```ts
+sharedContacts?: InboundContact[];
+```
+
+Defined in: [core/provider.ts:1092](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1092)
+
+The contact cards the user shared (`type === 'contact'`), normalized by the provider;
+`undefined` otherwise. `ctx.contact()` SENDS one.
+
+***
+
+### threadId? {#threadid}
+
+```ts
+threadId?: string;
+```
+
+Defined in: [core/provider.ts:1094](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1094)
+
+Topic or thread of the chat this message belongs to (see [ChatInfo.threadId](/api/core/interfaces/ChatInfo#threadid)).
+
+***
+
+### ref {#ref}
+
+```ts
+ref: MessageRef;
+```
+
+Defined in: [core/provider.ts:1095](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1095)
+
+***
+
+### raw {#raw}
+
+```ts
+raw: TRaw;
+```
+
+Defined in: [core/provider.ts:1096](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1096)
+
+***
+
+### timestamp {#timestamp}
+
+```ts
+timestamp: number;
+```
+
+Defined in: [core/provider.ts:1101](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1101)
+
+When the message was sent, in epoch milliseconds (`new Date(ctx.timestamp)` works).
+A provider that still reports epoch seconds is converted.
+
+***
+
+### interaction? {#interaction}
+
+```ts
+interaction?: object;
+```
+
+Defined in: [core/provider.ts:1110](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1110)
+
+Present only when this context projects an interaction (Telegram/Discord).
+`acknowledge()` is a safe no-op on transports without ack (WhatsApp). On a transport
+with `capabilities.interactionsRequireAck` the core acks on its own; once that ack
+went out (after the first send or near the deadline), `acknowledge(text)` sends
+`text` as a regular reply instead.
+
+#### id
+
+```ts
+id: string;
+```
+
+#### data
+
+```ts
+data: string;
+```
+
+#### respondBy?
+
+```ts
+respondBy?: number;
+```
+
+***
+
+### call? {#call}
+
+```ts
+call?: CallEvent;
+```
+
+Defined in: [core/provider.ts:1117](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1117)
+
+Present only on the context the `CALL` trigger receives (`type === 'call'`):
+the provider's normalized call notification.
+
+***
+
+### capabilities? {#capabilities}
+
+```ts
+capabilities?: ProviderCapabilities;
+```
+
+Defined in: [core/provider.ts:1196](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1196)
+
+Capabilities of the provider this message came from (set on contexts built by a Bot).
+
+***
+
+### textFormat? {#textformat}
+
+```ts
+textFormat?: TextFormat;
+```
+
+Defined in: [core/provider.ts:1202](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1202)
+
+Rich-text dialect of THIS chat: the provider's `textFormatFor(chatId)`, else
+`capabilities.textFormat`. Unset = unknown (send Markdown untouched). Use it,
+not `capabilities.textFormat`, to format text for the chat (`@botmesh/ai` does).
+
+***
+
+### user {#user}
+
+```ts
+user: UserData;
+```
+
+Defined in: [core/provider.ts:1229](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1229)
+
+Persistent profile of the sender (`ctx.sender`), shared across chats — see
+[UserData](/api/core/interfaces/UserData). `ctx.user.ns('game')` scopes it to a namespace.
+
+***
+
+### lang {#lang}
+
+```ts
+lang: string;
+```
+
+Defined in: [core/provider.ts:1235](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1235)
+
+Resolved language of this message (normalized locale code, e.g. `'es'`, `'en'`).
+Order: `ctx.user` preference → provider-reported language → `i18n.detect` → default.
+
+***
+
+### defaultLang? {#defaultlang}
+
+```ts
+readonly defaultLang?: string;
+```
+
+Defined in: [core/provider.ts:1241](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1241)
+
+The bot's default locale (`lang` / `i18n.defaultLocale`, `'en'` unless configured), whatever
+[lang](#lang) resolved to. Plugins that ship their own built-in texts for a few
+languages use it as the fallback for a `lang` they do not cover.
+
+***
+
+### langSource? {#langsource}
+
+```ts
+langSource?: LangSource;
+```
+
+Defined in: [core/provider.ts:1248](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1248)
+
+Where [lang](#lang) came from (`'user'` | `'provider'` | `'detector'` | `'default'`);
+`undefined` while i18n is off (then `lang` is just the default locale). Plugins
+that want a real language signal (e.g. a speech-to-text hint) should ignore
+`'default'`. A hook that assigns `ctx.lang` directly does not update it.
+
+***
+
+### tools {#tools}
+
+```ts
+tools: TTools;
+```
+
+Defined in: [core/provider.ts:1265](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1265)
+
+## Methods
+
+### acknowledge() {#acknowledge}
+
+```ts
+acknowledge(text?): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1111](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1111)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `text?` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### ~~say()~~ {#say}
+
+```ts
+say(text, opts?): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1126](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1126)
+
+Send text to this chat. Same as [MessageContext.reply](#reply).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `text` | `string` |
+| `opts?` | [`ReplyOptions`](/api/core/interfaces/ReplyOptions) |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+#### Deprecated
+
+Use [MessageContext.reply](#reply) (`ctx.reply(text)`). The flow DSL's `.say()` step is not affected.
+
+***
+
+### reply() {#reply}
+
+```ts
+reply(text, opts?): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1128](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1128)
+
+Send text to this chat (`ctx.from`). The canonical text reply.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `text` | `string` |
+| `opts?` | [`ReplyOptions`](/api/core/interfaces/ReplyOptions) |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+***
+
+### ~~answer()~~ {#answer}
+
+```ts
+answer(text, opts?): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1130](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1130)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `text` | `string` |
+| `opts?` | [`ReplyOptions`](/api/core/interfaces/ReplyOptions) |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+#### Deprecated
+
+Use [MessageContext.reply](#reply) (`ctx.reply(text)`).
+
+***
+
+### ~~text()~~ {#text}
+
+```ts
+text(t, opts?): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1132](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1132)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `t` | `string` |
+| `opts?` | [`ReplyOptions`](/api/core/interfaces/ReplyOptions) |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+#### Deprecated
+
+Use [MessageContext.reply](#reply) (`ctx.reply(text)`).
+
+***
+
+### photo() {#photo}
+
+```ts
+photo(source, caption?): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1133](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1133)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `source` | [`MediaSource`](/api/core/type-aliases/MediaSource) |
+| `caption?` | `string` |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+***
+
+### video() {#video}
+
+```ts
+video(
+   source, 
+   caption?, 
+   opts?
+): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1134](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1134)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `source` | [`MediaSource`](/api/core/type-aliases/MediaSource) |
+| `caption?` | `string` |
+| `opts?` | \{ `gifPlayback?`: `boolean`; `ptv?`: `boolean`; \} |
+| `opts.gifPlayback?` | `boolean` |
+| `opts.ptv?` | `boolean` |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+***
+
+### audio() {#audio}
+
+```ts
+audio(source): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1135](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1135)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `source` | [`MediaSource`](/api/core/type-aliases/MediaSource) |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+***
+
+### voice() {#voice}
+
+```ts
+voice(source): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1136](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1136)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `source` | [`MediaSource`](/api/core/type-aliases/MediaSource) |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+***
+
+### file() {#file}
+
+```ts
+file(
+   source, 
+   filename?, 
+   caption?
+): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1137](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1137)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `source` | [`MediaSource`](/api/core/type-aliases/MediaSource) |
+| `filename?` | `string` |
+| `caption?` | `string` |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+***
+
+### sticker() {#sticker}
+
+```ts
+sticker(source, opts?): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1138](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1138)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `source` | [`MediaSource`](/api/core/type-aliases/MediaSource) |
+| `opts?` | \{ `pack?`: `string`; `author?`: `string`; \} |
+| `opts.pack?` | `string` |
+| `opts.author?` | `string` |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+***
+
+### location() {#location}
+
+```ts
+location(
+   lat, 
+   lng, 
+   name?
+): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1139](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1139)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `lat` | `number` |
+| `lng` | `number` |
+| `name?` | `string` |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+***
+
+### contact() {#contact}
+
+```ts
+contact(phone, displayName?): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1140](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1140)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `phone` | `string` |
+| `displayName?` | `string` |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+***
+
+### poll() {#poll}
+
+```ts
+poll(
+   question, 
+   options, 
+   multiSelect?
+): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1141](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1141)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `question` | `string` |
+| `options` | `string`[] |
+| `multiSelect?` | `boolean` |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+***
+
+### buttons() {#buttons}
+
+```ts
+buttons(text, buttons): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1142](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1142)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `text` | `string` |
+| `buttons` | [`Button`](/api/core/interfaces/Button)[] |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+***
+
+### react() {#react}
+
+```ts
+react(emoji, target?): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1148](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1148)
+
+React to the inbound message (or `target`). On a provider without
+`capabilities.reactions` it resolves a `skipped` result instead of rejecting.
+An empty `emoji` removes the reaction where the transport supports it.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `emoji` | `string` |
+| `target?` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+***
+
+### quote() {#quote}
+
+```ts
+quote(text, opts?): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1149](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1149)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `text` | `string` |
+| `opts?` | [`ReplyOptions`](/api/core/interfaces/ReplyOptions) |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+***
+
+### edit() {#edit}
+
+#### Call Signature
+
+```ts
+edit(content, opts?): Promise<EditResult>;
+```
+
+Defined in: [core/provider.ts:1159](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1159)
+
+Edit this context's own last reply (`ctx.edit(content)`, only when it has the same
+content kind and no `bot.send`/`bot.sendTo` went to the chat since; replies of other
+handler runs or other participants' flows are never targeted) or a given one
+(`ctx.edit(ref, content)`; a fallback send goes to `ref.chatId`). Native when the provider has `capabilities.edit` and
+`editMessage`; otherwise (or when the kind is not editable there) it falls back
+to sending a new message — `{ fallback: 'skip' }` sends nothing instead. Edits run
+the `before`/`after('send')` hooks (payload `edit: ref`); a hook abort resolves `skipped`.
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `content` | `string` \| [`OutboundContent`](/api/core/type-aliases/OutboundContent) |
+| `opts?` | [`EditOptions`](/api/core/interfaces/EditOptions) |
+
+##### Returns
+
+`Promise`\<[`EditResult`](/api/core/interfaces/EditResult)\>
+
+#### Call Signature
+
+```ts
+edit(
+   ref, 
+   content, 
+   opts?
+): Promise<EditResult>;
+```
+
+Defined in: [core/provider.ts:1160](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1160)
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+| `content` | `string` \| [`OutboundContent`](/api/core/type-aliases/OutboundContent) |
+| `opts?` | [`EditOptions`](/api/core/interfaces/EditOptions) |
+
+##### Returns
+
+`Promise`\<[`EditResult`](/api/core/interfaces/EditResult)\>
+
+***
+
+### supports() {#supports}
+
+```ts
+supports(feature): MessagingSupport;
+```
+
+Defined in: [core/provider.ts:1162](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1162)
+
+How the current provider supports a messaging feature (`native` / `degraded` / `unsupported`).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `feature` | [`MessagingFeature`](/api/core/type-aliases/MessagingFeature) |
+
+#### Returns
+
+[`MessagingSupport`](/api/core/type-aliases/MessagingSupport)
+
+***
+
+### ~~replyWithTyping()~~ {#replywithtyping}
+
+```ts
+replyWithTyping(text, msPerChar?): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1171](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1171)
+
+Show "typing…" for about `msPerChar` ms per character (40 by default, capped at 5 s),
+then send `text`. Ignores `BotConfig.typing`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `text` | `string` |
+| `msPerChar?` | `number` |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+#### Deprecated
+
+Use `ctx.reply(text, { typing: true })` (or a [TypingConfig](/api/core/interfaces/TypingConfig) object
+such as `{ typing: { charsPerSecond: 25, maxMs: 5000 } }`): it shares the bot-wide
+typing policy, refreshes the indicator and is dropped on stop/handoff like every paced reply.
+
+***
+
+### sendNative() {#sendnative}
+
+```ts
+sendNative(provider, payload): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1173](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1173)
+
+Escape hatch for transport-native content (templates, components).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `provider` | `string` |
+| `payload` | `unknown` |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+***
+
+### stream() {#stream}
+
+```ts
+stream(source, opts?): Promise<StreamResult>;
+```
+
+Defined in: [core/provider.ts:1180](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1180)
+
+Stream a reply that is still being generated (e.g. LLM tokens) to this chat,
+using the best strategy the provider supports (`capabilities.streaming`):
+native drafts, throttled edits, or sentence chunks with typing. Long text is
+split so no message exceeds `capabilities.maxTextLength`. See `StreamOptions`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `source` | [`StreamSource`](/api/core/type-aliases/StreamSource) |
+| `opts?` | [`StreamOptions`](/api/core/interfaces/StreamOptions) |
+
+#### Returns
+
+`Promise`\<[`StreamResult`](/api/core/interfaces/StreamResult)\>
+
+***
+
+### form()? {#form}
+
+```ts
+form?(definition, opts?): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/provider.ts:1188](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1188)
+
+Send a native form (`OutboundContent` kind `'form'`). Only meaningful when
+`capabilities.forms === 'native'`; other providers reject it with
+`UnsupportedContentError`. The submission arrives as an inbound message of
+type `'form'` (see `parseFormReply()`); `flow().form()` handles all of this.
+Set on contexts built by a Bot.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `definition` | [`FormDefinition`](/api/core/interfaces/FormDefinition) |
+| `opts?` | \{ `token?`: `string`; `nativeId?`: `string`; \} |
+| `opts.token?` | `string` |
+| `opts.nativeId?` | `string` |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+***
+
+### canRenderForm()? {#canrenderform}
+
+```ts
+canRenderForm?(definition, opts?): boolean;
+```
+
+Defined in: [core/provider.ts:1194](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1194)
+
+Whether the provider can render `definition` natively right now (see
+`IProvider.canRenderForm`). Set on contexts built by a Bot whose provider
+implements it; absent = assume yes when `capabilities.forms === 'native'`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `definition` | [`FormDefinition`](/api/core/interfaces/FormDefinition) |
+| `opts?` | \{ `nativeId?`: `string`; \} |
+| `opts.nativeId?` | `string` |
+
+#### Returns
+
+`boolean`
+
+***
+
+### markRead() {#markread}
+
+```ts
+markRead(): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1205](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1205)
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### typing() {#typing}
+
+```ts
+typing(): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1207](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1207)
+
+Show the typing indicator. Best-effort: never rejects (a provider failure is logged at debug).
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### recording() {#recording}
+
+```ts
+recording(): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1209](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1209)
+
+Show the recording-audio indicator. Best-effort like [typing](#typing).
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### delete() {#delete}
+
+```ts
+delete(): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1210](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1210)
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### handoff() {#handoff}
+
+```ts
+handoff(opts?): Promise<boolean>;
+```
+
+Defined in: [core/provider.ts:1218](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1218)
+
+Hand this chat (`from`) over to a human: the bot stops routing its messages until
+`bot.resume(chatId)`, and any conversation in the chat is cancelled silently.
+Resolves `true` if the chat was not already handed off. Safe to call without
+awaiting (the state flips synchronously). See `bot.handoff()`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `opts?` | [`HandoffOptions`](/api/core/interfaces/HandoffOptions) |
+
+#### Returns
+
+`Promise`\<`boolean`\>
+
+***
+
+### pass() {#pass}
+
+```ts
+pass(): void;
+```
+
+Defined in: [core/provider.ts:1221](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1221)
+
+#### Returns
+
+`void`
+
+***
+
+### abort() {#abort}
+
+```ts
+abort(): void;
+```
+
+Defined in: [core/provider.ts:1222](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1222)
+
+#### Returns
+
+`void`
+
+***
+
+### next()? {#next}
+
+```ts
+next?(): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1223](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1223)
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### t() {#t}
+
+```ts
+t(key, params?): string;
+```
+
+Defined in: [core/provider.ts:1254](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1254)
+
+Translate `key` (dot path) in [lang](#lang), interpolating `{param}` placeholders;
+`params.count` picks plural forms. Missing keys fall back to the default locale,
+then to the key itself. See `bot.locale()`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `params?` | [`TranslateParams`](/api/core/type-aliases/TranslateParams) |
+
+#### Returns
+
+`string`
+
+***
+
+### setLang() {#setlang}
+
+```ts
+setLang(code): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1263](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1263)
+
+Switch the sender's language: persists the registered locale serving `code`
+(`'en-GB'` → `'en'` when only `en` exists) to `ctx.user` (key `'lang'` by default)
+and updates [lang](#lang) for this message. Rejects with `TypeError` on an empty code
+or one no registered locale serves (nothing is stored), with `Error` while i18n is
+not enabled (no `bot.locale()` call and no `BotConfig.i18n`), and with
+`UserDataError` when the profile cannot be written.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `code` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>

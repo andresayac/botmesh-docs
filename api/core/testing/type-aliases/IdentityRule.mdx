@@ -1,0 +1,24 @@
+---
+title: "IdentityRule"
+description: "Type alias exported by @botmesh/core/testing."
+---
+
+```ts
+type IdentityRule = 
+  | "missing-id"
+  | "suspicious-id"
+  | "alias-mismatch"
+  | "chat-kind"
+  | "kind-drift"
+  | "unstable-sender"
+  | "unstable-chat"
+  | "unexpected-sender"
+  | "unexpected-chat"
+  | "unexpected-kind"
+  | "collapsed-humans"
+  | "bad-index";
+```
+
+Defined in: [testing/identityContract.ts:97](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L97)
+
+Machine-readable rule ids reported in [IdentityViolation.rule](/api/core/testing/interfaces/IdentityViolation#rule).

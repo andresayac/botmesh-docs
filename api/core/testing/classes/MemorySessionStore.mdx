@@ -1,0 +1,164 @@
+---
+title: "MemorySessionStore"
+description: "Class exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/MemorySessionStore.ts:9](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MemorySessionStore.ts#L9)
+
+In-memory [SessionStore](/api/core/spi/interfaces/SessionStore). Several providers can share one instance, like replicas share a database.
+
+## Implements
+
+- [`SessionStore`](/api/core/spi/interfaces/SessionStore)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new MemorySessionStore(): MemorySessionStore;
+```
+
+#### Returns
+
+`MemorySessionStore`
+
+## Methods
+
+### claim() {#claim}
+
+```ts
+claim(session): Promise<number>;
+```
+
+Defined in: [testing/MemorySessionStore.ts:18](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MemorySessionStore.ts#L18)
+
+Become the owner of `session`. Returns its new token: a positive safe integer.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `session` | `string` |
+
+#### Returns
+
+`Promise`\<`number`\>
+
+#### Implementation of
+
+[`SessionStore`](/api/core/spi/interfaces/SessionStore).[`claim`](/api/core/spi/interfaces/SessionStore#claim)
+
+***
+
+### read() {#read}
+
+```ts
+read(session, keys): Promise<Map<string, string>>;
+```
+
+Defined in: [testing/MemorySessionStore.ts:22](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MemorySessionStore.ts#L22)
+
+The stored values of `keys`; a key without a record is absent from the map.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `session` | `string` |
+| `keys` | readonly `string`[] |
+
+#### Returns
+
+`Promise`\<`Map`\<`string`, `string`\>\>
+
+#### Implementation of
+
+[`SessionStore`](/api/core/spi/interfaces/SessionStore).[`read`](/api/core/spi/interfaces/SessionStore#read)
+
+***
+
+### keys() {#keys}
+
+```ts
+keys(session, prefix): Promise<string[]>;
+```
+
+Defined in: [testing/MemorySessionStore.ts:32](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MemorySessionStore.ts#L32)
+
+The keys that start with `prefix` (`''` = all), in any order.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `session` | `string` |
+| `prefix` | `string` |
+
+#### Returns
+
+`Promise`\<`string`[]\>
+
+#### Implementation of
+
+[`SessionStore`](/api/core/spi/interfaces/SessionStore).[`keys`](/api/core/spi/interfaces/SessionStore#keys)
+
+***
+
+### write() {#write}
+
+```ts
+write(
+   session, 
+   token, 
+   changes
+): Promise<boolean>;
+```
+
+Defined in: [testing/MemorySessionStore.ts:36](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MemorySessionStore.ts#L36)
+
+Apply `changes` (`null` deletes the record) if `token` is still the session's token.
+Returns `false`, having written nothing, when it is not. With no changes it only checks.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `session` | `string` |
+| `token` | `number` |
+| `changes` | `ReadonlyMap`\<`string`, `string` \| `null`\> |
+
+#### Returns
+
+`Promise`\<`boolean`\>
+
+#### Implementation of
+
+[`SessionStore`](/api/core/spi/interfaces/SessionStore).[`write`](/api/core/spi/interfaces/SessionStore#write)
+
+***
+
+### clear() {#clear}
+
+```ts
+clear(session, token): Promise<boolean>;
+```
+
+Defined in: [testing/MemorySessionStore.ts:46](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MemorySessionStore.ts#L46)
+
+Delete every record of `session` if `token` is still its token; `false` when it is not.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `session` | `string` |
+| `token` | `number` |
+
+#### Returns
+
+`Promise`\<`boolean`\>
+
+#### Implementation of
+
+[`SessionStore`](/api/core/spi/interfaces/SessionStore).[`clear`](/api/core/spi/interfaces/SessionStore#clear)

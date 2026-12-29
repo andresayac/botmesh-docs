@@ -1,0 +1,88 @@
+---
+title: "LintDiagnostic"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [flows/lint.ts:74](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/lint.ts#L74)
+
+One finding. Plain data — safe to `JSON.stringify`, log or send to a dashboard.
+
+## Properties
+
+### code {#code}
+
+```ts
+code: LintCode;
+```
+
+Defined in: [flows/lint.ts:75](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/lint.ts#L75)
+
+***
+
+### severity {#severity}
+
+```ts
+severity: LintSeverity;
+```
+
+Defined in: [flows/lint.ts:76](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/lint.ts#L76)
+
+***
+
+### message {#message}
+
+```ts
+message: string;
+```
+
+Defined in: [flows/lint.ts:78](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/lint.ts#L78)
+
+Self-contained, human-readable explanation (names the flow and step).
+
+***
+
+### flow? {#flow}
+
+```ts
+flow?: string;
+```
+
+Defined in: [flows/lint.ts:80](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/lint.ts#L80)
+
+Conversation the finding belongs to; absent for a plain `bot.when()` handler route.
+
+***
+
+### nodeId? {#nodeid}
+
+```ts
+nodeId?: string;
+```
+
+Defined in: [flows/lint.ts:82](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/lint.ts#L82)
+
+Node id in `describeFlows()` output (Mermaid and JSON).
+
+***
+
+### path? {#path}
+
+```ts
+path?: string;
+```
+
+Defined in: [flows/lint.ts:84](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/lint.ts#L84)
+
+Step path inside the flow, e.g. `steps[2]` or `steps[0].options["x"].then.steps[1]`.
+
+***
+
+### trigger? {#trigger}
+
+```ts
+trigger?: string;
+```
+
+Defined in: [flows/lint.ts:86](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/lint.ts#L86)
+
+Label of the offending trigger (trigger diagnostics).

@@ -1,0 +1,136 @@
+---
+title: "OutboxClaimOptions"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [durability/types.ts:121](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L121)
+
+Options of [OutboxJournal.claimDue](/api/core/spi/interfaces/OutboxJournal#claimdue).
+
+## Extends
+
+- [`ClaimOptions`](/api/core/spi/interfaces/ClaimOptions)
+
+## Properties
+
+### owner {#owner}
+
+```ts
+owner: string;
+```
+
+Defined in: [durability/types.ts:91](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L91)
+
+Who takes the lease.
+
+#### Inherited from
+
+[`ClaimOptions`](/api/core/spi/interfaces/ClaimOptions).[`owner`](/api/core/spi/interfaces/ClaimOptions#owner)
+
+***
+
+### leaseMs {#leasems}
+
+```ts
+leaseMs: number;
+```
+
+Defined in: [durability/types.ts:93](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L93)
+
+Lease duration in ms.
+
+#### Inherited from
+
+[`ClaimOptions`](/api/core/spi/interfaces/ClaimOptions).[`leaseMs`](/api/core/spi/interfaces/ClaimOptions#leasems)
+
+***
+
+### now {#now}
+
+```ts
+now: number;
+```
+
+Defined in: [durability/types.ts:95](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L95)
+
+Current time (epoch ms).
+
+#### Inherited from
+
+[`ClaimOptions`](/api/core/spi/interfaces/ClaimOptions).[`now`](/api/core/spi/interfaces/ClaimOptions#now)
+
+***
+
+### limit {#limit}
+
+```ts
+limit: number;
+```
+
+Defined in: [durability/types.ts:105](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L105)
+
+Max records to claim.
+
+#### Inherited from
+
+[`ClaimOptions`](/api/core/spi/interfaces/ClaimOptions).[`limit`](/api/core/spi/interfaces/ClaimOptions#limit)
+
+***
+
+### reclaimOwn? {#reclaimown}
+
+```ts
+reclaimOwn?: boolean;
+```
+
+Defined in: [durability/types.ts:111](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L111)
+
+Also take records leased by `owner` itself whose lease has not expired yet: a
+restarted process with a stable `instanceId` reclaims what its previous
+incarnation left in flight, without waiting for the lease to expire.
+
+#### Inherited from
+
+[`ClaimOptions`](/api/core/spi/interfaces/ClaimOptions).[`reclaimOwn`](/api/core/spi/interfaces/ClaimOptions#reclaimown)
+
+***
+
+### partitions? {#partitions}
+
+```ts
+partitions?: (key) => boolean;
+```
+
+Defined in: [durability/types.ts:113](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L113)
+
+Only claim records whose partition (inbox) or chat (outbox) passes this filter (multi-replica ownership).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`boolean`
+
+#### Inherited from
+
+[`ClaimOptions`](/api/core/spi/interfaces/ClaimOptions).[`partitions`](/api/core/spi/interfaces/ClaimOptions#partitions)
+
+***
+
+### reclaimOwnBefore? {#reclaimownbefore}
+
+```ts
+reclaimOwnBefore?: number;
+```
+
+Defined in: [durability/types.ts:129](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L129)
+
+With `reclaimOwn`: re-claim an own `sending` record only when its lease ends before
+this time (epoch ms). A restarted replica's first sweep passes `recoveredAt + leaseMs`:
+the leases its dead incarnation took end earlier, the ones it took itself since then end
+later, so it never steals a send it is making (which would leave that send's completion
+with a superseded fencing token). A journal that ignores it re-claims every own lease.

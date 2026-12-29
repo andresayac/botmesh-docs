@@ -1,0 +1,64 @@
+---
+title: "SendHookContext"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/types.ts:146](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L146)
+
+Payload of the `'send'` hooks: every outbound send (`ctx.reply`, `bot.send`, broadcasts),
+plus edits (`edit`) and streamed output (`stream`). A `before` hook may rewrite `content`
+and `options` in place, or `abort()` to skip the send (it then resolves `skipped`).
+
+## Properties
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [core/types.ts:147](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L147)
+
+***
+
+### content {#content}
+
+```ts
+content: OutboundContent;
+```
+
+Defined in: [core/types.ts:148](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L148)
+
+***
+
+### options? {#options}
+
+```ts
+options?: SendOptions;
+```
+
+Defined in: [core/types.ts:149](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L149)
+
+***
+
+### stream? {#stream}
+
+```ts
+stream?: "message" | "edit" | "draft";
+```
+
+Defined in: [core/types.ts:151](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L151)
+
+Set on streamed output: a new message, a live edit or a native draft preview.
+
+***
+
+### edit? {#edit}
+
+```ts
+edit?: MessageRef;
+```
+
+Defined in: [core/types.ts:153](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L153)
+
+Set when the send edits an existing message in place (`ctx.edit()`).

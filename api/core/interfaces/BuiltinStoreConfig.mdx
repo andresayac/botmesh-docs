@@ -1,0 +1,48 @@
+---
+title: "BuiltinStoreConfig"
+description: "Interface exported by @botmesh/core."
+tag: "Deprecated"
+---
+
+Defined in: [core/provider.ts:1810](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1810)
+
+## Deprecated
+
+The type of the deprecated [BotConfig.storeConfig](/api/core/interfaces/BotConfig#storeconfig): pass
+`store: new MemoryStore(options)` (see `MemoryStoreOptions`) instead.
+
+## Properties
+
+### ~~file?~~ {#file}
+
+```ts
+file?: string;
+```
+
+Defined in: [core/provider.ts:1812](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1812)
+
+JSON file the in-memory store is loaded from and saved to.
+
+***
+
+### ~~maxMessagesPerChat?~~ {#maxmessagesperchat}
+
+```ts
+maxMessagesPerChat?: number;
+```
+
+Defined in: [core/provider.ts:1814](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1814)
+
+Most messages kept per chat.
+
+***
+
+### ~~autoSaveInterval?~~ {#autosaveinterval}
+
+```ts
+autoSaveInterval?: string | number;
+```
+
+Defined in: [core/provider.ts:1816](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1816)
+
+Autosave period of `file`: a duration (`'30s'`) or ms.

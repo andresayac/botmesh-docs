@@ -1,0 +1,46 @@
+---
+title: "ConversationError"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [conversations/errors.ts:13](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/errors.ts#L13)
+
+Base of the conversation control signals; `name` is the concrete class name.
+
+## Extends
+
+- `Error`
+
+## Extended by
+
+- [`ConversationTimeout`](/api/core/classes/ConversationTimeout)
+- [`ConversationCancelled`](/api/core/classes/ConversationCancelled)
+- [`ConversationEnded`](/api/core/classes/ConversationEnded)
+- [`ConversationGoto`](/api/core/classes/ConversationGoto)
+- [`RetriesExceeded`](/api/core/classes/RetriesExceeded)
+- [`ConversationRetry`](/api/core/classes/ConversationRetry)
+- [`RetryUnavailableError`](/api/core/classes/RetryUnavailableError)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new ConversationError(message?): ConversationError;
+```
+
+Defined in: [conversations/errors.ts:14](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/errors.ts#L14)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `message?` | `string` |
+
+#### Returns
+
+`ConversationError`
+
+#### Overrides
+
+`Error.constructor`

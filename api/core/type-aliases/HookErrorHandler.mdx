@@ -1,0 +1,29 @@
+---
+title: "HookErrorHandler<TCtx>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type HookErrorHandler<TCtx> = (ctx, error) => void | Promise<void>;
+```
+
+Defined in: [core/types.ts:134](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L134)
+
+An `error`-phase hook (`bot.onError`): receives the failing context and the error.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-tctx"></a> `TCtx` | `unknown` |
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ctx` | `TCtx` |
+| `error` | `unknown` |
+
+## Returns
+
+`void` \| `Promise`\<`void`\>

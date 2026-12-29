@@ -1,0 +1,24 @@
+---
+title: "parseTraceparent()"
+description: "Function exported by @botmesh/core/spi."
+---
+
+```ts
+function parseTraceparent(traceparent, tracestate?): SpanContextRef | undefined;
+```
+
+Defined in: [telemetry/w3c.ts:54](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/w3c.ts#L54)
+
+Parse a W3C `traceparent` (and an optional `tracestate`) into a remote span context, or
+`undefined` when it is malformed. A `tracestate` longer than 512 chars is dropped.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `traceparent` | `string` |
+| `tracestate?` | `string` |
+
+## Returns
+
+[`SpanContextRef`](/api/core/interfaces/SpanContextRef) \| `undefined`

@@ -1,0 +1,24 @@
+---
+title: "assertFormDefinition()"
+description: "Function exported by @botmesh/core/spi."
+---
+
+```ts
+function assertFormDefinition(def): void;
+```
+
+Defined in: [forms/validate.ts:67](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/validate.ts#L67)
+
+Throw a `TypeError` describing the first structural problem of `def` (bad id or
+field name, duplicate names, empty options, inconsistent bounds, invalid
+dates or patterns). Called by `flow().form()` at build time.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `def` | [`FormDefinition`](/api/core/interfaces/FormDefinition) |
+
+## Returns
+
+`void`

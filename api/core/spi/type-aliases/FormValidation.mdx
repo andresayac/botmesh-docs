@@ -1,0 +1,20 @@
+---
+title: "FormValidation"
+description: "Type alias exported by @botmesh/core/spi."
+---
+
+```ts
+type FormValidation = 
+  | {
+  ok: true;
+  values: FormValues;
+}
+  | {
+  ok: false;
+  errors: FormFieldError[];
+};
+```
+
+Defined in: [forms/validate.ts:366](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/validate.ts#L366)
+
+Result of [validateFormValues](/api/core/spi/functions/validateFormValues).

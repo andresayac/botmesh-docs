@@ -1,0 +1,77 @@
+---
+title: "DurableTaskOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/types.ts:371](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L371)
+
+Options that make a `schedule`/`every`/`delay` task durable: its next run time is
+persisted in the scheduler's `ScheduleStore` under `id`, so it survives restarts, and
+each occurrence is claimed under a fenced lease so only one replica runs it.
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [core/types.ts:377](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L377)
+
+Stable task id, unique per bot (the bot's store namespace is applied, so two bots
+sharing a backend never collide). The schedule's state is keyed by it: keep it
+stable across deploys. Registering the same id twice throws a `TypeError`.
+
+***
+
+### missed? {#missed}
+
+```ts
+missed?: MissedRunPolicy;
+```
+
+Defined in: [core/types.ts:379](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L379)
+
+Policy for occurrences missed while no scheduler ran. Default `'skip'`.
+
+***
+
+### maxCatchUp? {#maxcatchup}
+
+```ts
+maxCatchUp?: number;
+```
+
+Defined in: [core/types.ts:381](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L381)
+
+Most missed slots one `'catch-up'` runs. Default `10`. Positive integer.
+
+***
+
+### leaseMs? {#leasems}
+
+```ts
+leaseMs?: string | number;
+```
+
+Defined in: [core/types.ts:387](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L387)
+
+How long one claimed occurrence stays leased to this process: a duration (`'2m'`)
+or ms. Renewed every third of it while the handler runs; a crashed runner's
+occurrence is retried by another process once it expires. Default `'60s'`.
+
+***
+
+### timeZone? {#timezone}
+
+```ts
+timeZone?: string;
+```
+
+Defined in: [core/types.ts:394](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L394)
+
+Cron tasks only (a `TypeError` on `every`/`delay`): the IANA zone the cron fields are
+read in, with the daylight-saving rules of [CronTaskOptions.timeZone](/api/core/interfaces/CronTaskOptions#timezone). Default:
+`SchedulerOptions.timeZone`, else the process zone. The zone is part of the stored spec
+(`TZ=<zone> <cron>`), so adding or changing it recomputes the task's next run.

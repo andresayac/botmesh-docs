@@ -1,0 +1,172 @@
+---
+title: "KvDurability"
+description: "Class exported by @botmesh/core/spi."
+---
+
+Defined in: [durability/journal.ts:387](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L387)
+
+A [DurabilityBackend](/api/core/interfaces/DurabilityBackend) over any [DurableKv](/api/core/interfaces/DurableKv). Store packages build their
+backends this way (`new KvDurability(new PostgresDurableKv(pool))`).
+
+## Extended by
+
+- [`MemoryDurability`](/api/core/classes/MemoryDurability)
+- [`FileDurability`](/api/core/classes/FileDurability)
+
+## Implements
+
+- [`DurabilityBackend`](/api/core/interfaces/DurabilityBackend)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new KvDurability(kv, options?): KvDurability;
+```
+
+Defined in: [durability/journal.ts:393](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L393)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `kv` | [`DurableKv`](/api/core/interfaces/DurableKv) |
+| `options?` | [`KvDurabilityOptions`](/api/core/spi/interfaces/KvDurabilityOptions) |
+
+#### Returns
+
+`KvDurability`
+
+## Properties
+
+### inbox {#inbox}
+
+```ts
+readonly inbox: InboxJournal;
+```
+
+Defined in: [durability/journal.ts:388](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L388)
+
+#### Implementation of
+
+[`DurabilityBackend`](/api/core/interfaces/DurabilityBackend).[`inbox`](/api/core/interfaces/DurabilityBackend#inbox)
+
+***
+
+### outbox {#outbox}
+
+```ts
+readonly outbox: OutboxJournal;
+```
+
+Defined in: [durability/journal.ts:389](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L389)
+
+#### Implementation of
+
+[`DurabilityBackend`](/api/core/interfaces/DurabilityBackend).[`outbox`](/api/core/interfaces/DurabilityBackend#outbox)
+
+***
+
+### exclusive {#exclusive}
+
+```ts
+readonly exclusive: boolean;
+```
+
+Defined in: [durability/journal.ts:390](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L390)
+
+`true` when only one process can use the backend at a time (memory, file). A restarted
+process then knows every lease of its `instanceId` is its own dead incarnation's.
+
+#### Implementation of
+
+[`DurabilityBackend`](/api/core/interfaces/DurabilityBackend).[`exclusive`](/api/core/interfaces/DurabilityBackend#exclusive)
+
+***
+
+### scopeName {#scopename}
+
+```ts
+readonly scopeName: string | undefined;
+```
+
+Defined in: [durability/journal.ts:392](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L392)
+
+The scope of this view (`undefined` = the unscoped tables).
+
+***
+
+### kv {#kv}
+
+```ts
+readonly kv: DurableKv;
+```
+
+Defined in: [durability/journal.ts:393](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L393)
+
+## Methods
+
+### scope() {#scope}
+
+```ts
+scope(name): KvDurability;
+```
+
+Defined in: [durability/journal.ts:402](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L402)
+
+A view over the same KV holding only the records of `name` (tables `inbox:<name>` / `outbox:<name>`).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+
+#### Returns
+
+`KvDurability`
+
+#### Implementation of
+
+[`DurabilityBackend`](/api/core/interfaces/DurabilityBackend).[`scope`](/api/core/interfaces/DurabilityBackend#scope)
+
+***
+
+### start() {#start}
+
+```ts
+start(): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:407](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L407)
+
+Called by `bot.start()` before anything is replayed.
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`DurabilityBackend`](/api/core/interfaces/DurabilityBackend).[`start`](/api/core/interfaces/DurabilityBackend#start)
+
+***
+
+### stop() {#stop}
+
+```ts
+stop(): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:408](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L408)
+
+Called by `bot.stop()` after the provider stopped.
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`DurabilityBackend`](/api/core/interfaces/DurabilityBackend).[`stop`](/api/core/interfaces/DurabilityBackend#stop)

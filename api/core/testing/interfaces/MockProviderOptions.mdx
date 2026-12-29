@@ -1,0 +1,150 @@
+---
+title: "MockProviderOptions"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/MockProvider.ts:139](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L139)
+
+Options of [MockProvider](/api/core/testing/classes/MockProvider).
+
+## Properties
+
+### streaming? {#streaming}
+
+```ts
+streaming?: StreamingMode;
+```
+
+Defined in: [testing/MockProvider.ts:145](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L145)
+
+Streaming mode to simulate (`capabilities.streaming`). `'edit'` also exposes
+`editMessage` (recorded in `edits`); `'draft'` exposes `sendDraft` (recorded in
+`drafts`) and `editMessage`. Default `'none'` (no edit, no drafts).
+
+***
+
+### maxTextLength? {#maxtextlength}
+
+```ts
+maxTextLength?: number;
+```
+
+Defined in: [testing/MockProvider.ts:147](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L147)
+
+`capabilities.maxTextLength` to simulate. Default: unset.
+
+***
+
+### maxTextBytes? {#maxtextbytes}
+
+```ts
+maxTextBytes?: number;
+```
+
+Defined in: [testing/MockProvider.ts:149](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L149)
+
+`capabilities.maxTextBytes` (UTF-8) to simulate. Default: unset.
+
+***
+
+### textFormat? {#textformat}
+
+```ts
+textFormat?: TextFormat;
+```
+
+Defined in: [testing/MockProvider.ts:151](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L151)
+
+`capabilities.textFormat` to simulate (e.g. `'whatsapp'`). Default: unset.
+
+***
+
+### buttons? {#buttons}
+
+```ts
+buttons?: boolean;
+```
+
+Defined in: [testing/MockProvider.ts:156](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L156)
+
+Native buttons to simulate (`capabilities.buttons` and the `'buttons'` content
+kind). `false` simulates a channel without them (Baileys, SMS…). Default `true`.
+
+***
+
+### textFormatFor? {#textformatfor}
+
+```ts
+textFormatFor?: (chatId) => TextFormat | undefined;
+```
+
+Defined in: [testing/MockProvider.ts:161](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L161)
+
+Per-chat text format to simulate (`IProvider.textFormatFor`), e.g. a provider that
+serves WhatsApp and SMS chats. Default: unset (the mock has no `textFormatFor`).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+
+#### Returns
+
+[`TextFormat`](/api/core/type-aliases/TextFormat) \| `undefined`
+
+***
+
+### supports? {#supports}
+
+```ts
+supports?: MockProviderSupports;
+```
+
+Defined in: [testing/MockProvider.ts:169](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L169)
+
+Which optional seams the mock exposes. A disabled seam is hidden (the instance
+property reads `undefined`), so the bot treats it exactly like a provider that
+lacks the method. Defaults follow `streaming`: `edit` and `delete` when it is not
+`'none'`, `drafts` when it is `'draft'`. When left unset, a subclass's own
+override of the method is never hidden; an explicit `false` hides it too.
+
+***
+
+### exclusiveSession? {#exclusivesession}
+
+```ts
+exclusiveSession?: boolean;
+```
+
+Defined in: [testing/MockProvider.ts:175](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L175)
+
+`capabilities.exclusiveSession` to simulate: a transport that allows one live
+connection (Baileys). Multi-replica coordination then starts the mock on the elected
+replica only. Default: unset.
+
+***
+
+### maxJournal? {#maxjournal}
+
+```ts
+maxJournal?: number;
+```
+
+Defined in: [testing/MockProvider.ts:180](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L180)
+
+Cap of [MockProvider.journal](/api/core/testing/classes/MockProvider#journal); the oldest entries are dropped first (default
+`10000`, `Infinity` disables the cap). `outbox` is never capped.
+
+***
+
+### interactionsRequireAck? {#interactionsrequireack}
+
+```ts
+interactionsRequireAck?: boolean;
+```
+
+Defined in: [testing/MockProvider.ts:185](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L185)
+
+`capabilities.interactionsRequireAck` to simulate (Discord): the bot then acknowledges
+every interaction on its own (see `ctx.acknowledge()`). Default `false`.

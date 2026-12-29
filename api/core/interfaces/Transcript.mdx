@@ -1,0 +1,94 @@
+---
+title: "Transcript"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [testing/transcripts/format.ts:87](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L87)
+
+A golden transcript (schema [TRANSCRIPT\_VERSION](/api/core/variables/TRANSCRIPT_VERSION)).
+
+## Properties
+
+### format {#format}
+
+```ts
+format: "botmesh/transcript";
+```
+
+Defined in: [testing/transcripts/format.ts:88](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L88)
+
+***
+
+### version {#version}
+
+```ts
+version: 1;
+```
+
+Defined in: [testing/transcripts/format.ts:89](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L89)
+
+***
+
+### name? {#name}
+
+```ts
+name?: string;
+```
+
+Defined in: [testing/transcripts/format.ts:90](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L90)
+
+***
+
+### description? {#description}
+
+```ts
+description?: string;
+```
+
+Defined in: [testing/transcripts/format.ts:91](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L91)
+
+***
+
+### source? {#source}
+
+```ts
+source?: "store" | "replay" | "recorder" | "manual";
+```
+
+Defined in: [testing/transcripts/format.ts:93](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L93)
+
+Where the turns came from.
+
+***
+
+### redacted? {#redacted}
+
+```ts
+redacted?: boolean;
+```
+
+Defined in: [testing/transcripts/format.ts:95](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L95)
+
+`true` once [redactTranscript](/api/core/functions/redactTranscript) ran over it.
+
+***
+
+### startedAt? {#startedat}
+
+```ts
+startedAt?: number;
+```
+
+Defined in: [testing/transcripts/format.ts:97](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L97)
+
+Epoch ms of the first turn. Dropped by redaction.
+
+***
+
+### turns {#turns}
+
+```ts
+turns: TranscriptTurn[];
+```
+
+Defined in: [testing/transcripts/format.ts:98](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L98)

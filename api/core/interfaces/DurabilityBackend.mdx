@@ -1,0 +1,102 @@
+---
+title: "DurabilityBackend"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [durability/types.ts:325](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L325)
+
+A durability backend: the two journals plus optional lifecycle.
+
+## Extended by
+
+- [`CrashableBackend`](/api/core/testing/interfaces/CrashableBackend)
+
+## Properties
+
+### inbox {#inbox}
+
+```ts
+readonly inbox: InboxJournal;
+```
+
+Defined in: [durability/types.ts:326](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L326)
+
+***
+
+### outbox {#outbox}
+
+```ts
+readonly outbox: OutboxJournal;
+```
+
+Defined in: [durability/types.ts:327](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L327)
+
+***
+
+### exclusive? {#exclusive}
+
+```ts
+readonly exclusive?: boolean;
+```
+
+Defined in: [durability/types.ts:332](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L332)
+
+`true` when only one process can use the backend at a time (memory, file). A restarted
+process then knows every lease of its `instanceId` is its own dead incarnation's.
+
+## Methods
+
+### scope()? {#scope}
+
+```ts
+scope?(name): DurabilityBackend;
+```
+
+Defined in: [durability/types.ts:339](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L339)
+
+A view of the same storage holding only the records of `name`. The bot opens the view
+of its namespace (tenant, environment, bot, connection), so several bots can share one
+backend: each claims, replays and deduplicates only its own records, and explicit
+idempotency keys are per bot. A backend without `scope` must not be shared between bots.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+
+#### Returns
+
+`DurabilityBackend`
+
+***
+
+### start()? {#start}
+
+```ts
+start?(): Promise<void>;
+```
+
+Defined in: [durability/types.ts:341](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L341)
+
+Called by `bot.start()` before anything is replayed.
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### stop()? {#stop}
+
+```ts
+stop?(): Promise<void>;
+```
+
+Defined in: [durability/types.ts:343](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L343)
+
+Called by `bot.stop()` after the provider stopped.
+
+#### Returns
+
+`Promise`\<`void`\>

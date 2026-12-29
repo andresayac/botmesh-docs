@@ -1,0 +1,76 @@
+---
+title: "FlowGraphGroup"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [flows/describe.ts:210](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L210)
+
+An inline `then` sub-flow drawn inside its parent flow (a nested Mermaid subgraph).
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [flows/describe.ts:211](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L211)
+
+***
+
+### label {#label}
+
+```ts
+label: string;
+```
+
+Defined in: [flows/describe.ts:212](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L212)
+
+***
+
+### via? {#via}
+
+```ts
+via?: "then" | "use";
+```
+
+Defined in: [flows/describe.ts:214](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L214)
+
+How the sub-flow is entered: a `choose` option's `then` (default) or a `.use()` step.
+
+***
+
+### flow {#flow}
+
+```ts
+flow: string;
+```
+
+Defined in: [flows/describe.ts:216](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L216)
+
+Owning [FlowGraphFlow](/api/core/interfaces/FlowGraphFlow) id.
+
+***
+
+### parent? {#parent}
+
+```ts
+parent?: string;
+```
+
+Defined in: [flows/describe.ts:218](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L218)
+
+Enclosing group id, for sub-flows nested inside sub-flows.
+
+***
+
+### subflow {#subflow}
+
+```ts
+subflow: string;
+```
+
+Defined in: [flows/describe.ts:220](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L220)
+
+Id of the inline sub-flow.

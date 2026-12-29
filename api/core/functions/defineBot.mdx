@@ -1,0 +1,34 @@
+---
+title: "defineBot()"
+description: "Function exported by @botmesh/core."
+---
+
+```ts
+function defineBot<F>(factory): F;
+```
+
+Defined in: [dev/defineBot.ts:67](https://github.com/andresayac/botmesh/blob/main/packages/core/src/dev/defineBot.ts#L67)
+
+Declare a bot factory. Returns the SAME function (typed and branded), so it
+can be default-exported for `botmesh dev` and called directly with a real
+provider for production.
+
+## Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-f"></a> `F` *extends* [`BotFactory`](/api/core/type-aliases/BotFactory) |
+
+## Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `factory` | `F` | `(provider) => Bot` — build your bot around the given provider. |
+
+## Returns
+
+`F`
+
+## Throws
+
+when `factory` is not a function.

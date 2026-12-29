@@ -1,0 +1,23 @@
+---
+title: "normalizeLocale()"
+description: "Function exported by @botmesh/core/spi."
+---
+
+```ts
+function normalizeLocale(code): string | undefined;
+```
+
+Defined in: [i18n/I18n.ts:73](https://github.com/andresayac/botmesh/blob/main/packages/core/src/i18n/I18n.ts#L73)
+
+Normalize a locale code: trimmed, lower-case, `_` → `-` (`' EN_us '` → `'en-us'`).
+Returns `undefined` for anything that is not a non-empty string.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `code` | `unknown` |
+
+## Returns
+
+`string` \| `undefined`

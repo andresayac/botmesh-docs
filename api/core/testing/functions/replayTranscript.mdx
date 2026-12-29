@@ -1,0 +1,29 @@
+---
+title: "replayTranscript()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function replayTranscript(
+   transcript, 
+   createBot, 
+   options?
+): Promise<ReplayResult>;
+```
+
+Defined in: [testing/transcripts/replay.ts:165](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L165)
+
+Replay `transcript` against the bot returned by `createBot` and diff the
+replies. The bot is started before the first turn and stopped at the end.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `transcript` | [`Transcript`](/api/core/interfaces/Transcript) |
+| `createBot` | [`ReplayBotFactory`](/api/core/testing/type-aliases/ReplayBotFactory) |
+| `options?` | [`ReplayOptions`](/api/core/testing/interfaces/ReplayOptions) |
+
+## Returns
+
+`Promise`\<[`ReplayResult`](/api/core/testing/interfaces/ReplayResult)\>

@@ -1,0 +1,19 @@
+---
+title: "FlowStateMerge<S, T>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type FlowStateMerge<S, T> = { [P in keyof S | keyof T]: P extends keyof T ? T[P] : P extends keyof S ? S[P] : never };
+```
+
+Defined in: [flows/FlowBuilder.ts:63](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L63)
+
+`S` merged with `T` (keys of `T` win) — the state after `.use(subFlow)`.
+
+## Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-s"></a> `S` |
+| <a id="type-parameter-t"></a> `T` |

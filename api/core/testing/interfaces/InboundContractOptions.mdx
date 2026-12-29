@@ -1,0 +1,45 @@
+---
+title: "InboundContractOptions"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/inboundContract.ts:41](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/inboundContract.ts#L41)
+
+Tuning for [checkInboundContract](/api/core/testing/functions/checkInboundContract).
+
+## Properties
+
+### now? {#now}
+
+```ts
+now?: number;
+```
+
+Defined in: [testing/inboundContract.ts:43](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/inboundContract.ts#L43)
+
+Reference "now" (epoch ms) for the future check. Default `Date.now()`.
+
+***
+
+### maxFutureSkewMs? {#maxfutureskewms}
+
+```ts
+maxFutureSkewMs?: number;
+```
+
+Defined in: [testing/inboundContract.ts:45](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/inboundContract.ts#L45)
+
+How far past `now` a timestamp may be (clock skew). Default 24 h.
+
+***
+
+### minTimestamp? {#mintimestamp}
+
+```ts
+minTimestamp?: number;
+```
+
+Defined in: [testing/inboundContract.ts:50](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/inboundContract.ts#L50)
+
+Smallest plausible epoch-ms timestamp. Default `1e12` (September 2001): anything
+smaller is epoch seconds (or garbage).

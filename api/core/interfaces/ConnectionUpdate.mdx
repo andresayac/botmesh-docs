@@ -1,0 +1,91 @@
+---
+title: "ConnectionUpdate"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:751](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L751)
+
+Payload of the `'connection'` event: the new state, the auth artifact while
+authenticating (a QR string or a pairing code) and the reason when the connection closes.
+
+## Properties
+
+### state {#state}
+
+```ts
+state: ConnectionState;
+```
+
+Defined in: [core/provider.ts:752](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L752)
+
+***
+
+### authPayload? {#authpayload}
+
+```ts
+authPayload?: unknown;
+```
+
+Defined in: [core/provider.ts:758](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L758)
+
+Opaque, provider-rendered auth artifact for the UI layer: a QR string,
+an OAuth URL, a pairing code, or undefined (token auth). Core never
+interprets it — it forwards it to the host.
+
+***
+
+### reason? {#reason}
+
+```ts
+reason?: DisconnectReason;
+```
+
+Defined in: [core/provider.ts:759](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L759)
+
+***
+
+### retryAfterMs? {#retryafterms}
+
+```ts
+retryAfterMs?: number;
+```
+
+Defined in: [core/provider.ts:761](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L761)
+
+Advisory reconnect delay (ms) when reason === 'rateLimited'.
+
+***
+
+### terminal? {#terminal}
+
+```ts
+terminal?: boolean;
+```
+
+Defined in: [core/provider.ts:767](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L767)
+
+`true` on a `'closed'` the provider will not recover from by itself: nothing reconnects until
+`start()` runs again. With `reason: 'transient'` (attempts used up) restarting the process
+helps; with any other reason somebody has to act first.
+
+***
+
+### detail? {#detail}
+
+```ts
+detail?: object;
+```
+
+Defined in: [core/provider.ts:768](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L768)
+
+#### code?
+
+```ts
+code?: string | number;
+```
+
+#### message?
+
+```ts
+message?: string;
+```

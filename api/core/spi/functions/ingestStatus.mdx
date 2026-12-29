@@ -1,0 +1,25 @@
+---
+title: "ingestStatus()"
+description: "Function exported by @botmesh/core/spi."
+---
+
+```ts
+function ingestStatus(pending, status?): number | Promise<number>;
+```
+
+Defined in: [core/inboundFeed.ts:112](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/inboundFeed.ts#L112)
+
+The HTTP status a webhook answers after emitting its events: `status` (200) once they are all
+accepted, 503 when any was refused, so the platform delivers the webhook again (events
+already accepted are recognised by their id). A plain number when there is nothing to wait for.
+
+## Parameters
+
+| Parameter | Type | Default value |
+| ------ | ------ | ------ |
+| `pending` | readonly (`Promise`\<`void`\> \| `undefined`)[] | `undefined` |
+| `status?` | `number` | `200` |
+
+## Returns
+
+`number` \| `Promise`\<`number`\>

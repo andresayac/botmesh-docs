@@ -1,0 +1,28 @@
+---
+title: "assertTranscript()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function assertTranscript(
+   transcript, 
+   createBot, 
+   options?
+): Promise<ReplayResult>;
+```
+
+Defined in: [testing/transcripts/replay.ts:214](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L214)
+
+[replayTranscript](/api/core/testing/functions/replayTranscript), throwing a [TranscriptMismatchError](/api/core/testing/classes/TranscriptMismatchError) on any diff.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `transcript` | [`Transcript`](/api/core/interfaces/Transcript) |
+| `createBot` | [`ReplayBotFactory`](/api/core/testing/type-aliases/ReplayBotFactory) |
+| `options?` | [`ReplayOptions`](/api/core/testing/interfaces/ReplayOptions) |
+
+## Returns
+
+`Promise`\<[`ReplayResult`](/api/core/testing/interfaces/ReplayResult)\>

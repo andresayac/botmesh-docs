@@ -1,0 +1,48 @@
+---
+title: "ProviderError"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:780](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L780)
+
+Base of the typed send errors; `name` is the concrete class name.
+
+## Extends
+
+- `Error`
+
+## Extended by
+
+- [`UnsupportedContentError`](/api/core/classes/UnsupportedContentError)
+- [`RateLimitedError`](/api/core/classes/RateLimitedError)
+- [`RecipientUnreachableError`](/api/core/classes/RecipientUnreachableError)
+- [`PayloadTooLargeError`](/api/core/classes/PayloadTooLargeError)
+- [`OutsideSessionWindowError`](/api/core/classes/OutsideSessionWindowError)
+- [`MediaUnavailableError`](/api/core/classes/MediaUnavailableError)
+- [`ProviderNotLeaderError`](/api/core/classes/ProviderNotLeaderError)
+- [`SendDeferredError`](/api/core/classes/SendDeferredError)
+- [`ChaosDisconnectedError`](/api/core/testing/classes/ChaosDisconnectedError)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new ProviderError(message?): ProviderError;
+```
+
+Defined in: [core/provider.ts:781](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L781)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `message?` | `string` |
+
+#### Returns
+
+`ProviderError`
+
+#### Overrides
+
+`Error.constructor`

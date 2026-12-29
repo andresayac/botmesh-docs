@@ -1,0 +1,233 @@
+---
+title: "CrashableBackend"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/crash.ts:43](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/crash.ts#L43)
+
+A [DurabilityBackend](/api/core/interfaces/DurabilityBackend) that can be crashed (see [crashable](/api/core/testing/functions/crashable)).
+
+## Extends
+
+- [`DurabilityBackend`](/api/core/interfaces/DurabilityBackend)
+
+## Properties
+
+### inbox {#inbox}
+
+```ts
+readonly inbox: InboxJournal;
+```
+
+Defined in: [durability/types.ts:326](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L326)
+
+#### Inherited from
+
+[`DurabilityBackend`](/api/core/interfaces/DurabilityBackend).[`inbox`](/api/core/interfaces/DurabilityBackend#inbox)
+
+***
+
+### outbox {#outbox}
+
+```ts
+readonly outbox: OutboxJournal;
+```
+
+Defined in: [durability/types.ts:327](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L327)
+
+#### Inherited from
+
+[`DurabilityBackend`](/api/core/interfaces/DurabilityBackend).[`outbox`](/api/core/interfaces/DurabilityBackend#outbox)
+
+***
+
+### exclusive? {#exclusive}
+
+```ts
+readonly exclusive?: boolean;
+```
+
+Defined in: [durability/types.ts:332](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L332)
+
+`true` when only one process can use the backend at a time (memory, file). A restarted
+process then knows every lease of its `instanceId` is its own dead incarnation's.
+
+#### Inherited from
+
+[`DurabilityBackend`](/api/core/interfaces/DurabilityBackend).[`exclusive`](/api/core/interfaces/DurabilityBackend#exclusive)
+
+***
+
+### inner {#inner}
+
+```ts
+readonly inner: DurabilityBackend;
+```
+
+Defined in: [testing/crash.ts:45](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/crash.ts#L45)
+
+The wrapped backend (what survives the crash).
+
+***
+
+### crashed {#crashed}
+
+```ts
+readonly crashed: boolean;
+```
+
+Defined in: [testing/crash.ts:47](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/crash.ts#L47)
+
+True once crashed.
+
+***
+
+### whenCrashed {#whencrashed}
+
+```ts
+readonly whenCrashed: Promise<void>;
+```
+
+Defined in: [testing/crash.ts:49](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/crash.ts#L49)
+
+Resolves when the crash happens.
+
+***
+
+### calls {#calls}
+
+```ts
+readonly calls: ReadonlyMap<JournalOp, number>;
+```
+
+Defined in: [testing/crash.ts:57](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/crash.ts#L57)
+
+Number of calls of each operation so far.
+
+## Methods
+
+### start()? {#start}
+
+```ts
+start?(): Promise<void>;
+```
+
+Defined in: [durability/types.ts:341](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L341)
+
+Called by `bot.start()` before anything is replayed.
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Inherited from
+
+[`DurabilityBackend`](/api/core/interfaces/DurabilityBackend).[`start`](/api/core/interfaces/DurabilityBackend#start)
+
+***
+
+### stop()? {#stop}
+
+```ts
+stop?(): Promise<void>;
+```
+
+Defined in: [durability/types.ts:343](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L343)
+
+Called by `bot.stop()` after the provider stopped.
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Inherited from
+
+[`DurabilityBackend`](/api/core/interfaces/DurabilityBackend).[`stop`](/api/core/interfaces/DurabilityBackend#stop)
+
+***
+
+### crash() {#crash}
+
+```ts
+crash(): void;
+```
+
+Defined in: [testing/crash.ts:51](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/crash.ts#L51)
+
+Crash now: every later call hangs forever.
+
+#### Returns
+
+`void`
+
+***
+
+### crashBefore() {#crashbefore}
+
+```ts
+crashBefore(op, nth?): void;
+```
+
+Defined in: [testing/crash.ts:53](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/crash.ts#L53)
+
+Crash when the `nth` (default 1st) call of `op` starts, before it reaches the backend.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `op` | [`JournalOp`](/api/core/testing/type-aliases/JournalOp) |
+| `nth?` | `number` |
+
+#### Returns
+
+`void`
+
+***
+
+### crashAfter() {#crashafter}
+
+```ts
+crashAfter(op, nth?): void;
+```
+
+Defined in: [testing/crash.ts:55](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/crash.ts#L55)
+
+Crash when the `nth` (default 1st) call of `op` committed, before its caller sees the result.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `op` | [`JournalOp`](/api/core/testing/type-aliases/JournalOp) |
+| `nth?` | `number` |
+
+#### Returns
+
+`void`
+
+***
+
+### scope()? {#scope}
+
+```ts
+scope?(name): CrashableBackend;
+```
+
+Defined in: [testing/crash.ts:59](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/crash.ts#L59)
+
+A crashable view of `inner.scope(name)` sharing this wrapper's crash state and counters.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+
+#### Returns
+
+`CrashableBackend`
+
+#### Overrides
+
+[`DurabilityBackend`](/api/core/interfaces/DurabilityBackend).[`scope`](/api/core/interfaces/DurabilityBackend#scope)

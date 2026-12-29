@@ -1,0 +1,25 @@
+---
+title: "assertCapabilityContract()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function assertCapabilityContract(provider): void;
+```
+
+Defined in: [testing/capabilityContract.ts:105](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/capabilityContract.ts#L105)
+
+Throw a [CapabilityContractError](/api/core/testing/classes/CapabilityContractError) unless the provider satisfies the capability
+contract (see [checkCapabilityContract](/api/core/testing/functions/checkCapabilityContract)).
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `provider` | `Pick`\<[`IProvider`](/api/core/interfaces/IProvider)\<`unknown`\>, `"capabilities"`\> & `Partial`\<[`IProvider`](/api/core/interfaces/IProvider)\<`unknown`\>\> |
+
+## Returns
+
+`void`
+
+## Throws

@@ -1,0 +1,29 @@
+---
+title: "FlowAction<S>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type FlowAction<S> = (ctx, c) => unknown | Promise<unknown>;
+```
+
+Defined in: [flows/FlowBuilder.ts:84](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L84)
+
+A `.do()` step: code that runs with the message and the flow controls.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-s"></a> `S` *extends* `object` | [`EmptyFlowState`](/api/core/type-aliases/EmptyFlowState) |
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ctx` | [`RuntimeMessage`](/api/core/interfaces/RuntimeMessage) |
+| `c` | [`FlowControls`](/api/core/type-aliases/FlowControls)\<`S`\> |
+
+## Returns
+
+`unknown` \| `Promise`\<`unknown`\>

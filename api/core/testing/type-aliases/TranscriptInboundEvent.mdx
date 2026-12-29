@@ -1,0 +1,14 @@
+---
+title: "TranscriptInboundEvent"
+description: "Type alias exported by @botmesh/core/testing."
+---
+
+```ts
+type TranscriptInboundEvent = Extract<InboundEvent, {
+  kind: "message" | "interaction";
+}>;
+```
+
+Defined in: [testing/transcripts/format.ts:205](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L205)
+
+Inbound events a transcript can hold as turns (messages and interactions).

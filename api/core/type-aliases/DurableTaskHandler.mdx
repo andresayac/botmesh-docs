@@ -1,0 +1,22 @@
+---
+title: "DurableTaskHandler"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type DurableTaskHandler = (run) => void | Promise<void>;
+```
+
+Defined in: [core/types.ts:428](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L428)
+
+Handler of a durable task.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `run` | [`ScheduledRun`](/api/core/interfaces/ScheduledRun) |
+
+## Returns
+
+`void` \| `Promise`\<`void`\>

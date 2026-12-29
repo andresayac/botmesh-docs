@@ -1,0 +1,52 @@
+---
+title: "ConversationTarget"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/Bot.ts:229](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L229)
+
+Identifies one conversation: the chat, the participant and whether it is a group
+(group conversations are per participant by default). Every inbound
+[MessageContext](/api/core/interfaces/MessageContext) satisfies it, so `ctx` can be passed as-is.
+
+## Properties
+
+### from {#from}
+
+```ts
+from: string;
+```
+
+Defined in: [core/Bot.ts:230](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L230)
+
+***
+
+### sender {#sender}
+
+```ts
+sender: string;
+```
+
+Defined in: [core/Bot.ts:231](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L231)
+
+***
+
+### isGroup {#isgroup}
+
+```ts
+isGroup: boolean;
+```
+
+Defined in: [core/Bot.ts:232](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L232)
+
+***
+
+### threadId? {#threadid}
+
+```ts
+threadId?: string;
+```
+
+Defined in: [core/Bot.ts:234](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L234)
+
+Topic or thread of the chat (see `ChatInfo.threadId`).

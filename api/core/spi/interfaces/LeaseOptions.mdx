@@ -1,0 +1,48 @@
+---
+title: "LeaseOptions"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [durability/types.ts:89](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L89)
+
+Lease parameters of a claim.
+
+## Extended by
+
+- [`ClaimOptions`](/api/core/spi/interfaces/ClaimOptions)
+
+## Properties
+
+### owner {#owner}
+
+```ts
+owner: string;
+```
+
+Defined in: [durability/types.ts:91](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L91)
+
+Who takes the lease.
+
+***
+
+### leaseMs {#leasems}
+
+```ts
+leaseMs: number;
+```
+
+Defined in: [durability/types.ts:93](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L93)
+
+Lease duration in ms.
+
+***
+
+### now {#now}
+
+```ts
+now: number;
+```
+
+Defined in: [durability/types.ts:95](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L95)
+
+Current time (epoch ms).

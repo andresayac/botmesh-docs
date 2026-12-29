@@ -1,0 +1,29 @@
+---
+title: "toInboundContacts()"
+description: "Function exported by @botmesh/core/spi."
+---
+
+```ts
+function toInboundContacts(inputs): InboundContact[] | undefined;
+```
+
+Defined in: [core/contacts.ts:40](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/contacts.ts#L40)
+
+Build the normalized [InboundContact](/api/core/interfaces/InboundContact)s of a message, or `undefined` when none has a
+name, a phone or an id. Phones keep the format the transport gave them.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `inputs` | readonly ( \| [`InboundContactInput`](/api/core/spi/interfaces/InboundContactInput) \| `null` \| `undefined`)[] |
+
+## Returns
+
+[`InboundContact`](/api/core/interfaces/InboundContact)[] \| `undefined`
+
+## Example
+
+```ts
+const contacts = toInboundContacts([{ name: c.first_name, phones: c.phone_number, userId: c.user_id }])
+```

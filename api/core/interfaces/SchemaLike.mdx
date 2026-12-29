@@ -1,0 +1,59 @@
+---
+title: "SchemaLike<T>"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [flows/schema.ts:41](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/schema.ts#L41)
+
+Structural, zod-compatible schema: anything with `safeParse(input)`. When `safeParseAsync`
+exists it is preferred (zod schemas with async refinements throw from `safeParse`).
+`T` is the parsed (output) type stored in `c.state` / returned by `c.ask`.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-t"></a> `T` | `unknown` |
+
+## Methods
+
+### safeParse() {#safeparse}
+
+```ts
+safeParse(input): 
+  | SchemaParseResult<T>
+| Promise<SchemaParseResult<T>>;
+```
+
+Defined in: [flows/schema.ts:42](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/schema.ts#L42)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `input` | `unknown` |
+
+#### Returns
+
+  \| [`SchemaParseResult`](/api/core/type-aliases/SchemaParseResult)\<`T`\>
+  \| `Promise`\<[`SchemaParseResult`](/api/core/type-aliases/SchemaParseResult)\<`T`\>\>
+
+***
+
+### safeParseAsync()? {#safeparseasync}
+
+```ts
+safeParseAsync?(input): Promise<SchemaParseResult<T>>;
+```
+
+Defined in: [flows/schema.ts:43](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/schema.ts#L43)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `input` | `unknown` |
+
+#### Returns
+
+`Promise`\<[`SchemaParseResult`](/api/core/type-aliases/SchemaParseResult)\<`T`\>\>

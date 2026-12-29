@@ -1,0 +1,536 @@
+---
+title: "IProvider<TRaw>"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:906](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L906)
+
+Transport-agnostic provider contract. `TRaw` is the provider's native raw
+payload (proto.IWebMessageInfo, webhook entry, gateway object); it stays
+`unknown` in all shared code and is narrowed only inside provider-specific
+paths.
+
+STABILITY CONTRACT (normative): for the lifetime of a session, the same
+entity MUST yield the same `senderId` and the same chat the same `chatId` on
+every emitted event. All transport-internal aliasing is resolved inside the
+provider before emission. The core performs no identity reconciliation.
+
+INBOUND ID CONTRACT (normative): a message's `ref.id` and an interaction's
+`interactionId` identify ONE logical inbound event within its chat: distinct
+events get distinct ids, and a redelivery of the same event (webhook retry,
+reconnect replay) carries the same id. Core relies on this for inbound
+idempotency (`BotConfig.dedupe`, keyed by `chatId` + id). When the transport
+provides no such id, synthesize one from per-event data that a redelivery
+repeats (e.g. kind + event timestamp) or emit `''`, which opts the event out
+of deduplication. Never fall back to a per-user constant (sender id,
+`user_ref`) or a shared placeholder (`'<prefix>_0'`).
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-traw"></a> `TRaw` | `unknown` |
+
+## Properties
+
+### id {#id}
+
+```ts
+readonly id: string;
+```
+
+Defined in: [core/provider.ts:909](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L909)
+
+Stable transport tag (e.g. 'baileys', 'telegram') — used to namespace
+ conversation keys if one Bot ever runs multiple providers concurrently.
+
+***
+
+### capabilities {#capabilities}
+
+```ts
+readonly capabilities: ProviderCapabilities;
+```
+
+Defined in: [core/provider.ts:910](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L910)
+
+***
+
+### selfId? {#selfid}
+
+```ts
+readonly selfId?: string | null;
+```
+
+Defined in: [core/provider.ts:913](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L913)
+
+The bot's own user id once connected (for group mention matching). Optional.
+
+***
+
+### connection? {#connection}
+
+```ts
+readonly connection?: unknown;
+```
+
+Defined in: [core/provider.ts:1032](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1032)
+
+A single primary connection handle for DEBUGGING ONLY. Not a structural
+guarantee of exactly one connection (Discord may hold many shard sockets).
+Core must NOT reach through this for behavior.
+
+## Methods
+
+### start() {#start}
+
+```ts
+start(): Promise<void>;
+```
+
+Defined in: [core/provider.ts:915](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L915)
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### stop() {#stop}
+
+```ts
+stop(): Promise<void>;
+```
+
+Defined in: [core/provider.ts:916](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L916)
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### send() {#send}
+
+```ts
+send(
+   chatId, 
+   content, 
+   options?
+): Promise<SendResult<TRaw>>;
+```
+
+Defined in: [core/provider.ts:919](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L919)
+
+Send normalized content. Rejects with a typed error (section 8) on failure.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `content` | [`OutboundContent`](/api/core/type-aliases/OutboundContent) |
+| `options?` | [`SendOptions`](/api/core/interfaces/SendOptions) |
+
+#### Returns
+
+`Promise`\<[`SendResult`](/api/core/interfaces/SendResult)\<`TRaw`\>\>
+
+***
+
+### onEvent() {#onevent}
+
+```ts
+onEvent(listener): () => void;
+```
+
+Defined in: [core/provider.ts:922](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L922)
+
+Subscribe to the normalized event stream. Returns an unsubscriber.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `listener` | [`InboundListener`](/api/core/type-aliases/InboundListener)\<`TRaw`\> |
+
+#### Returns
+
+() => `void`
+
+***
+
+### ingest()? {#ingest}
+
+```ts
+ingest?(rawEvent, headers?): unknown;
+```
+
+Defined in: [core/provider.ts:933](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L933)
+
+Push ingress for webhook transports (Cloud API POST, Telegram/Discord
+webhook, Discord interaction endpoint). The host HTTP server calls this with
+the raw body (and, optionally, the request headers for signature checks); the
+provider normalizes and emits via onEvent. May return a value the host can
+use as the HTTP status, or a promise of it: 200 once the bot accepted the events
+(see [InboundListener](/api/core/type-aliases/InboundListener)), 403 bad signature, 503 when the platform must deliver
+again. Always `await` it. Socket-first providers (Baileys, Discord gateway) omit it.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `rawEvent` | `unknown` |
+| `headers?` | `Record`\<`string`, `string` \| `string`[] \| `undefined`\> |
+
+#### Returns
+
+`unknown`
+
+***
+
+### downloadMedia()? {#downloadmedia}
+
+```ts
+downloadMedia?(ref): Promise<Buffer<ArrayBufferLike> | ReadableStream>;
+```
+
+Defined in: [core/provider.ts:936](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L936)
+
+Lazy media retrieval behind one signature for every download model.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MediaRef`](/api/core/interfaces/MediaRef) |
+
+#### Returns
+
+`Promise`\<`Buffer`\<`ArrayBufferLike`\> \| `ReadableStream`\>
+
+***
+
+### serializeMediaRef()? {#serializemediaref}
+
+```ts
+serializeMediaRef?(ref): SerializedMediaRef | undefined;
+```
+
+Defined in: [core/provider.ts:946](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L946)
+
+Durable journaling (`BotConfig.durability`): turn a live `MediaRef` into a JSON-safe,
+versioned reference that [rehydrateMediaRef](#rehydratemediaref) can rebuild in another process, so a
+replayed message (crash recovery, background retry) can still download its media.
+Synchronous, cheap and side-effect free; a throw counts as "not durable". Return
+`undefined` for a ref that must not be journaled (e.g. view-once media). Never include
+credentials: the result is stored at rest with the inbound record.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MediaRef`](/api/core/interfaces/MediaRef) |
+
+#### Returns
+
+[`SerializedMediaRef`](/api/core/interfaces/SerializedMediaRef) \| `undefined`
+
+***
+
+### rehydrateMediaRef()? {#rehydratemediaref}
+
+```ts
+rehydrateMediaRef?(stored, ref): MediaRef | Promise<MediaRef>;
+```
+
+Defined in: [core/provider.ts:953](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L953)
+
+Rebuild the `MediaRef` of a replayed message from what [serializeMediaRef](#serializemediaref) wrote.
+`ref` is the journaled ref without its token. Pure decoding: it must not need the
+transport to be connected. `stored` comes from storage and is UNTRUSTED: reject an
+invalid, unknown-version or tampered value with a `ProviderError`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `stored` | [`SerializedMediaRef`](/api/core/interfaces/SerializedMediaRef) |
+| `ref` | `Omit`\<[`MediaRef`](/api/core/interfaces/MediaRef), `"token"`\> |
+
+#### Returns
+
+[`MediaRef`](/api/core/interfaces/MediaRef) \| `Promise`\<[`MediaRef`](/api/core/interfaces/MediaRef)\>
+
+***
+
+### userAliases()? {#useraliases}
+
+```ts
+userAliases?(userId): string[] | Promise<string[]>;
+```
+
+Defined in: [core/provider.ts:960](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L960)
+
+Other ids this transport knows for the same person (WhatsApp's LID and phone number).
+`bot.exportSubject()` and `bot.deleteSubject()` cover them too. Answers from what the
+provider already knows: it must not need a connection.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+
+#### Returns
+
+`string`[] \| `Promise`\<`string`[]\>
+
+***
+
+### eraseSubject()? {#erasesubject}
+
+```ts
+eraseSubject?(subject): number | Promise<number>;
+```
+
+Defined in: [core/provider.ts:965](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L965)
+
+Erase what the provider itself keeps about a person (`bot.deleteSubject()`): thread state,
+persisted mappings. Resolves with how many records went.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `subject` | [`SubjectRef`](/api/core/interfaces/SubjectRef) |
+
+#### Returns
+
+`number` \| `Promise`\<`number`\>
+
+***
+
+### getMessage()? {#getmessage}
+
+```ts
+getMessage?(ref): Promise<InboundMessage<TRaw> | undefined>;
+```
+
+Defined in: [core/provider.ts:972](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L972)
+
+Read-back seam for poll aggregation, quote-body resolution, retry decrypt.
+Providers that don't need it no-op / omit it. Replaces the constructor-
+injected `getMessage` callback baked into BaileysProvider today.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+
+#### Returns
+
+`Promise`\<[`InboundMessage`](/api/core/interfaces/InboundMessage)\<`TRaw`\> \| `undefined`\>
+
+***
+
+### markRead()? {#markread}
+
+```ts
+markRead?(refs): Promise<void>;
+```
+
+Defined in: [core/provider.ts:992](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L992)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `refs` | [`MessageRef`](/api/core/interfaces/MessageRef)[] |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### typing()? {#typing}
+
+```ts
+typing?(
+   chatId, 
+   state?, 
+   options?
+): Promise<void>;
+```
+
+Defined in: [core/provider.ts:993](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L993)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `state?` | `"typing"` \| `"paused"` \| `"recording"` |
+| `options?` | \{ `threadId?`: `string`; \} |
+| `options.threadId?` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### deleteMessage()? {#deletemessage}
+
+```ts
+deleteMessage?(ref): Promise<void>;
+```
+
+Defined in: [core/provider.ts:994](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L994)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### editMessage()? {#editmessage}
+
+```ts
+editMessage?(ref, content): Promise<SendResult<TRaw>>;
+```
+
+Defined in: [core/provider.ts:995](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L995)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+| `content` | [`OutboundContent`](/api/core/type-aliases/OutboundContent) |
+
+#### Returns
+
+`Promise`\<[`SendResult`](/api/core/interfaces/SendResult)\<`TRaw`\>\>
+
+***
+
+### acknowledgeInteraction()? {#acknowledgeinteraction}
+
+```ts
+acknowledgeInteraction?(interactionId, opts?): Promise<void>;
+```
+
+Defined in: [core/provider.ts:996](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L996)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `interactionId` | `string` |
+| `opts?` | \{ `text?`: `string`; `defer?`: `boolean`; \} |
+| `opts.text?` | `string` |
+| `opts.defer?` | `boolean` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### sendDraft()? {#senddraft}
+
+```ts
+sendDraft?(
+   chatId, 
+   draftId, 
+   text, 
+   opts?
+): Promise<void>;
+```
+
+Defined in: [core/provider.ts:1005](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1005)
+
+Show (or update) an ephemeral, not-yet-sent preview of a message being
+generated. Same `draftId` → the same draft is updated in place. A draft is
+NOT a message: the caller must still `send()` the final text. Only for
+providers with `capabilities.streaming === 'draft'`; rejects (typed error)
+where the transport refuses drafts (e.g. Telegram groups), and the caller
+then falls back to edits or chunks.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `draftId` | `number` |
+| `text` | `string` |
+| `opts?` | [`DraftOptions`](/api/core/interfaces/DraftOptions) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### canRenderForm()? {#canrenderform}
+
+```ts
+canRenderForm?(form, opts?): boolean;
+```
+
+Defined in: [core/provider.ts:1014](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1014)
+
+Whether a `form` OutboundContent for `form` (and `opts.nativeId`) can be
+rendered natively right now, e.g. whether a WhatsApp Flow is mapped to it.
+Only consulted when `capabilities.forms === 'native'`; when it returns
+`false`, an auto-mode `flow().form()` asks field by field without sending
+(and failing) a form message first. Absent = every form is renderable.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `form` | [`FormDefinition`](/api/core/interfaces/FormDefinition) |
+| `opts?` | \{ `nativeId?`: `string`; \} |
+| `opts.nativeId?` | `string` |
+
+#### Returns
+
+`boolean`
+
+***
+
+### textFormatFor()? {#textformatfor}
+
+```ts
+textFormatFor?(chatId): TextFormat | undefined;
+```
+
+Defined in: [core/provider.ts:1025](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1025)
+
+Rich-text dialect of one chat, for providers that serve several channels
+with different markup through one instance (e.g. Twilio: `whatsapp:` chats
+render WhatsApp markup, SMS chats render none). Return `undefined` when the
+chat's format is unknown; the core then falls back to
+`capabilities.textFormat`. Exposed as `ctx.textFormat`. Must be synchronous
+and cheap (it runs once per inbound message). Absent = every chat uses
+`capabilities.textFormat`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+
+#### Returns
+
+[`TextFormat`](/api/core/type-aliases/TextFormat) \| `undefined`

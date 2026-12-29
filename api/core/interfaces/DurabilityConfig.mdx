@@ -1,0 +1,231 @@
+---
+title: "DurabilityConfig"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [durability/types.ts:369](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L369)
+
+`BotConfig.durability`. Every field is optional; `{}` enables durability with the in-memory backend.
+
+## Properties
+
+### backend? {#backend}
+
+```ts
+backend?: DurabilityBackend;
+```
+
+Defined in: [durability/types.ts:377](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L377)
+
+Where the inbox and outbox records live: `MemoryDurability`, `FileDurability`, or a store's
+backend (`new PostgresDurability({ pool })` from `@botmesh/postgres-store`,
+`new RedisDurability({ client })` from `@botmesh/redis-store`, `SQLiteStore#durability()`,
+or a `KvDurability` over any `DurableKv`). Default: a new
+`MemoryDurability` (survives nothing but redeliveries within the process).
+
+***
+
+### ~~journal?~~ {#journal}
+
+```ts
+journal?: DurabilityBackend;
+```
+
+Defined in: [durability/types.ts:382](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L382)
+
+#### Deprecated
+
+Use [DurabilityConfig.backend](#backend) (same value; the old name of the option).
+Setting both to different backends throws a `ConfigValidationError`.
+
+***
+
+### instanceId? {#instanceid}
+
+```ts
+instanceId?: string;
+```
+
+Defined in: [durability/types.ts:393](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L393)
+
+Lease owner of this process. Keep it STABLE across restarts of the same deployment
+(a restarted process then reclaims its own in-flight records at once, without waiting
+for their leases to expire) and UNIQUE per concurrently running replica (two live
+processes with one id would take each other's leases).
+
+Default: `<hostname>/<botId>/<connectionId>` on a single-process backend (memory, file);
+on a shared backend (Postgres, Redis) that id plus a per-boot suffix, so two processes
+on one host never share it — a restart then waits for the old leases to expire.
+
+***
+
+### failOpen? {#failopen}
+
+```ts
+failOpen?: boolean;
+```
+
+Defined in: [durability/types.ts:399](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L399)
+
+`false` (default): when the journal cannot record an inbound event, the event is NOT
+dispatched (fail-closed) — an `'error'` is emitted and the dedupe key is released so
+a transport redelivery is processed. `true`: dispatch it without the journal.
+
+***
+
+### inbox? {#inbox}
+
+```ts
+inbox?: object;
+```
+
+Defined in: [durability/types.ts:400](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L400)
+
+#### leaseMs?
+
+```ts
+leaseMs?: string | number;
+```
+
+Processing lease (heartbeat-extended while the event is running). Default `60_000` ms.
+
+#### maxAttempts?
+
+```ts
+maxAttempts?: number;
+```
+
+Attempts before an event whose processing keeps failing is dead-lettered. Default `5`.
+
+#### backoff?
+
+```ts
+backoff?: RetryBackoff;
+```
+
+Backoff between failed attempts. Default `{ baseMs: 1000, capMs: 60000, jitter: 0.2 }`.
+
+#### mediaRefs?
+
+```ts
+mediaRefs?: boolean;
+```
+
+Journal a serializable reference to each message's media (`IProvider.serializeMediaRef`)
+so a replayed message (crash recovery, background retry) can still download it
+(`IProvider.rehydrateMediaRef`). Only applies to providers with those hooks. The
+reference grants access to the media, like the message body stored next to it.
+`false`: journal media tokens as they are, as before (a replayed message may then be
+unable to download its media). Default `true`.
+
+***
+
+### outbox? {#outbox}
+
+```ts
+outbox?: object;
+```
+
+Defined in: [durability/types.ts:417](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L417)
+
+#### retries?
+
+```ts
+retries?: number;
+```
+
+Retries after the first attempt before a send is dead-lettered. Default `5`.
+
+#### backoff?
+
+```ts
+backoff?: RetryBackoff;
+```
+
+Backoff between attempts (a `RateLimitedError` waits at least its `retryAfterMs`). Default as `inbox.backoff`.
+
+#### inlineMaxMs?
+
+```ts
+inlineMaxMs?: string | number;
+```
+
+How long a `ctx.reply` / `bot.send` keeps retrying inline before it rejects with
+`SendDeferredError` and leaves the send to the background sweeper. Default `'15s'`.
+
+#### onAmbiguous?
+
+```ts
+onAmbiguous?: "skip" | "resend";
+```
+
+A send whose outcome is unknown after a crash (the provider was called, the result
+was never recorded): `'skip'` (default) marks it `unknown` — possible loss, never a
+duplicate; `'resend'` sends it again — never a loss, possible duplicate.
+
+#### maxPayloadBytes?
+
+```ts
+maxPayloadBytes?: number;
+```
+
+Encoded payloads above this size bypass the outbox (sent directly, with a warning). Default 1 MiB.
+
+#### leaseMs?
+
+```ts
+leaseMs?: string | number;
+```
+
+Lease of a send in flight (heartbeat-extended while the provider call runs). Default `60_000` ms.
+
+#### onDiverged?
+
+```ts
+onDiverged?: "send" | "skip";
+```
+
+A replayed handler whose n-th send differs from the one recorded under the same derived
+key (`<inboundId>:<n>`) took another path (e.g. a non-persistent flow lost on a crash):
+`'send'` (default) sends the new content under a new key — never a lost reply;
+`'skip'` answers it with the recorded ref, as if it were the same send. Explicit
+`idempotencyKey`s are never compared: the caller names the send.
+
+***
+
+### pollMs? {#pollms}
+
+```ts
+pollMs?: string | number;
+```
+
+Defined in: [durability/types.ts:447](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L447)
+
+Background sweeper period (retries, expired leases). Default `1000` ms.
+
+***
+
+### retention? {#retention}
+
+```ts
+retention?: string | number;
+```
+
+Defined in: [durability/types.ts:452](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L452)
+
+Keep `done`/`sent` records this long before the sweeper purges them. It bounds how long
+a late transport redelivery is still recognised as a duplicate. Default `'7d'`; `0` disables purging.
+
+***
+
+### deadRetention? {#deadretention}
+
+```ts
+deadRetention?: string | number;
+```
+
+Defined in: [durability/types.ts:458](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L458)
+
+Keep inbound records that failed for good (`dead`, waiting for `replayInbound()`) this long.
+Never shorter than `retention`, and unused when `retention` is `0` (keep everything).
+Default `'30d'`; `0` keeps them until they are replayed.

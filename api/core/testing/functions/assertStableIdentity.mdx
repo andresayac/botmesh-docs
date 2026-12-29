@@ -1,0 +1,32 @@
+---
+title: "assertStableIdentity()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function assertStableIdentity(
+   events, 
+   expectations?, 
+   options?
+): void;
+```
+
+Defined in: [testing/identityContract.ts:291](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L291)
+
+Throw an [IdentityContractError](/api/core/testing/classes/IdentityContractError) listing every violation unless the
+events satisfy the identity stability contract (see
+[checkIdentityContract](/api/core/testing/functions/checkIdentityContract)). Runner-agnostic: works in any test framework.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `events` | readonly [`IdentityEventInput`](/api/core/testing/type-aliases/IdentityEventInput)[] |
+| `expectations?` | [`IdentityExpectations`](/api/core/testing/type-aliases/IdentityExpectations) |
+| `options?` | [`IdentityContractOptions`](/api/core/testing/interfaces/IdentityContractOptions) |
+
+## Returns
+
+`void`
+
+## Throws

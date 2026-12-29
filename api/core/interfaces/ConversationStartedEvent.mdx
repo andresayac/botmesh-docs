@@ -1,0 +1,68 @@
+---
+title: "ConversationStartedEvent"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [ops/metrics.ts:238](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L238)
+
+Payload of the bot `'conversation:started'` event.
+
+## Extended by
+
+- [`ConversationEndedEvent`](/api/core/interfaces/ConversationEndedEvent)
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [ops/metrics.ts:240](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L240)
+
+Unique per conversation instance — matches a `'conversation:ended'` to its `'conversation:started'`.
+
+***
+
+### name {#name}
+
+```ts
+name: string;
+```
+
+Defined in: [ops/metrics.ts:242](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L242)
+
+Conversation/flow name.
+
+***
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [ops/metrics.ts:243](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L243)
+
+***
+
+### userId {#userid}
+
+```ts
+userId: string;
+```
+
+Defined in: [ops/metrics.ts:244](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L244)
+
+***
+
+### key {#key}
+
+```ts
+key: string;
+```
+
+Defined in: [ops/metrics.ts:246](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L246)
+
+Runtime key (`chatId`, or `chatId:userId` per group participant).

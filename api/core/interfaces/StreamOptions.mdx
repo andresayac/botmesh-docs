@@ -1,0 +1,180 @@
+---
+title: "StreamOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [streaming/types.ts:43](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L43)
+
+Options of `ctx.stream()` / [streamText](/api/core/functions/streamText).
+
+## Properties
+
+### strategy? {#strategy}
+
+```ts
+strategy?: "auto" | StreamStrategy;
+```
+
+Defined in: [streaming/types.ts:45](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L45)
+
+`'auto'` (default) picks from `capabilities.streaming`; an unsupported choice degrades.
+
+***
+
+### throttleMs? {#throttlems}
+
+```ts
+throttleMs?: number;
+```
+
+Defined in: [streaming/types.ts:47](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L47)
+
+Minimum ms between two live updates (draft/edit). Default 400 (draft), 1000 (edit).
+
+***
+
+### signal? {#signal}
+
+```ts
+signal?: AbortSignal;
+```
+
+Defined in: [streaming/types.ts:49](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L49)
+
+Abort the stream: reading stops and the source's `return()` is called.
+
+***
+
+### onCancel? {#oncancel}
+
+```ts
+onCancel?: "flush" | "discard";
+```
+
+Defined in: [streaming/types.ts:57](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L57)
+
+What to do with the text produced so far on cancellation. Default `'flush'`
+(send it). `'discard'` sends nothing more and removes the live preview: a draft
+simply expires and, with the edit strategy, the message being edited is deleted
+(when the transport can delete; otherwise only its cursor is removed). Messages
+already completed before the cancel stay.
+
+***
+
+### maxLength? {#maxlength}
+
+```ts
+maxLength?: number;
+```
+
+Defined in: [streaming/types.ts:59](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L59)
+
+Max chars per message. Default `capabilities.maxTextLength`, else 4096 (`capabilities.maxTextBytes` also applies).
+
+***
+
+### minChunkChars? {#minchunkchars}
+
+```ts
+minChunkChars?: number;
+```
+
+Defined in: [streaming/types.ts:61](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L61)
+
+`'chunk'`: minimum chars before a chunk is sent at a sentence boundary. Default 160.
+
+***
+
+### maxChunkChars? {#maxchunkchars}
+
+```ts
+maxChunkChars?: number;
+```
+
+Defined in: [streaming/types.ts:63](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L63)
+
+`'chunk'`: hard size of a chunk with no sentence boundary. Default min(maxLength, 1500).
+
+***
+
+### typing? {#typing}
+
+```ts
+typing?: boolean;
+```
+
+Defined in: [streaming/types.ts:65](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L65)
+
+Show typing while waiting (chunk/buffer, and edit before its first message). Default true.
+
+***
+
+### typingIntervalMs? {#typingintervalms}
+
+```ts
+typingIntervalMs?: number;
+```
+
+Defined in: [streaming/types.ts:67](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L67)
+
+Interval (ms) to refresh the typing indicator. Default 8000.
+
+***
+
+### cursor? {#cursor}
+
+```ts
+cursor?: string;
+```
+
+Defined in: [streaming/types.ts:69](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L69)
+
+Suffix shown on in-progress drafts/edits (e.g. `' ▌'`). Never in the final text. Default `''`.
+
+***
+
+### canStop? {#canstop}
+
+```ts
+canStop?: boolean;
+```
+
+Defined in: [streaming/types.ts:71](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L71)
+
+Draft: show a stop button (Telegram `can_stop`). Default false.
+
+***
+
+### keepOnStop? {#keeponstop}
+
+```ts
+keepOnStop?: boolean;
+```
+
+Defined in: [streaming/types.ts:73](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L73)
+
+Draft: keep the draft visible when the user stops it (Telegram `keep_on_stop`).
+
+***
+
+### sendOptions? {#sendoptions}
+
+```ts
+sendOptions?: SendOptions;
+```
+
+Defined in: [streaming/types.ts:75](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L75)
+
+Options for the FIRST message sent (e.g. `{ quoted: ctx.ref }`).
+
+***
+
+### draftPlatformData? {#draftplatformdata}
+
+```ts
+draftPlatformData?: Record<string, unknown>;
+```
+
+Defined in: [streaming/types.ts:77](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L77)
+
+Transport passthrough for draft calls (e.g. Telegram `message_thread_id`).

@@ -1,0 +1,132 @@
+---
+title: "ConversationEndedEvent"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [ops/metrics.ts:254](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L254)
+
+Payload of the bot `'conversation:ended'` event.
+
+## Extends
+
+- [`ConversationStartedEvent`](/api/core/interfaces/ConversationStartedEvent)
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [ops/metrics.ts:240](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L240)
+
+Unique per conversation instance — matches a `'conversation:ended'` to its `'conversation:started'`.
+
+#### Inherited from
+
+[`ConversationStartedEvent`](/api/core/interfaces/ConversationStartedEvent).[`id`](/api/core/interfaces/ConversationStartedEvent#id)
+
+***
+
+### name {#name}
+
+```ts
+name: string;
+```
+
+Defined in: [ops/metrics.ts:242](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L242)
+
+Conversation/flow name.
+
+#### Inherited from
+
+[`ConversationStartedEvent`](/api/core/interfaces/ConversationStartedEvent).[`name`](/api/core/interfaces/ConversationStartedEvent#name)
+
+***
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [ops/metrics.ts:243](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L243)
+
+#### Inherited from
+
+[`ConversationStartedEvent`](/api/core/interfaces/ConversationStartedEvent).[`chatId`](/api/core/interfaces/ConversationStartedEvent#chatid)
+
+***
+
+### userId {#userid}
+
+```ts
+userId: string;
+```
+
+Defined in: [ops/metrics.ts:244](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L244)
+
+#### Inherited from
+
+[`ConversationStartedEvent`](/api/core/interfaces/ConversationStartedEvent).[`userId`](/api/core/interfaces/ConversationStartedEvent#userid)
+
+***
+
+### key {#key}
+
+```ts
+key: string;
+```
+
+Defined in: [ops/metrics.ts:246](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L246)
+
+Runtime key (`chatId`, or `chatId:userId` per group participant).
+
+#### Inherited from
+
+[`ConversationStartedEvent`](/api/core/interfaces/ConversationStartedEvent).[`key`](/api/core/interfaces/ConversationStartedEvent#key)
+
+***
+
+### outcome {#outcome}
+
+```ts
+outcome: ConversationOutcome;
+```
+
+Defined in: [ops/metrics.ts:255](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L255)
+
+***
+
+### completed {#completed}
+
+```ts
+completed: boolean;
+```
+
+Defined in: [ops/metrics.ts:257](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L257)
+
+Shorthand for `outcome === 'completed'`.
+
+***
+
+### durationMs {#durationms}
+
+```ts
+durationMs: number;
+```
+
+Defined in: [ops/metrics.ts:258](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L258)
+
+***
+
+### goto? {#goto}
+
+```ts
+goto?: string;
+```
+
+Defined in: [ops/metrics.ts:260](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L260)
+
+Target of the `c.goto()` that ended it, if any (a new `'conversation:started'` follows).

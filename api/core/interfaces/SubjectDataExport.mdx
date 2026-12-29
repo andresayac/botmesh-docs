@@ -1,0 +1,153 @@
+---
+title: "SubjectDataExport"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/subjectData.ts:52](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L52)
+
+Everything the bot stores about one user, as returned by `bot.exportSubject(userId)`
+(for data-subject access requests).
+
+## Properties
+
+### namespace {#namespace}
+
+```ts
+namespace: Readonly<StoreNamespace>;
+```
+
+Defined in: [core/subjectData.ts:53](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L53)
+
+***
+
+### userId {#userid}
+
+```ts
+userId: string;
+```
+
+Defined in: [core/subjectData.ts:54](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L54)
+
+***
+
+### ids {#ids}
+
+```ts
+ids: string[];
+```
+
+Defined in: [core/subjectData.ts:56](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L56)
+
+Every id the export covers: `userId`, the aliases given and the ones the channel knows.
+
+***
+
+### contact? {#contact}
+
+```ts
+contact?: StoredContact;
+```
+
+Defined in: [core/subjectData.ts:57](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L57)
+
+***
+
+### chats {#chats}
+
+```ts
+chats: StoredChat[];
+```
+
+Defined in: [core/subjectData.ts:58](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L58)
+
+***
+
+### messages {#messages}
+
+```ts
+messages: StoredMessage[];
+```
+
+Defined in: [core/subjectData.ts:60](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L60)
+
+What the person wrote, and the whole log of their direct chats.
+
+***
+
+### conversation? {#conversation}
+
+```ts
+conversation?: AIMessage[];
+```
+
+Defined in: [core/subjectData.ts:62](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L62)
+
+AI history of the person's direct chat (the first one; see [conversations](#conversations)).
+
+***
+
+### conversations {#conversations}
+
+```ts
+conversations: [string, AIMessage[]][];
+```
+
+Defined in: [core/subjectData.ts:64](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L64)
+
+Every AI history of the person, by its store key: direct chats, topics and groups.
+
+***
+
+### checkpoints {#checkpoints}
+
+```ts
+checkpoints: [string, FlowCheckpoint][];
+```
+
+Defined in: [core/subjectData.ts:65](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L65)
+
+***
+
+### userData {#userdata}
+
+```ts
+userData: UserDataEntry[];
+```
+
+Defined in: [core/subjectData.ts:67](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L67)
+
+Live `ctx.user` profile entries (every namespace), sorted by namespace then key.
+
+***
+
+### plugins {#plugins}
+
+```ts
+plugins: Record<string, unknown>;
+```
+
+Defined in: [core/subjectData.ts:69](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L69)
+
+What each plugin keeps about the person, by plugin name.
+
+***
+
+### failures {#failures}
+
+```ts
+failures: SubjectDataFailure[];
+```
+
+Defined in: [core/subjectData.ts:71](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L71)
+
+The parts that could not be read, so the export is incomplete.
+
+***
+
+### exportedAt {#exportedat}
+
+```ts
+exportedAt: number;
+```
+
+Defined in: [core/subjectData.ts:72](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L72)

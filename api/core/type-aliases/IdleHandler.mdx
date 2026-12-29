@@ -1,0 +1,24 @@
+---
+title: "IdleHandler"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type IdleHandler = (ctx, event) => unknown | Promise<unknown>;
+```
+
+Defined in: [core/idle.ts:51](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/idle.ts#L51)
+
+Handler of `bot.onIdle()`. `ctx` is the chat's LAST processed inbound message, so
+`ctx.reply('¿Sigues ahí?')` answers in the right chat. Errors go to the bot `'error'` event.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ctx` | [`MessageContext`](/api/core/interfaces/MessageContext) |
+| `event` | [`IdleEvent`](/api/core/interfaces/IdleEvent) |
+
+## Returns
+
+`unknown` \| `Promise`\<`unknown`\>

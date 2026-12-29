@@ -1,0 +1,166 @@
+---
+title: "BotTracing"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [telemetry/types.ts:162](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L162)
+
+Tracing facade of a bot (`bot.tracing`), also used by plugins (`@botmesh/ai`). Without
+`BotConfig.telemetry` it is a no-op (`enabled === false`).
+
+## Properties
+
+### enabled {#enabled}
+
+```ts
+readonly enabled: boolean;
+```
+
+Defined in: [telemetry/types.ts:163](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L163)
+
+## Methods
+
+### startSpan() {#startspan}
+
+```ts
+startSpan(name, options?): BotSpan;
+```
+
+Defined in: [telemetry/types.ts:164](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L164)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+| `options?` | [`SpanOptions`](/api/core/interfaces/SpanOptions) |
+
+#### Returns
+
+[`BotSpan`](/api/core/interfaces/BotSpan)
+
+***
+
+### activeSpan() {#activespan}
+
+```ts
+activeSpan(): BotSpan | undefined;
+```
+
+Defined in: [telemetry/types.ts:166](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L166)
+
+The span the current async chain runs under (core context), if any.
+
+#### Returns
+
+[`BotSpan`](/api/core/interfaces/BotSpan) \| `undefined`
+
+***
+
+### withSpan() {#withspan}
+
+```ts
+withSpan<T>(span, fn): T;
+```
+
+Defined in: [telemetry/types.ts:168](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L168)
+
+Run `fn` with `span` active (core context and the backend's). Returns `fn`'s value unchanged.
+
+#### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-t"></a> `T` |
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `span` | [`BotSpan`](/api/core/interfaces/BotSpan) |
+| `fn` | () => `T` |
+
+#### Returns
+
+`T`
+
+***
+
+### trace() {#trace}
+
+```ts
+trace<T>(
+   name, 
+   options, 
+   fn
+): T;
+```
+
+Defined in: [telemetry/types.ts:174](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L174)
+
+Start a span, run `fn` inside it and end it when `fn` returns or its promise settles
+(a throw/rejection sets status `error` and records the sanitized exception). Returns
+`fn`'s own value or promise — never a derived one.
+
+#### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-t-1"></a> `T` |
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+| `options` | [`SpanOptions`](/api/core/interfaces/SpanOptions) |
+| `fn` | (`span`) => `T` |
+
+#### Returns
+
+`T`
+
+***
+
+### recordError() {#recorderror}
+
+```ts
+recordError(span, error): void;
+```
+
+Defined in: [telemetry/types.ts:176](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L176)
+
+Record a sanitized error on `span` (status `error`, `error.type`, exception event).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `span` | [`BotSpan`](/api/core/interfaces/BotSpan) |
+| `error` | `unknown` |
+
+#### Returns
+
+`void`
+
+***
+
+### idAttribute() {#idattribute}
+
+```ts
+idAttribute(id): string | undefined;
+```
+
+Defined in: [telemetry/types.ts:178](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L178)
+
+Apply the `ids` policy to an id (`undefined` under `'omit'`). For plugins that tag their own spans.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+
+#### Returns
+
+`string` \| `undefined`

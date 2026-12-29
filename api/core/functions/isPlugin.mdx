@@ -1,0 +1,22 @@
+---
+title: "isPlugin()"
+description: "Function exported by @botmesh/core."
+---
+
+```ts
+function isPlugin(x): x is Plugin;
+```
+
+Defined in: [plugins/definePlugin.ts:73](https://github.com/andresayac/botmesh/blob/main/packages/core/src/plugins/definePlugin.ts#L73)
+
+Sentinel check to differentiate plugins from flows in bot.use().
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `x` | `unknown` |
+
+## Returns
+
+`x is Plugin`

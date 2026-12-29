@@ -1,0 +1,12 @@
+---
+title: "FlowFileMediaKind"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type FlowFileMediaKind = Exclude<FlowMediaKind, "location">;
+```
+
+Defined in: [flows/media.ts:30](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/media.ts#L30)
+
+Every kind but `location` (they take a [MediaSource](/api/core/type-aliases/MediaSource)).

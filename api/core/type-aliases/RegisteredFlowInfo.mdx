@@ -1,0 +1,22 @@
+---
+title: "RegisteredFlowInfo"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type RegisteredFlowInfo = 
+  | {
+  id: string;
+  kind: "flow";
+  steps: number;
+  persistent: boolean;
+}
+  | {
+  id: string;
+  kind: "conversation";
+};
+```
+
+Defined in: [core/flowRegistry.ts:22](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/flowRegistry.ts#L22)
+
+One entry of [Bot.listFlows](/api/core/classes/Bot#listflows).

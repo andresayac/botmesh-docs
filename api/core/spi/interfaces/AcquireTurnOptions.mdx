@@ -1,0 +1,32 @@
+---
+title: "AcquireTurnOptions"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [coordination/types.ts:151](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L151)
+
+Options of [Coordinator.acquireTurn](/api/core/interfaces/Coordinator#acquireturn).
+
+## Properties
+
+### signal? {#signal}
+
+```ts
+signal?: AbortSignal;
+```
+
+Defined in: [coordination/types.ts:153](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L153)
+
+Give up (reject with an `AbortError`-like reason) when aborted.
+
+***
+
+### maxWaitMs? {#maxwaitms}
+
+```ts
+maxWaitMs?: number;
+```
+
+Defined in: [coordination/types.ts:155](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L155)
+
+Give up after this long, rejecting with [CoordinationUnavailableError](/api/core/classes/CoordinationUnavailableError) (`'timeout'`). Omitted: wait forever.

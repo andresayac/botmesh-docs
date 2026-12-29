@@ -1,0 +1,24 @@
+---
+title: "serializeContent()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function serializeContent(content): JsonValue;
+```
+
+Defined in: [testing/transcripts/format.ts:288](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L288)
+
+JSON-safe copy of an outbound content. Binary payloads become
+`{ $binary: { bytes, sha256 } }`, streams `{ $stream: true }`; functions and
+`undefined` fields are dropped.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `content` | [`OutboundContent`](/api/core/type-aliases/OutboundContent) |
+
+## Returns
+
+[`JsonValue`](/api/core/type-aliases/JsonValue)

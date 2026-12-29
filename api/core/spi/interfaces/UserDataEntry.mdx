@@ -1,0 +1,89 @@
+---
+title: "UserDataEntry"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [core/provider.ts:1582](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1582)
+
+One persisted per-user profile entry — the storage unit behind `ctx.user`.
+
+The atomic unit is a TOP-LEVEL key inside a namespace: `ctx.user.set('address.city', …)`
+reads and rewrites the whole `address` entry, while two different top-level
+keys never touch each other. `value` is JSON-compatible data (stores persist
+it as JSON and hand back a fresh copy on every read). `userId`, `namespace`
+and `key` are compared as EXACT strings: case, accents and leading or
+trailing whitespace all make a different entry.
+
+## Properties
+
+### userId {#userid}
+
+```ts
+userId: string;
+```
+
+Defined in: [core/provider.ts:1584](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1584)
+
+Canonical subject id (the provider-resolved `senderId`). Opaque.
+
+***
+
+### namespace {#namespace}
+
+```ts
+namespace: string;
+```
+
+Defined in: [core/provider.ts:1586](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1586)
+
+Namespace that groups keys (`'default'` for `ctx.user`).
+
+***
+
+### key {#key}
+
+```ts
+key: string;
+```
+
+Defined in: [core/provider.ts:1588](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1588)
+
+Top-level key inside the namespace (first segment of a dot path).
+
+***
+
+### value {#value}
+
+```ts
+value: unknown;
+```
+
+Defined in: [core/provider.ts:1590](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1590)
+
+JSON-compatible value.
+
+***
+
+### expiresAt? {#expiresat}
+
+```ts
+expiresAt?: number;
+```
+
+Defined in: [core/provider.ts:1596](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1596)
+
+Epoch ms after which the entry counts as absent. `undefined` = never
+expires. Always a safe integer when written by `ctx.user` (BIGINT columns
+and Redis `PX` reject fractions).
+
+***
+
+### updatedAt {#updatedat}
+
+```ts
+updatedAt: number;
+```
+
+Defined in: [core/provider.ts:1598](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1598)
+
+Epoch ms of the last write (integer).

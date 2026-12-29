@@ -1,0 +1,30 @@
+---
+title: "MediaSource"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type MediaSource = 
+  | string
+  | Buffer
+  | {
+  url: string;
+}
+  | {
+  buffer: Buffer;
+}
+  | {
+  path: string;
+}
+  | {
+  stream: NodeJS.ReadableStream;
+}
+  | {
+  native: unknown;
+};
+```
+
+Defined in: [core/provider.ts:204](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L204)
+
+Outbound media source. Extensible per provider via the `native` escape hatch
+(e.g. Telegram's reuse-by-`file_id`) rather than a fixed closed union.

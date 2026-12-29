@@ -1,0 +1,22 @@
+---
+title: "crashable()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function crashable(inner): CrashableBackend;
+```
+
+Defined in: [testing/crash.ts:77](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/crash.ts#L77)
+
+Wrap `inner` so it can be crashed at a chosen journal operation.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `inner` | [`DurabilityBackend`](/api/core/interfaces/DurabilityBackend) |
+
+## Returns
+
+[`CrashableBackend`](/api/core/testing/interfaces/CrashableBackend)

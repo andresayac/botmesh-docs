@@ -1,0 +1,32 @@
+---
+title: "LanguageDetector"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type LanguageDetector = (ctx) => 
+  | string
+  | null
+  | undefined
+| Promise<string | null | undefined>;
+```
+
+Defined in: [i18n/types.ts:70](https://github.com/andresayac/botmesh/blob/main/packages/core/src/i18n/types.ts#L70)
+
+Custom language detector — step 3 of the resolution order (after the
+`ctx.user` preference and the provider-reported language). Return a locale
+code, or nothing to fall through to the default. Errors are logged (debug)
+and treated as "no answer". A code with no registered locale is ignored.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ctx` | [`MessageContext`](/api/core/interfaces/MessageContext) |
+
+## Returns
+
+  \| `string`
+  \| `null`
+  \| `undefined`
+  \| `Promise`\<`string` \| `null` \| `undefined`\>

@@ -1,0 +1,23 @@
+---
+title: "createTranscript()"
+description: "Function exported by @botmesh/core."
+---
+
+```ts
+function createTranscript(turns, meta?): Transcript;
+```
+
+Defined in: [testing/transcripts/format.ts:118](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L118)
+
+Build a transcript from turns (handy for hand-written goldens).
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `turns` | [`TranscriptTurn`](/api/core/type-aliases/TranscriptTurn)[] |
+| `meta?` | `Partial`\<`Omit`\<[`Transcript`](/api/core/interfaces/Transcript), `"format"` \| `"version"` \| `"turns"`\>\> |
+
+## Returns
+
+[`Transcript`](/api/core/interfaces/Transcript)

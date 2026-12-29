@@ -1,0 +1,46 @@
+---
+title: "RetryBackoff"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type RetryBackoff = 
+  | ((attempt) => number)
+  | {
+  baseMs?: number | string;
+  capMs?: number | string;
+  jitter?: number;
+};
+```
+
+Defined in: [durability/types.ts:353](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L353)
+
+Retry delay policy: a function of the 1-based attempt that just failed, or the
+parameters of capped exponential backoff with jitter
+(`min(capMs, baseMs * 2^(attempt-1))`, then ± `jitter` fraction).
+
+## Union Members
+
+### Function {#function}
+
+```ts
+(attempt) => number
+```
+
+***
+
+### Type Literal
+
+```ts
+{
+  baseMs?: number | string;
+  capMs?: number | string;
+  jitter?: number;
+}
+```
+
+| Name | Type | Description | Defined in |
+| ------ | ------ | ------ | ------ |
+| `baseMs?` | `number` \| `string` | First delay: a duration (`'1s'`) or ms. | [durability/types.ts:357](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L357) |
+| `capMs?` | `number` \| `string` | Longest delay: a duration (`'1m'`) or ms. | [durability/types.ts:359](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L359) |
+| `jitter?` | `number` | Symmetric jitter fraction, `0`–`1`. | [durability/types.ts:361](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L361) |

@@ -1,0 +1,17 @@
+---
+title: "ReplayMask"
+description: "Type alias exported by @botmesh/core/testing."
+---
+
+```ts
+type ReplayMask = 
+  | RegExp
+  | {
+  pattern: RegExp;
+  replace?: string;
+};
+```
+
+Defined in: [testing/transcripts/replay.ts:38](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L38)
+
+A text mask: every match is replaced by `replace` (default `'<*>'`) on both sides before comparing.

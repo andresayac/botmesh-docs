@@ -1,0 +1,33 @@
+---
+title: "PrometheusOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [ops/prometheus.ts:14](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/prometheus.ts#L14)
+
+Options of [toPrometheus](/api/core/functions/toPrometheus).
+
+## Properties
+
+### prefix? {#prefix}
+
+```ts
+prefix?: string;
+```
+
+Defined in: [ops/prometheus.ts:19](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/prometheus.ts#L19)
+
+Metric name prefix (default `'botmesh_'`). Must match `[a-zA-Z_:][a-zA-Z0-9_:]*`.
+Pass `'botwa_'` to keep the names of the alpha releases (dashboards, alerts).
+
+***
+
+### labels? {#labels}
+
+```ts
+labels?: Record<string, string>;
+```
+
+Defined in: [ops/prometheus.ts:21](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/prometheus.ts#L21)
+
+Constant labels added to every sample, e.g. `{ bot: 'ventas' }`.

@@ -1,0 +1,61 @@
+---
+title: "BotNotRunningError"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [core/errors.ts:14](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/errors.ts#L14)
+
+A send (`bot.send`, `ctx.reply`, an edit…) was attempted while the bot is not running:
+before `bot.start()` (or after a failed start), or after `bot.stop()`. Nothing reached
+the provider. Sends are accepted from the moment the transport starts connecting (so a
+`'ready'` listener can send) until `stop()` stops the transport.
+
+## Extends
+
+- `Error`
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new BotNotRunningError(operation): BotNotRunningError;
+```
+
+Defined in: [core/errors.ts:18](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/errors.ts#L18)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `operation` | `string` |
+
+#### Returns
+
+`BotNotRunningError`
+
+#### Overrides
+
+`Error.constructor`
+
+## Properties
+
+### code {#code}
+
+```ts
+readonly code: "BOT_NOT_RUNNING" = 'BOT_NOT_RUNNING';
+```
+
+Defined in: [core/errors.ts:15](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/errors.ts#L15)
+
+***
+
+### operation {#operation}
+
+```ts
+readonly operation: string;
+```
+
+Defined in: [core/errors.ts:17](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/errors.ts#L17)
+
+What was attempted: `'send'`, `'edit'`, `'stream'` or `'delete'`.

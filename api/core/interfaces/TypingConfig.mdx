@@ -1,0 +1,56 @@
+---
+title: "TypingConfig"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/messaging.ts:30](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L30)
+
+Automatic typing-indicator policy (`BotConfig.typing`, `ctx.reply(text, { typing })`).
+
+## Properties
+
+### enabled? {#enabled}
+
+```ts
+enabled?: boolean;
+```
+
+Defined in: [core/messaging.ts:32](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L32)
+
+Show the indicator before text replies. Defaults to `false` globally, `true` when set per reply.
+
+***
+
+### minMs? {#minms}
+
+```ts
+minMs?: string | number;
+```
+
+Defined in: [core/messaging.ts:34](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L34)
+
+Shortest time the indicator is shown before the text is sent: a duration (`'800ms'`) or ms. Default 800.
+
+***
+
+### maxMs? {#maxms}
+
+```ts
+maxMs?: string | number;
+```
+
+Defined in: [core/messaging.ts:36](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L36)
+
+Longest time the indicator is shown before the text is sent: a duration (`'3s'`) or ms. Default 3000.
+
+***
+
+### charsPerSecond? {#charspersecond}
+
+```ts
+charsPerSecond?: number;
+```
+
+Defined in: [core/messaging.ts:38](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/messaging.ts#L38)
+
+Simulated typing speed used to size the wait between `minMs` and `maxMs`. Default 20.

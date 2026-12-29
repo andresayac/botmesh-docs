@@ -1,0 +1,148 @@
+---
+title: "StreamTarget"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [streaming/types.ts:104](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L104)
+
+The sink [streamText](/api/core/functions/streamText) renders into. `ctx.stream()` builds one from the
+bot; tests and custom integrations can provide their own.
+
+## Properties
+
+### capabilities? {#capabilities}
+
+```ts
+capabilities?: Pick<ProviderCapabilities, "edit" | "streaming" | "maxTextLength" | "maxTextBytes">;
+```
+
+Defined in: [streaming/types.ts:105](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L105)
+
+***
+
+### isPrivate? {#isprivate}
+
+```ts
+isPrivate?: boolean;
+```
+
+Defined in: [streaming/types.ts:107](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L107)
+
+`false` for groups/channels: native drafts are attempted only when not `false`.
+
+***
+
+### shutdown? {#shutdown}
+
+```ts
+shutdown?: AbortSignal;
+```
+
+Defined in: [streaming/types.ts:118](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L118)
+
+Aborted when the transport shuts down (`bot.stop()`): the stream is cancelled and
+touches the target no more — no flush, no discard, no rate-limit wait.
+
+## Methods
+
+### send() {#send}
+
+```ts
+send(content, options?): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [streaming/types.ts:108](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L108)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `content` | [`OutboundContent`](/api/core/type-aliases/OutboundContent) |
+| `options?` | [`SendOptions`](/api/core/interfaces/SendOptions) |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+***
+
+### edit()? {#edit}
+
+```ts
+edit?(ref, content): Promise<unknown>;
+```
+
+Defined in: [streaming/types.ts:109](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L109)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+| `content` | [`OutboundContent`](/api/core/type-aliases/OutboundContent) |
+
+#### Returns
+
+`Promise`\<`unknown`\>
+
+***
+
+### delete()? {#delete}
+
+```ts
+delete?(ref): Promise<void>;
+```
+
+Defined in: [streaming/types.ts:111](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L111)
+
+Deletes a message this stream sent (used by `onCancel: 'discard'`).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### draft()? {#draft}
+
+```ts
+draft?(
+   draftId, 
+   text, 
+   opts?
+): Promise<void>;
+```
+
+Defined in: [streaming/types.ts:112](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L112)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `draftId` | `number` |
+| `text` | `string` |
+| `opts?` | [`DraftOptions`](/api/core/interfaces/DraftOptions) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### typing()? {#typing}
+
+```ts
+typing?(): Promise<void>;
+```
+
+Defined in: [streaming/types.ts:113](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/types.ts#L113)
+
+#### Returns
+
+`Promise`\<`void`\>

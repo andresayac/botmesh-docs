@@ -1,0 +1,64 @@
+---
+title: "CoordinatorEvents"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [coordination/types.ts:140](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L140)
+
+Events a [Coordinator](/api/core/interfaces/Coordinator) reports.
+
+## Properties
+
+### lease-lost {#lease-lost}
+
+```ts
+"lease-lost": LeaseInfo & object;
+```
+
+Defined in: [coordination/types.ts:141](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L141)
+
+#### Type Declaration
+
+##### reason
+
+```ts
+reason: LeaseLossReason;
+```
+
+***
+
+### leader {#leader}
+
+```ts
+leader: object;
+```
+
+Defined in: [coordination/types.ts:142](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L142)
+
+#### name
+
+```ts
+name: string;
+```
+
+#### fence
+
+```ts
+fence: number;
+```
+
+***
+
+### follower {#follower}
+
+```ts
+follower: object;
+```
+
+Defined in: [coordination/types.ts:143](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L143)
+
+#### name
+
+```ts
+name: string;
+```

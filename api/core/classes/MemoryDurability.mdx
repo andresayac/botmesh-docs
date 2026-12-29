@@ -1,0 +1,177 @@
+---
+title: "MemoryDurability"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [durability/memory.ts:20](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/memory.ts#L20)
+
+In-process durability backend — the default of `BotConfig.durability` and the
+reference implementation of the journal contract.
+
+It gives retries, backoff, the dead-letter queue and idempotent sends within one
+process, but everything it holds is lost when the process dies: use
+`FileDurability` (single process) or a store-backed backend
+(`@botmesh/postgres-store`, `@botmesh/redis-store`) to survive a crash.
+
+## Extends
+
+- [`KvDurability`](/api/core/spi/classes/KvDurability)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new MemoryDurability(): MemoryDurability;
+```
+
+Defined in: [durability/memory.ts:21](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/memory.ts#L21)
+
+#### Returns
+
+`MemoryDurability`
+
+#### Overrides
+
+[`KvDurability`](/api/core/spi/classes/KvDurability).[`constructor`](/api/core/spi/classes/KvDurability#constructor)
+
+## Properties
+
+### inbox {#inbox}
+
+```ts
+readonly inbox: InboxJournal;
+```
+
+Defined in: [durability/journal.ts:388](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L388)
+
+#### Inherited from
+
+[`KvDurability`](/api/core/spi/classes/KvDurability).[`inbox`](/api/core/spi/classes/KvDurability#inbox)
+
+***
+
+### outbox {#outbox}
+
+```ts
+readonly outbox: OutboxJournal;
+```
+
+Defined in: [durability/journal.ts:389](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L389)
+
+#### Inherited from
+
+[`KvDurability`](/api/core/spi/classes/KvDurability).[`outbox`](/api/core/spi/classes/KvDurability#outbox)
+
+***
+
+### exclusive {#exclusive}
+
+```ts
+readonly exclusive: boolean;
+```
+
+Defined in: [durability/journal.ts:390](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L390)
+
+`true` when only one process can use the backend at a time (memory, file). A restarted
+process then knows every lease of its `instanceId` is its own dead incarnation's.
+
+#### Inherited from
+
+[`KvDurability`](/api/core/spi/classes/KvDurability).[`exclusive`](/api/core/spi/classes/KvDurability#exclusive)
+
+***
+
+### scopeName {#scopename}
+
+```ts
+readonly scopeName: string | undefined;
+```
+
+Defined in: [durability/journal.ts:392](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L392)
+
+The scope of this view (`undefined` = the unscoped tables).
+
+#### Inherited from
+
+[`KvDurability`](/api/core/spi/classes/KvDurability).[`scopeName`](/api/core/spi/classes/KvDurability#scopename)
+
+***
+
+### kv {#kv}
+
+```ts
+readonly kv: DurableKv;
+```
+
+Defined in: [durability/journal.ts:393](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L393)
+
+#### Inherited from
+
+[`KvDurability`](/api/core/spi/classes/KvDurability).[`kv`](/api/core/spi/classes/KvDurability#kv)
+
+## Methods
+
+### scope() {#scope}
+
+```ts
+scope(name): KvDurability;
+```
+
+Defined in: [durability/journal.ts:402](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L402)
+
+A view over the same KV holding only the records of `name` (tables `inbox:<name>` / `outbox:<name>`).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+
+#### Returns
+
+[`KvDurability`](/api/core/spi/classes/KvDurability)
+
+#### Inherited from
+
+[`KvDurability`](/api/core/spi/classes/KvDurability).[`scope`](/api/core/spi/classes/KvDurability#scope)
+
+***
+
+### start() {#start}
+
+```ts
+start(): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:407](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L407)
+
+Called by `bot.start()` before anything is replayed.
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Inherited from
+
+[`KvDurability`](/api/core/spi/classes/KvDurability).[`start`](/api/core/spi/classes/KvDurability#start)
+
+***
+
+### stop() {#stop}
+
+```ts
+stop(): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:408](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L408)
+
+Called by `bot.stop()` after the provider stopped.
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Inherited from
+
+[`KvDurability`](/api/core/spi/classes/KvDurability).[`stop`](/api/core/spi/classes/KvDurability#stop)

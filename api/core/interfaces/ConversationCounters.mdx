@@ -1,0 +1,106 @@
+---
+title: "ConversationCounters"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [ops/metrics.ts:15](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L15)
+
+Per-outcome conversation counters (also used per flow).
+
+## Properties
+
+### started {#started}
+
+```ts
+started: number;
+```
+
+Defined in: [ops/metrics.ts:16](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L16)
+
+***
+
+### completed {#completed}
+
+```ts
+completed: number;
+```
+
+Defined in: [ops/metrics.ts:18](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L18)
+
+The function / flow returned (or `c.goto()`-ed elsewhere).
+
+***
+
+### ended {#ended}
+
+```ts
+ended: number;
+```
+
+Defined in: [ops/metrics.ts:20](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L20)
+
+Ended with `c.end()`.
+
+***
+
+### guarded {#guarded}
+
+```ts
+guarded: number;
+```
+
+Defined in: [ops/metrics.ts:22](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L22)
+
+Stopped by a failed `.guard()` (farewell or `redirect`).
+
+***
+
+### cancelled {#cancelled}
+
+```ts
+cancelled: number;
+```
+
+Defined in: [ops/metrics.ts:23](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L23)
+
+***
+
+### timedOut {#timedout}
+
+```ts
+timedOut: number;
+```
+
+Defined in: [ops/metrics.ts:24](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L24)
+
+***
+
+### retriesExceeded {#retriesexceeded}
+
+```ts
+retriesExceeded: number;
+```
+
+Defined in: [ops/metrics.ts:25](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L25)
+
+***
+
+### errored {#errored}
+
+```ts
+errored: number;
+```
+
+Defined in: [ops/metrics.ts:26](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L26)
+
+***
+
+### avgDurationMs {#avgdurationms}
+
+```ts
+avgDurationMs: number;
+```
+
+Defined in: [ops/metrics.ts:28](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L28)
+
+Mean duration of the conversations that ended (ms); `0` when none ended yet.

@@ -1,0 +1,2828 @@
+---
+title: "Bot"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [core/Bot.ts:264](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L264)
+
+The bot engine. Register handlers, flows, conversations, hooks and plugins, then
+call [start()](#start). A bot drives exactly one transport ([BotConfig.provider](/api/core/interfaces/BotConfig#provider));
+everything it receives and sends goes through the neutral [IProvider](/api/core/interfaces/IProvider) contract, so the same
+code runs on WhatsApp, Telegram or any other channel.
+
+## Example
+
+```ts
+import { Bot, flow } from '@botmesh/core'
+import { BaileysProvider } from '@botmesh/baileys'
+
+const bot = new Bot({ provider: new BaileysProvider({ session: 'my-bot' }) })
+
+bot.when('hi', (ctx) => ctx.reply('Hello! 👋'))
+bot.use(
+  flow('register')
+    .ask('What is your name?', 'name')
+    .say((_ctx, c) => `Nice to meet you, ${c.state.name}!`),
+)
+
+await bot.start()
+```
+
+## Extends
+
+- `EventEmitter`
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new Bot(config): Bot;
+```
+
+Defined in: [core/Bot.ts:342](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L342)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `config` | [`BotConfig`](/api/core/interfaces/BotConfig) |
+
+#### Returns
+
+`Bot`
+
+#### Overrides
+
+`EventEmitter.constructor`
+
+## Properties
+
+### logger {#logger}
+
+```ts
+readonly logger: Logger;
+```
+
+Defined in: [core/Bot.ts:265](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L265)
+
+***
+
+### ready {#ready}
+
+```ts
+readonly ready: Promise<void>;
+```
+
+Defined in: [core/Bot.ts:290](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L290)
+
+Resolves when the bot reaches the `'ready'` connection state.
+
+***
+
+### blacklist {#blacklist}
+
+```ts
+readonly blacklist: AccessList;
+```
+
+Defined in: [core/Bot.ts:297](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L297)
+
+Senders/chats whose inbound messages are dropped before anything else (not
+persisted, no hooks, no routing, no `'message'` event). Ids are matched exactly
+against `ctx.sender` and `ctx.from`. See [AccessList](/api/core/classes/AccessList).
+
+***
+
+### whitelist {#whitelist}
+
+```ts
+readonly whitelist: Whitelist;
+```
+
+Defined in: [core/Bot.ts:302](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L302)
+
+When enabled, only senders/chats on this list are processed (the blacklist
+still wins). Disabled by default. See [Whitelist](/api/core/classes/Whitelist).
+
+## Methods
+
+### on() {#on}
+
+#### Call Signature
+
+```ts
+on<K>(event, listener): this;
+```
+
+Defined in: [core/Bot.ts:379](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L379)
+
+Adds the `listener` function to the end of the listeners array for the
+event named `eventName`. No checks are made to see if the `listener` has
+already been added. Multiple calls passing the same combination of `eventName`
+and `listener` will result in the `listener` being added, and called, multiple
+times.
+
+```js
+server.on('connection', (stream) => {
+  console.log('someone connected!');
+});
+```
+
+Returns a reference to the `EventEmitter`, so that calls can be chained.
+
+By default, event listeners are invoked in the order they are added. The
+`emitter.prependListener()` method can be used as an alternative to add the
+event listener to the beginning of the listeners array.
+
+```js
+import { EventEmitter } from 'node:events';
+const myEE = new EventEmitter();
+myEE.on('foo', () => console.log('a'));
+myEE.prependListener('foo', () => console.log('b'));
+myEE.emit('foo');
+// Prints:
+//   b
+//   a
+```
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-k"></a> `K` *extends* keyof [`BotEvents`](/api/core/interfaces/BotEvents) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `event` | `K` | - |
+| `listener` | (...`args`) => `void` | The callback function |
+
+##### Returns
+
+`this`
+
+##### Since
+
+v0.1.101
+
+##### Overrides
+
+`EventEmitter.on`
+
+#### Call Signature
+
+```ts
+on(event, listener): this;
+```
+
+Defined in: [core/Bot.ts:380](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L380)
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `event` | `string` |
+| `listener` | (...`args`) => `void` |
+
+##### Returns
+
+`this`
+
+##### Overrides
+
+`EventEmitter.on`
+
+***
+
+### once() {#once}
+
+#### Call Signature
+
+```ts
+once<K>(event, listener): this;
+```
+
+Defined in: [core/Bot.ts:383](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L383)
+
+Adds a **one-time** `listener` function for the event named `eventName`. The
+next time `eventName` is triggered, this listener is removed and then invoked.
+
+```js
+server.once('connection', (stream) => {
+  console.log('Ah, we have our first user!');
+});
+```
+
+Returns a reference to the `EventEmitter`, so that calls can be chained.
+
+By default, event listeners are invoked in the order they are added. The
+`emitter.prependOnceListener()` method can be used as an alternative to add the
+event listener to the beginning of the listeners array.
+
+```js
+import { EventEmitter } from 'node:events';
+const myEE = new EventEmitter();
+myEE.once('foo', () => console.log('a'));
+myEE.prependOnceListener('foo', () => console.log('b'));
+myEE.emit('foo');
+// Prints:
+//   b
+//   a
+```
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-k-1"></a> `K` *extends* keyof [`BotEvents`](/api/core/interfaces/BotEvents) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `event` | `K` | - |
+| `listener` | (...`args`) => `void` | The callback function |
+
+##### Returns
+
+`this`
+
+##### Since
+
+v0.3.0
+
+##### Overrides
+
+`EventEmitter.once`
+
+#### Call Signature
+
+```ts
+once(event, listener): this;
+```
+
+Defined in: [core/Bot.ts:384](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L384)
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `event` | `string` |
+| `listener` | (...`args`) => `void` |
+
+##### Returns
+
+`this`
+
+##### Overrides
+
+`EventEmitter.once`
+
+***
+
+### off() {#off}
+
+#### Call Signature
+
+```ts
+off<K>(event, listener): this;
+```
+
+Defined in: [core/Bot.ts:387](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L387)
+
+Alias for `emitter.removeListener()`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-k-2"></a> `K` *extends* keyof [`BotEvents`](/api/core/interfaces/BotEvents) |
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `event` | `K` |
+| `listener` | (...`args`) => `void` |
+
+##### Returns
+
+`this`
+
+##### Since
+
+v10.0.0
+
+##### Overrides
+
+`EventEmitter.off`
+
+#### Call Signature
+
+```ts
+off(event, listener): this;
+```
+
+Defined in: [core/Bot.ts:388](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L388)
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `event` | `string` |
+| `listener` | (...`args`) => `void` |
+
+##### Returns
+
+`this`
+
+##### Overrides
+
+`EventEmitter.off`
+
+***
+
+### emit() {#emit}
+
+#### Call Signature
+
+```ts
+emit<K>(event, ...args): boolean;
+```
+
+Defined in: [core/Bot.ts:391](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L391)
+
+Synchronously calls each of the listeners registered for the event named
+`eventName`, in the order they were registered, passing the supplied arguments
+to each.
+
+Returns `true` if the event had listeners, `false` otherwise.
+
+```js
+import { EventEmitter } from 'node:events';
+const myEmitter = new EventEmitter();
+
+// First listener
+myEmitter.on('event', function firstListener() {
+  console.log('Helloooo! first listener');
+});
+// Second listener
+myEmitter.on('event', function secondListener(arg1, arg2) {
+  console.log(`event with parameters ${arg1}, ${arg2} in second listener`);
+});
+// Third listener
+myEmitter.on('event', function thirdListener(...args) {
+  const parameters = args.join(', ');
+  console.log(`event with parameters ${parameters} in third listener`);
+});
+
+console.log(myEmitter.listeners('event'));
+
+myEmitter.emit('event', 1, 2, 3, 4, 5);
+
+// Prints:
+// [
+//   [Function: firstListener],
+//   [Function: secondListener],
+//   [Function: thirdListener]
+// ]
+// Helloooo! first listener
+// event with parameters 1, 2 in second listener
+// event with parameters 1, 2, 3, 4, 5 in third listener
+```
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-k-3"></a> `K` *extends* keyof [`BotEvents`](/api/core/interfaces/BotEvents) |
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `event` | `K` |
+| ...`args` | [`BotEventArgs`](/api/core/type-aliases/BotEventArgs)\<`K`\> |
+
+##### Returns
+
+`boolean`
+
+##### Since
+
+v0.1.26
+
+##### Overrides
+
+`EventEmitter.emit`
+
+#### Call Signature
+
+```ts
+emit(event, ...args): boolean;
+```
+
+Defined in: [core/Bot.ts:392](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L392)
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `event` | `string` |
+| ...`args` | `any`[] |
+
+##### Returns
+
+`boolean`
+
+##### Overrides
+
+`EventEmitter.emit`
+
+***
+
+### start() {#start}
+
+```ts
+start(): Promise<void>;
+```
+
+Defined in: [core/Bot.ts:399](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L399)
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### stop() {#stop}
+
+```ts
+stop(opts?): Promise<void>;
+```
+
+Defined in: [core/Bot.ts:410](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L410)
+
+Stop the bot. By default aborts conversations and tears down immediately.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `opts?` | [`StopOptions`](/api/core/interfaces/StopOptions) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### send() {#send}
+
+```ts
+send(
+   chatId, 
+   content, 
+   options?
+): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/Bot.ts:419](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L419)
+
+Send normalized content to any chat (a plain string is sent as text, like
+[broadcast](#broadcast) and [sendTo](#sendto)). Runs the `before('send')`/`after('send')` hook
+pipeline; a `before('send')` hook may mutate `payload.content` or `abort()` to skip.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `content` | `string` \| [`OutboundContent`](/api/core/type-aliases/OutboundContent) |
+| `options?` | [`SendOptions`](/api/core/interfaces/SendOptions) |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+***
+
+### enqueue() {#enqueue}
+
+```ts
+enqueue(
+   chatId, 
+   content, 
+   options?
+): Promise<{
+  key: string;
+  status: "exists" | "queued" | "skipped";
+}>;
+```
+
+Defined in: [core/Bot.ts:448](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L448)
+
+Durable fire-and-forget send (needs `BotConfig.durability`): runs the `before('send')`
+hooks, journals the send and returns its outbox key at once; the background sweeper
+delivers it (retries, backoff, dead-letter queue). Enqueueing an `idempotencyKey` that
+already exists is a no-op (`status: 'exists'`) — use it for campaigns and scheduled
+jobs that may run twice. A text over the channel's limit is split after the hooks
+(`BotConfig.splitLongText`) into one record per part: `key`, `key#2`, ….
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `content` | `string` \| [`OutboundContent`](/api/core/type-aliases/OutboundContent) |
+| `options?` | [`SendOptions`](/api/core/interfaces/SendOptions) |
+
+#### Returns
+
+`Promise`\<\{
+  `key`: `string`;
+  `status`: `"exists"` \| `"queued"` \| `"skipped"`;
+\}\>
+
+#### Example
+
+```ts
+await bot.enqueue(chatId, 'Tu cita es mañana', { idempotencyKey: `reminder:${citaId}` })
+```
+
+***
+
+### ~~sendText()~~ {#sendtext}
+
+```ts
+sendText(chatId, text): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/Bot.ts:457](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L457)
+
+Send plain text to a chat. Same as `send(chatId, text)`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `text` | `string` |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+#### Deprecated
+
+Use [send](#send): `bot.send(chatId, text)` (a string is sent as text).
+
+***
+
+### broadcast() {#broadcast}
+
+```ts
+broadcast(
+   chatIds, 
+   content, 
+   opts?
+): Promise<BroadcastResult>;
+```
+
+Defined in: [core/Bot.ts:485](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L485)
+
+Send `content` (a string is sent as text) to many chats: in batches of `batchSize`
+(default 10) with `concurrency` parallel sends (default 1), pausing `delayBetween`
+between batches. A `RateLimitedError` pauses the whole broadcast for its
+`retryAfterMs` and retries that chat (up to `retries` times after the first send, default 3); other errors
+are recorded and the broadcast goes on. Abort `signal` to stop early — never-attempted
+chats come back in `pending`. `bot.stop()` cancels it the same way (with `drain`,
+stop waits for its in-flight sends), and a broadcast started on a bot that is not
+started (never started, or stopped) sends nothing. Duplicate ids are sent once. Each send takes the normal
+outbound path (send hooks, ledger, the provider's rate limiter) but not the
+dispatcher's per-chat queues, so inbound handling is never blocked; still, launch it
+with `void` (not `await`) from inside a handler so that chat's queue is not held.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatIds` | readonly `string`[] |
+| `content` | `string` \| [`OutboundContent`](/api/core/type-aliases/OutboundContent) |
+| `opts?` | [`BroadcastOptions`](/api/core/interfaces/BroadcastOptions) |
+
+#### Returns
+
+`Promise`\<[`BroadcastResult`](/api/core/interfaces/BroadcastResult)\>
+
+#### Example
+
+```ts
+const ac = new AbortController()
+const res = await bot.broadcast(chatIds, '🎉 Nueva promo!', {
+  batchSize: 10, delayBetween: '2s', signal: ac.signal,
+  onProgress: (done, total) => bot.logger.info(`${done}/${total}`),
+  onFail: (chatId, error) => bot.logger.warn({ chatId, err: error }, 'broadcast failed'),
+})
+// → { total: 500, sent: 480, failed: 20, skipped: 0, errors: [{ chatId, error }], messages, cancelled: false, pending: [] }
+```
+
+***
+
+### trigger() {#trigger}
+
+```ts
+trigger(name, opts): Promise<TriggerResult>;
+```
+
+Defined in: [core/Bot.ts:513](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L513)
+
+Start a registered flow/conversation for a subject without waiting for them to
+write — reminders from `bot.schedule()`, webhooks, admin panels. `data` seeds
+`c.state`. The start goes through the same gates as a message (blacklist /
+whitelist, human handoff) and the chat's FIFO queue; by default a subject that
+already has a live or dormant conversation is left alone (`ifActive: 'replace'`
+cancels it). Resolves once the conversation is entered — not when it ends
+(listen to `'conversation:ended'` for that). Rejects when `name` is not registered.
+Safe to `await` from a handler or command of the same chat: the trigger then runs
+inline in that message's queue slot instead of queuing behind it (which would
+deadlock the chat). Awaiting a trigger for a DIFFERENT chat whose handlers in turn
+await a trigger back into this one can still deadlock — launch those with `void`.
+Before-message hooks, matchers and the `'message'` event do not run, and nothing
+is persisted for the synthetic inbound (`ctx.raw` is `{ synthetic: 'trigger', name }`).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+| `opts` | [`TriggerOptions`](/api/core/interfaces/TriggerOptions) |
+
+#### Returns
+
+`Promise`\<[`TriggerResult`](/api/core/interfaces/TriggerResult)\>
+
+#### Example
+
+```ts
+bot.schedule('0 9 * * *', async () => {
+  for (const cita of await db.citasDeHoy()) {
+    await bot.trigger('recordatorio', { chatId: cita.chatId, data: { hora: cita.hora } })
+  }
+})
+```
+
+***
+
+### metrics() {#metrics}
+
+```ts
+metrics(): BotMetricsSnapshot;
+```
+
+Defined in: [core/Bot.ts:523](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L523)
+
+Snapshot of the runtime counters: conversations (started/completed/cancelled/
+timedOut/retriesExceeded/errored, active, mean duration) overall and per flow,
+messages in/out, inbound drops (duplicate/blocked/handoff), triggers, errors and
+uptime. In-process only. Render it for Prometheus with `toPrometheus()`.
+
+#### Returns
+
+[`BotMetricsSnapshot`](/api/core/interfaces/BotMetricsSnapshot)
+
+***
+
+### resetMetrics() {#resetmetrics}
+
+```ts
+resetMetrics(): void;
+```
+
+Defined in: [core/Bot.ts:528](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L528)
+
+Zero every [metrics](#metrics) counter (uptime is kept).
+
+#### Returns
+
+`void`
+
+***
+
+### handoff() {#handoff}
+
+```ts
+handoff(chatId, opts?): Promise<boolean>;
+```
+
+Defined in: [core/Bot.ts:561](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L561)
+
+Hand `chatId` over to a human agent. Until [resume](#resume), the Dispatcher skips
+every routing stage for that chat (commands, conversations, dormant resume,
+matchers, catch-all) except `BotConfig.handoff.allowCommands`; inbound messages
+are still persisted, hooks still run and the `'message'` event still fires.
+Active conversations in the chat are cancelled silently and its dormant
+checkpoints dropped. Emits `'handoff'` and persists the state on
+`StoredChat.handoff` (survives restarts with a persistent store).
+
+The state flips synchronously, so not awaiting is safe. Resolves `true` if the
+chat was not already handed off; never rejects for store failures (they go to
+the `'error'` event). Throws `TypeError` synchronously on an empty chat id.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `opts?` | [`HandoffOptions`](/api/core/interfaces/HandoffOptions) |
+
+#### Returns
+
+`Promise`\<`boolean`\>
+
+***
+
+### resume() {#resume}
+
+```ts
+resume(chatId, opts?): Promise<boolean>;
+```
+
+Defined in: [core/Bot.ts:569](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L569)
+
+Give a handed-off chat back to the bot: routing resumes immediately, `'resume'`
+fires and the persisted state is cleared. Resolves `true` if the chat was handed off.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `opts?` | [`ResumeOptions`](/api/core/interfaces/ResumeOptions) |
+
+#### Returns
+
+`Promise`\<`boolean`\>
+
+***
+
+### isHandedOff() {#ishandedoff}
+
+```ts
+isHandedOff(chatId): boolean;
+```
+
+Defined in: [core/Bot.ts:574](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L574)
+
+Is `chatId` currently handed off to a human?
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+
+#### Returns
+
+`boolean`
+
+***
+
+### getHandoff() {#gethandoff}
+
+```ts
+getHandoff(chatId): HandoffState | undefined;
+```
+
+Defined in: [core/Bot.ts:579](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L579)
+
+Snapshot of the chat's handoff state (`since`, `reason`, `meta`), or `undefined`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+
+#### Returns
+
+[`HandoffState`](/api/core/interfaces/HandoffState) \| `undefined`
+
+***
+
+### listHandoffs() {#listhandoffs}
+
+```ts
+listHandoffs(): HandoffState[];
+```
+
+Defined in: [core/Bot.ts:584](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L584)
+
+Snapshots of every chat currently handed off.
+
+#### Returns
+
+[`HandoffState`](/api/core/interfaces/HandoffState)[]
+
+***
+
+### ~~sendTo()~~ {#sendto}
+
+```ts
+sendTo(
+   chatId, 
+   content, 
+   options?
+): Promise<SentMessage<unknown>>;
+```
+
+Defined in: [core/Bot.ts:596](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L596)
+
+Send to a chat from outside the inbound pipeline — typically a human agent's
+message during a handoff. Same path as [send](#send) (`before`/`after('send')`
+hooks, outbound ledger); it is the same call as [send](#send), named for handoff
+code. Works whether or not the chat is handed off and never resumes the bot by itself.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `content` | `string` \| [`OutboundContent`](/api/core/type-aliases/OutboundContent) |
+| `options?` | [`SendOptions`](/api/core/interfaces/SendOptions) |
+
+#### Returns
+
+`Promise`\<[`SentMessage`](/api/core/interfaces/SentMessage)\<`unknown`\>\>
+
+#### Deprecated
+
+Use [send](#send): `bot.send(chatId, content, options)` (the very same call).
+
+***
+
+### exportAccessLists() {#exportaccesslists}
+
+```ts
+exportAccessLists(): AccessListsSnapshot;
+```
+
+Defined in: [core/Bot.ts:601](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L601)
+
+JSON-serializable snapshot of [blacklist](#blacklist) + [whitelist](#whitelist) for host persistence.
+
+#### Returns
+
+[`AccessListsSnapshot`](/api/core/interfaces/AccessListsSnapshot)
+
+***
+
+### loadAccessLists() {#loadaccesslists}
+
+```ts
+loadAccessLists(snapshot): this;
+```
+
+Defined in: [core/Bot.ts:606](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L606)
+
+Restore [exportAccessLists](#exportaccesslists) output. Lists missing from `snapshot` are left untouched.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `snapshot` | \{ `blacklist?`: \| readonly `string`[] \| [`AccessListSnapshot`](/api/core/interfaces/AccessListSnapshot); `whitelist?`: \| readonly `string`[] \| `Partial`\<[`WhitelistSnapshot`](/api/core/interfaces/WhitelistSnapshot)\>; \} |
+| `snapshot.blacklist?` | \| readonly `string`[] \| [`AccessListSnapshot`](/api/core/interfaces/AccessListSnapshot) |
+| `snapshot.whitelist?` | \| readonly `string`[] \| `Partial`\<[`WhitelistSnapshot`](/api/core/interfaces/WhitelistSnapshot)\> |
+
+#### Returns
+
+`this`
+
+***
+
+### when() {#when}
+
+```ts
+when(trigger, handler): () => void;
+```
+
+Defined in: [core/Bot.ts:623](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L623)
+
+Route messages matching `trigger` (text, `RegExp`, function, type trigger such as
+`IMAGE`, `WELCOME`, or an array) to a handler or a flow. Returns an unsubscriber.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `trigger` | [`Trigger`](/api/core/type-aliases/Trigger) |
+| `handler` | \| [`CompiledFlow`](/api/core/interfaces/CompiledFlow) \| [`FlowBuilder`](/api/core/classes/FlowBuilder)\<[`EmptyFlowState`](/api/core/type-aliases/EmptyFlowState)\> \| [`MessageHandler`](/api/core/type-aliases/MessageHandler) |
+
+#### Returns
+
+() => `void`
+
+***
+
+### conversation() {#conversation}
+
+```ts
+conversation(
+   name, 
+   fn, 
+   opts?
+): () => void;
+```
+
+Defined in: [core/Bot.ts:643](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L643)
+
+Register an async conversation, entered when `opts.trigger` (default: `name`) matches.
+`ctx` is the full [MessageContext](/api/core/interfaces/MessageContext) of the triggering message (`ctx.tools`, media
+helpers, `react`…); `c` offers `ask`/`waitText`/`waitMedia`/`choose`, `retry()`,
+`idle()`/`idleClear()`, `end(farewell?)` and `goto(name)`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+| `fn` | [`ConversationHandler`](/api/core/type-aliases/ConversationHandler) |
+| `opts?` | \{ `trigger?`: [`Trigger`](/api/core/type-aliases/Trigger); \} |
+| `opts.trigger?` | [`Trigger`](/api/core/type-aliases/Trigger) |
+
+#### Returns
+
+() => `void`
+
+#### Example
+
+```ts
+bot.conversation('ahorcado', async (c, ctx) => {
+  c.idle('2m', () => c.end('⏰ Te desconecté por inactividad'))
+  let letra = await c.ask('Escribe una letra')
+  while (letra.length !== 1) letra = await c.retry('❌ Solo una letra')
+  await ctx.react('✅')
+})
+```
+
+***
+
+### enterConversation() {#enterconversation}
+
+#### Call Signature
+
+```ts
+enterConversation(handler, ctx): Promise<void>;
+```
+
+Defined in: [core/Bot.ts:672](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L672)
+
+Enter an inline [ConversationHandler](/api/core/type-aliases/ConversationHandler) for the chat (or group participant) of `ctx`.
+To start a REGISTERED conversation or flow, use [trigger](#trigger) (the by-name form here is
+deprecated).
+
+Fire-and-forget by design: it returns immediately, so a handler can start a
+conversation and return, releasing the chat's FIFO queue for the user's next
+message (which the conversation then receives). Any conversation already active
+on that key is replaced. Failures (e.g. an unknown name) are reported through
+the `'error'` event, never as an unhandled rejection.
+
+The returned promise settles (it never rejects) once the conversation has ended
+and released its key. Never `await` it inside a handler: that blocks the chat's
+queue, so the user's answer could never reach the conversation.
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `handler` | [`ConversationHandler`](/api/core/type-aliases/ConversationHandler) |
+| `ctx` | [`MessageContext`](/api/core/interfaces/MessageContext) |
+
+##### Returns
+
+`Promise`\<`void`\>
+
+##### Example
+
+```ts
+bot.when('pedido', async (ctx) => {
+  bot.enterConversation(async (c) => {
+    const ok = await c.ask('¿Confirmas? (sí/no)')
+    await c.say(ok === 'sí' ? 'Hecho' : 'Cancelado')
+  }, ctx)
+})
+```
+
+#### Call Signature
+
+```ts
+enterConversation(name, ctx): Promise<void>;
+```
+
+Defined in: [core/Bot.ts:678](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L678)
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+| `ctx` | [`MessageContext`](/api/core/interfaces/MessageContext) |
+
+##### Returns
+
+`Promise`\<`void`\>
+
+##### Deprecated
+
+Start a registered conversation with [trigger](#trigger):
+`bot.trigger(name, { chatId: ctx.from, userId: ctx.sender, isGroup: ctx.isGroup, ifActive: 'replace' })`
+(safe to `await` from a handler of the same chat).
+
+***
+
+### use() {#use}
+
+#### Call Signature
+
+```ts
+use(flow): this;
+```
+
+Defined in: [core/Bot.ts:689](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L689)
+
+Register flows (an array is accepted). Chainable; remove one later with
+[unregisterFlow](#unregisterflow). Plugins go through [plug](#plug).
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `flow` | \| [`CompiledFlow`](/api/core/interfaces/CompiledFlow) \| [`FlowBuilder`](/api/core/classes/FlowBuilder)\<[`EmptyFlowState`](/api/core/type-aliases/EmptyFlowState)\> \| ( \| [`CompiledFlow`](/api/core/interfaces/CompiledFlow) \| [`FlowBuilder`](/api/core/classes/FlowBuilder)\<[`EmptyFlowState`](/api/core/type-aliases/EmptyFlowState)\>)[] |
+
+##### Returns
+
+`this`
+
+#### Call Signature
+
+```ts
+use(item): this;
+```
+
+Defined in: [core/Bot.ts:694](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L694)
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `item` | \| [`Plugin`](/api/core/type-aliases/Plugin) \| CompiledFlow \| FlowBuilder\<EmptyFlowState\> \| Plugin[] |
+
+##### Returns
+
+`this`
+
+##### Deprecated
+
+Plug plugins with [plug](#plug) (`bot.plug(plugin)`), which also returns the
+unsubscriber; `use()` is for flows.
+
+***
+
+### ~~useFlow()~~ {#useflow}
+
+```ts
+useFlow(flow): this;
+```
+
+Defined in: [core/Bot.ts:707](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L707)
+
+Same as `use(flow)`, typed for a single flow.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `flow` | \| [`CompiledFlow`](/api/core/interfaces/CompiledFlow) \| [`FlowBuilder`](/api/core/classes/FlowBuilder)\<[`EmptyFlowState`](/api/core/type-aliases/EmptyFlowState)\> |
+
+#### Returns
+
+`this`
+
+#### Deprecated
+
+Use [use](#use) (`bot.use(flow)`), or [registerFlow](#registerflow) to get the flow id
+back and refuse a duplicate id.
+
+***
+
+### command() {#command}
+
+```ts
+command(name, handler): () => void;
+```
+
+Defined in: [core/Bot.ts:710](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L710)
+
+Register a `/name` command (wins over an active conversation). Returns an unsubscriber.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+| `handler` | [`CommandHandler`](/api/core/type-aliases/CommandHandler) |
+
+#### Returns
+
+() => `void`
+
+***
+
+### onMessage() {#onmessage}
+
+```ts
+onMessage(handler): () => void;
+```
+
+Defined in: [core/Bot.ts:719](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L719)
+
+Catch-all handler: receives the messages no command, conversation or matcher took.
+Not to be confused with `bot.on('message', …)`, the event that observes every
+inbound message. Returns an unsubscriber.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `handler` | [`MessageHandler`](/api/core/type-aliases/MessageHandler) |
+
+#### Returns
+
+() => `void`
+
+***
+
+### onType() {#ontype}
+
+```ts
+onType(type, handler): () => void;
+```
+
+Defined in: [core/Bot.ts:727](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L727)
+
+Handle every message of one [MessageType](/api/core/type-aliases/MessageType) (same as `when(IMAGE, handler)` and the
+other type triggers). Returns an unsubscriber.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `type` | [`MessageType`](/api/core/type-aliases/MessageType) |
+| `handler` | [`MessageHandler`](/api/core/type-aliases/MessageHandler) |
+
+#### Returns
+
+() => `void`
+
+***
+
+### ~~onImage()~~ {#onimage}
+
+```ts
+onImage(handler): () => void;
+```
+
+Defined in: [core/Bot.ts:731](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L731)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `handler` | [`MessageHandler`](/api/core/type-aliases/MessageHandler) |
+
+#### Returns
+
+() => `void`
+
+#### Deprecated
+
+Use `bot.onType('image', handler)` or `bot.when(IMAGE, handler)`.
+
+***
+
+### ~~onAudio()~~ {#onaudio}
+
+```ts
+onAudio(handler): () => void;
+```
+
+Defined in: [core/Bot.ts:733](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L733)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `handler` | [`MessageHandler`](/api/core/type-aliases/MessageHandler) |
+
+#### Returns
+
+() => `void`
+
+#### Deprecated
+
+Use `bot.onType('audio', handler)` or `bot.when(AUDIO, handler)`.
+
+***
+
+### ~~onVideo()~~ {#onvideo}
+
+```ts
+onVideo(handler): () => void;
+```
+
+Defined in: [core/Bot.ts:735](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L735)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `handler` | [`MessageHandler`](/api/core/type-aliases/MessageHandler) |
+
+#### Returns
+
+() => `void`
+
+#### Deprecated
+
+Use `bot.onType('video', handler)` or `bot.when(VIDEO, handler)`.
+
+***
+
+### ~~onDocument()~~ {#ondocument}
+
+```ts
+onDocument(handler): () => void;
+```
+
+Defined in: [core/Bot.ts:737](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L737)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `handler` | [`MessageHandler`](/api/core/type-aliases/MessageHandler) |
+
+#### Returns
+
+() => `void`
+
+#### Deprecated
+
+Use `bot.onType('document', handler)` or `bot.when(DOCUMENT, handler)`.
+
+***
+
+### ~~onSticker()~~ {#onsticker}
+
+```ts
+onSticker(handler): () => void;
+```
+
+Defined in: [core/Bot.ts:739](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L739)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `handler` | [`MessageHandler`](/api/core/type-aliases/MessageHandler) |
+
+#### Returns
+
+() => `void`
+
+#### Deprecated
+
+Use `bot.onType('sticker', handler)` or `bot.when(STICKER, handler)`.
+
+***
+
+### ~~onLocation()~~ {#onlocation}
+
+```ts
+onLocation(handler): () => void;
+```
+
+Defined in: [core/Bot.ts:741](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L741)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `handler` | [`MessageHandler`](/api/core/type-aliases/MessageHandler) |
+
+#### Returns
+
+() => `void`
+
+#### Deprecated
+
+Use `bot.onType('location', handler)` or `bot.when(LOCATION, handler)`.
+
+***
+
+### ~~onContact()~~ {#oncontact}
+
+```ts
+onContact(handler): () => void;
+```
+
+Defined in: [core/Bot.ts:743](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L743)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `handler` | [`MessageHandler`](/api/core/type-aliases/MessageHandler) |
+
+#### Returns
+
+() => `void`
+
+#### Deprecated
+
+Use `bot.onType('contact', handler)` or `bot.when(CONTACT, handler)`.
+
+***
+
+### ~~onPoll()~~ {#onpoll}
+
+```ts
+onPoll(handler): () => void;
+```
+
+Defined in: [core/Bot.ts:745](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L745)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `handler` | [`MessageHandler`](/api/core/type-aliases/MessageHandler) |
+
+#### Returns
+
+() => `void`
+
+#### Deprecated
+
+Use `bot.onType('poll', handler)` or `bot.when(POLL, handler)`.
+
+***
+
+### registerFlow() {#registerflow}
+
+```ts
+registerFlow(flow): string;
+```
+
+Defined in: [core/Bot.ts:760](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L760)
+
+Register a flow at runtime (same as `use(flow)`, but refuses a duplicate id).
+Returns the flow id. See [replaceFlow](#replaceflow) to hot-swap an existing one.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `flow` | \| [`CompiledFlow`](/api/core/interfaces/CompiledFlow) \| [`FlowBuilder`](/api/core/classes/FlowBuilder)\<[`EmptyFlowState`](/api/core/type-aliases/EmptyFlowState)\> |
+
+#### Returns
+
+`string`
+
+#### Example
+
+```ts
+bot.registerFlow(flow('encuesta').ask('¿Tu nombre?', 'name').say((_ctx, c) => `Gracias ${c.state.name}`))
+```
+
+***
+
+### unregisterFlow() {#unregisterflow}
+
+```ts
+unregisterFlow(id): boolean;
+```
+
+Defined in: [core/Bot.ts:766](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L766)
+
+Remove a flow or conversation by id: its triggers stop matching. Conversations already
+running finish on the version they entered with. Returns `false` when unknown.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+
+#### Returns
+
+`boolean`
+
+***
+
+### replaceFlow() {#replaceflow}
+
+```ts
+replaceFlow(id, flow): void;
+```
+
+Defined in: [core/Bot.ts:773](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L773)
+
+Hot-swap the flow registered under `id` (registers it when absent). The new flow keeps
+`id` whatever its own id is; its trigger replaces the old one. Running conversations
+keep the old version; persisted checkpoints resume on the new steps (by step index).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+| `flow` | \| [`CompiledFlow`](/api/core/interfaces/CompiledFlow) \| [`FlowBuilder`](/api/core/classes/FlowBuilder)\<[`EmptyFlowState`](/api/core/type-aliases/EmptyFlowState)\> |
+
+#### Returns
+
+`void`
+
+***
+
+### hasFlow() {#hasflow}
+
+```ts
+hasFlow(id): boolean;
+```
+
+Defined in: [core/Bot.ts:776](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L776)
+
+Whether a flow or conversation is registered under `id`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+
+#### Returns
+
+`boolean`
+
+***
+
+### listFlows() {#listflows}
+
+```ts
+listFlows(): RegisteredFlowInfo[];
+```
+
+Defined in: [core/Bot.ts:779](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L779)
+
+Every live flow (`kind: 'flow'`) and async conversation (`kind: 'conversation'`).
+
+#### Returns
+
+[`RegisteredFlowInfo`](/api/core/type-aliases/RegisteredFlowInfo)[]
+
+***
+
+### ~~triggerFlow()~~ {#triggerflow}
+
+```ts
+triggerFlow(
+   id, 
+   target, 
+   opts?
+): Promise<boolean>;
+```
+
+Defined in: [core/Bot.ts:793](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L793)
+
+Start flow `id` proactively in a chat, without an inbound message (the user's replies
+then flow into it as usual). A thin wrapper over [trigger](#trigger) with
+`ifActive: 'replace'` — same access-list and handoff gates, per-chat FIFO slot,
+language resolution, messaging seams and metrics — so it replaces a conversation
+already running (or dormant) on the same key. Resolves `false` when the flow is
+unknown, the subject is refused by the access lists (blacklist / whitelist) or the
+chat is handed off; rejects when the bot is not started.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+| `target` | [`FlowTriggerTarget`](/api/core/interfaces/FlowTriggerTarget) |
+| `opts?` | [`FlowTriggerOptions`](/api/core/interfaces/FlowTriggerOptions) |
+
+#### Returns
+
+`Promise`\<`boolean`\>
+
+#### Deprecated
+
+Use [trigger](#trigger): `bot.trigger(id, { chatId, userId, isGroup, data, body, ifActive: 'replace' })`
+(it resolves a [TriggerResult](/api/core/interfaces/TriggerResult); `result.started` is this method's boolean).
+
+***
+
+### listConversations() {#listconversations}
+
+```ts
+listConversations(): ConversationSnapshot[];
+```
+
+Defined in: [core/Bot.ts:798](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L798)
+
+Snapshots of every live conversation (`key`, `state`, `waiting`, `queued`).
+
+#### Returns
+
+[`ConversationSnapshot`](/api/core/interfaces/ConversationSnapshot)[]
+
+***
+
+### abortConversation() {#abortconversation}
+
+```ts
+abortConversation(target): boolean;
+```
+
+Defined in: [core/Bot.ts:804](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L804)
+
+Cancel the live conversation of `target` (a [ConversationTarget](/api/core/interfaces/ConversationTarget), e.g. a `ctx`,
+or a raw runtime key from [listConversations](#listconversations)). Returns `false` when none is live.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `target` | `string` \| [`ConversationTarget`](/api/core/interfaces/ConversationTarget) |
+
+#### Returns
+
+`boolean`
+
+***
+
+### resetWelcome() {#resetwelcome}
+
+```ts
+resetWelcome(chatId, userId?): Promise<void>;
+```
+
+Defined in: [core/Bot.ts:829](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L829)
+
+Re-arm the `WELCOME` trigger so the subject's next message is treated as a
+first contact again (persisted in the store, so it survives restarts).
+
+- `resetWelcome(dmChatId)` — the user of that DM.
+- `resetWelcome(groupId, userId)` — one participant of a group.
+- `resetWelcome(groupId)` — every participant of that group.
+
+Called from a handler of the same chat it is ordered with that chat's
+messages (the dispatcher's FIFO); called from elsewhere it races like any
+last-writer-wins store write. Rejects if the store write fails (the
+in-process state is re-armed regardless). `slashCommandsPlugin` calls it on `/reset`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `userId?` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Example
+
+```ts
+bot.command('bienvenida', async (ctx) => {
+  await bot.resetWelcome(ctx.from, ctx.isGroup ? ctx.sender : undefined)
+  await ctx.reply('Listo: tu próximo mensaje recibirá la bienvenida otra vez.')
+})
+```
+
+***
+
+### inspectConversation() {#inspectconversation}
+
+```ts
+inspectConversation(target): 
+  | ConversationSnapshot
+  | undefined;
+```
+
+Defined in: [core/Bot.ts:838](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L838)
+
+Read-only snapshot of the live conversation for a chat (and participant, in
+groups): captured `c.state`, whether it waits for a reply. `undefined` when
+none is active. Diagnostics only — e.g. `botmesh dev`'s `:state` command.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `target` | [`ConversationTarget`](/api/core/interfaces/ConversationTarget) |
+
+#### Returns
+
+  \| [`ConversationSnapshot`](/api/core/interfaces/ConversationSnapshot)
+  \| `undefined`
+
+***
+
+### isBusy() {#isbusy}
+
+```ts
+isBusy(): boolean;
+```
+
+Defined in: [core/Bot.ts:850](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L850)
+
+True while the bot is still reacting to what it received: a provider event
+is being stored or dispatched to its handlers (e.g. one awaiting an AI
+call), or a conversation is running a step instead of waiting for the
+user's reply. Work a handler starts without awaiting it is not tracked.
+Diagnostics only — `botmesh dev` uses it to wait for slow replies when its
+input is piped.
+
+#### Returns
+
+`boolean`
+
+***
+
+### before() {#before}
+
+```ts
+before<E, TCtx>(
+   event, 
+   handler, 
+   priority?
+): this;
+```
+
+Defined in: [core/Bot.ts:864](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L864)
+
+Register a `before` hook (higher `priority` runs first). Chainable. The context is typed
+by the event ([HookContextMap](/api/core/interfaces/HookContextMap): `MessageContext` for `'message'`,
+`SendHookContext` for `'send'`, …) plus `abort()`; a custom event's context is
+`unknown` unless the handler annotates it (or `TCtx` is given).
+
+#### Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-e"></a> `E` *extends* [`HookEvent`](/api/core/type-aliases/HookEvent) | - |
+| <a id="type-parameter-tctx"></a> `TCtx` | `unknown` |
+
+#### Parameters
+
+| Parameter | Type | Default value |
+| ------ | ------ | ------ |
+| `event` | `E` | `undefined` |
+| `handler` | [`HookHandler`](/api/core/type-aliases/HookHandler)\<[`HookBeforeContext`](/api/core/type-aliases/HookBeforeContext)\<[`HookContextOf`](/api/core/type-aliases/HookContextOf)\<`E`, `TCtx`\>\>\> | `undefined` |
+| `priority?` | `number` | `0` |
+
+#### Returns
+
+`this`
+
+***
+
+### after() {#after}
+
+```ts
+after<E, TCtx>(
+   event, 
+   handler, 
+   priority?
+): this;
+```
+
+Defined in: [core/Bot.ts:869](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L869)
+
+Register an `after` hook (higher `priority` runs first). Chainable. Context typed like [before](#before).
+
+#### Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-e-1"></a> `E` *extends* [`HookEvent`](/api/core/type-aliases/HookEvent) | - |
+| <a id="type-parameter-tctx-1"></a> `TCtx` | `unknown` |
+
+#### Parameters
+
+| Parameter | Type | Default value |
+| ------ | ------ | ------ |
+| `event` | `E` | `undefined` |
+| `handler` | [`HookHandler`](/api/core/type-aliases/HookHandler)\<[`HookContextOf`](/api/core/type-aliases/HookContextOf)\<`E`, `TCtx`\>\> | `undefined` |
+| `priority?` | `number` | `0` |
+
+#### Returns
+
+`this`
+
+***
+
+### onError() {#onerror}
+
+```ts
+onError<E, TCtx>(
+   event, 
+   handler, 
+   priority?
+): this;
+```
+
+Defined in: [core/Bot.ts:877](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L877)
+
+Register an `error`-phase hook: `(ctx, error)` with the failing context. `priority`
+orders it like [before](#before)/[after](#after) (default 0).
+
+#### Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-e-2"></a> `E` *extends* [`HookEvent`](/api/core/type-aliases/HookEvent) | - |
+| <a id="type-parameter-tctx-2"></a> `TCtx` | `unknown` |
+
+#### Parameters
+
+| Parameter | Type | Default value |
+| ------ | ------ | ------ |
+| `event` | `E` | `undefined` |
+| `handler` | [`HookErrorHandler`](/api/core/type-aliases/HookErrorHandler)\<[`HookContextOf`](/api/core/type-aliases/HookContextOf)\<`E`, `TCtx`\>\> | `undefined` |
+| `priority?` | `number` | `0` |
+
+#### Returns
+
+`this`
+
+***
+
+### hook() {#hook}
+
+#### Call Signature
+
+```ts
+hook<E, TCtx>(
+   event, 
+   phase, 
+   handler, 
+   priority?
+): this;
+```
+
+Defined in: [core/Bot.ts:882](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L882)
+
+Register a hook for any phase: the generic form of [before](#before)/[after](#after)/[onError](#onerror).
+
+##### Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-e-3"></a> `E` *extends* [`HookEvent`](/api/core/type-aliases/HookEvent) | - |
+| <a id="type-parameter-tctx-3"></a> `TCtx` | `unknown` |
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `event` | `E` |
+| `phase` | `"before"` |
+| `handler` | [`HookHandler`](/api/core/type-aliases/HookHandler)\<[`HookBeforeContext`](/api/core/type-aliases/HookBeforeContext)\<[`HookContextOf`](/api/core/type-aliases/HookContextOf)\<`E`, `TCtx`\>\>\> |
+| `priority?` | `number` |
+
+##### Returns
+
+`this`
+
+#### Call Signature
+
+```ts
+hook<E, TCtx>(
+   event, 
+   phase, 
+   handler, 
+   priority?
+): this;
+```
+
+Defined in: [core/Bot.ts:883](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L883)
+
+Register a hook for any phase: the generic form of [before](#before)/[after](#after)/[onError](#onerror).
+
+##### Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-e-4"></a> `E` *extends* [`HookEvent`](/api/core/type-aliases/HookEvent) | - |
+| <a id="type-parameter-tctx-4"></a> `TCtx` | `unknown` |
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `event` | `E` |
+| `phase` | `"after"` |
+| `handler` | [`HookHandler`](/api/core/type-aliases/HookHandler)\<[`HookContextOf`](/api/core/type-aliases/HookContextOf)\<`E`, `TCtx`\>\> |
+| `priority?` | `number` |
+
+##### Returns
+
+`this`
+
+#### Call Signature
+
+```ts
+hook<E, TCtx>(
+   event, 
+   phase, 
+   handler, 
+   priority?
+): this;
+```
+
+Defined in: [core/Bot.ts:884](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L884)
+
+Register a hook for any phase: the generic form of [before](#before)/[after](#after)/[onError](#onerror).
+
+##### Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-e-5"></a> `E` *extends* [`HookEvent`](/api/core/type-aliases/HookEvent) | - |
+| <a id="type-parameter-tctx-5"></a> `TCtx` | `unknown` |
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `event` | `E` |
+| `phase` | `"error"` |
+| `handler` | [`HookErrorHandler`](/api/core/type-aliases/HookErrorHandler)\<[`HookContextOf`](/api/core/type-aliases/HookContextOf)\<`E`, `TCtx`\>\> |
+| `priority?` | `number` |
+
+##### Returns
+
+`this`
+
+#### Call Signature
+
+```ts
+hook(
+   event, 
+   phase, 
+   handler, 
+   priority?
+): this;
+```
+
+Defined in: [core/Bot.ts:885](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L885)
+
+Register a hook for any phase: the generic form of [before](#before)/[after](#after)/[onError](#onerror).
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `event` | [`HookEvent`](/api/core/type-aliases/HookEvent) |
+| `phase` | [`HookPhase`](/api/core/type-aliases/HookPhase) |
+| `handler` | [`AnyHookHandler`](/api/core/type-aliases/AnyHookHandler) |
+| `priority?` | `number` |
+
+##### Returns
+
+`this`
+
+***
+
+### plug() {#plug}
+
+```ts
+plug<TConfig>(plugin, config?): () => void;
+```
+
+Defined in: [core/Bot.ts:924](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L924)
+
+Install a plugin (optionally with `config`). Unlike [use](#use), returns an
+unsubscriber (not the bot: do not chain) that first calls the plugin's `uninstall()`
+and then removes, newest first, what it registered through `ctx.bot`: commands,
+matchers, conversations/flow triggers, hooks, nested plugins, runtime flows and
+`onDispose` callbacks. Calling it again is a no-op. It does NOT undo event listeners
+(`on`/`once`), `provide()`d tools, `locale()` messages, `schedule`/`every`/`delay`
+jobs, `onIdle` handlers or a flow `replaceFlow()` overwrote: undo those in
+`ctx.onDispose()` (e.g. `ctx.bot.unprovide(name)`).
+
+`install()` should be synchronous. If it throws, whatever it registered so far is
+rolled back and the error is rethrown; if it returns a promise that rejects, the
+rejection goes to the `'error'` event instead of crashing the process.
+
+`spec.requires` lists plugin names that must already be plugged (a nested plugin may
+require its parent); a missing one throws before `install()` runs. Flows registered
+through `ctx.bot.registerFlow()` (or created by `ctx.bot.replaceFlow()`) are
+unregistered on unplug.
+
+One instance per plugin name: plugging a name that is already plugged throws (unplug
+the first instance before plugging it again), unless every instance sets
+`spec.multiple: true`.
+
+`config` is typed by the plugin (`definePlugin<MyConfig>()`), so an unknown option or a
+wrong type is a compile error.
+
+#### Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-tconfig"></a> `TConfig` | `Record`\<`string`, `unknown`\> |
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `plugin` | [`Plugin`](/api/core/type-aliases/Plugin)\<`TConfig`\> |
+| `config?` | `TConfig` |
+
+#### Returns
+
+() => `void`
+
+#### Throws
+
+when a plugin named in `spec.requires` is not plugged, or when a plugin
+with the same `spec.name` is already plugged and `spec.multiple` is not set.
+
+***
+
+### locale() {#locale}
+
+#### Call Signature
+
+```ts
+locale(code, messages): this;
+```
+
+Defined in: [core/Bot.ts:955](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L955)
+
+Register (deep-merge) the messages of locale `code`, or — with an options
+object — configure i18n (`defaultLocale`, `detect`, `providerLanguage`,
+`userKey`, `locales`). Either form turns on per-message language resolution:
+`ctx.user` preference → provider-reported language → `detect` → default,
+limited to the `locales` allow-list when one is set.
+Keys nest (`ctx.t('menu.title')`), `{param}` placeholders are interpolated
+and `{ one, other, zero? }` leaves pick a plural form from `params.count`.
+The built-in core messages live under `core.*` (`es` and `en` ship) and
+can be overridden here. Throws `TypeError` on an invalid code or message tree.
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `code` | `string` |
+| `messages` | [`LocaleMessages`](/api/core/interfaces/LocaleMessages) |
+
+##### Returns
+
+`this`
+
+##### Example
+
+```ts
+bot.locale('es', { greeting: '¡Hola, {name}!', cart: { one: '{count} producto', other: '{count} productos' } })
+bot.locale('en', { greeting: 'Hello, {name}!', cart: { one: '{count} item', other: '{count} items' } })
+bot.locale({ defaultLocale: 'es' })
+bot.when('hola', (ctx) => ctx.reply(ctx.t('greeting', { name: ctx.pushName ?? '' })))
+bot.command('lang', async (ctx, [code]) => {
+  if (!code || !bot.locales().includes(code.toLowerCase())) return ctx.reply(bot.locales().join(', '))
+  await ctx.setLang(code)
+})
+```
+
+#### Call Signature
+
+```ts
+locale(options): this;
+```
+
+Defined in: [core/Bot.ts:956](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L956)
+
+Register (deep-merge) the messages of locale `code`, or — with an options
+object — configure i18n (`defaultLocale`, `detect`, `providerLanguage`,
+`userKey`, `locales`). Either form turns on per-message language resolution:
+`ctx.user` preference → provider-reported language → `detect` → default,
+limited to the `locales` allow-list when one is set.
+Keys nest (`ctx.t('menu.title')`), `{param}` placeholders are interpolated
+and `{ one, other, zero? }` leaves pick a plural form from `params.count`.
+The built-in core messages live under `core.*` (`es` and `en` ship) and
+can be overridden here. Throws `TypeError` on an invalid code or message tree.
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `options` | [`I18nConfig`](/api/core/interfaces/I18nConfig) |
+
+##### Returns
+
+`this`
+
+##### Example
+
+```ts
+bot.locale('es', { greeting: '¡Hola, {name}!', cart: { one: '{count} producto', other: '{count} productos' } })
+bot.locale('en', { greeting: 'Hello, {name}!', cart: { one: '{count} item', other: '{count} items' } })
+bot.locale({ defaultLocale: 'es' })
+bot.when('hola', (ctx) => ctx.reply(ctx.t('greeting', { name: ctx.pushName ?? '' })))
+bot.command('lang', async (ctx, [code]) => {
+  if (!code || !bot.locales().includes(code.toLowerCase())) return ctx.reply(bot.locales().join(', '))
+  await ctx.setLang(code)
+})
+```
+
+***
+
+### t() {#t}
+
+```ts
+t(
+   key, 
+   params?, 
+   lang?
+): string;
+```
+
+Defined in: [core/Bot.ts:967](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L967)
+
+Translate outside a handler (scheduled jobs, broadcasts): `lang` defaults to the
+default locale. Pair it with [langOf](#langof) to use a user's stored preference.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `params?` | [`TranslateParams`](/api/core/type-aliases/TranslateParams) |
+| `lang?` | `string` |
+
+#### Returns
+
+`string`
+
+***
+
+### langOf() {#langof}
+
+```ts
+langOf(userId): Promise<string>;
+```
+
+Defined in: [core/Bot.ts:977](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L977)
+
+The stored language preference of `userId` (`ctx.setLang`) when a registered locale
+serves it, else the default locale — the same language `ctx.lang` would resolve from
+the stored value (always the default while i18n is off). A store read failure
+resolves the default (logged at debug level).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+
+#### Returns
+
+`Promise`\<`string`\>
+
+***
+
+### locales() {#locales}
+
+```ts
+locales(): string[];
+```
+
+Defined in: [core/Bot.ts:982](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L982)
+
+Registered locale codes, built-in `es`/`en` included.
+
+#### Returns
+
+`string`[]
+
+***
+
+### provide() {#provide}
+
+```ts
+provide<T>(name, value): this;
+```
+
+Defined in: [core/Bot.ts:992](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L992)
+
+Inject `value` as `ctx.tools[name]` in every handler (replacing a previous value under
+the same name). Returns the bot, so calls can be chained. Undo it with [unprovide](#unprovide).
+
+#### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-t"></a> `T` *extends* `string` |
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `T` |
+| `value` | `unknown` |
+
+#### Returns
+
+`this`
+
+***
+
+### unprovide() {#unprovide}
+
+```ts
+unprovide(name): boolean;
+```
+
+Defined in: [core/Bot.ts:1003](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1003)
+
+Remove the tool injected under `name` by [provide](#provide) (the inverse of `provide`, as
+[unregisterFlow](#unregisterflow) is of `registerFlow`). Returns `true` when a tool was removed,
+`false` when none was provided under that name. Unplugging a plugin does not undo its
+`provide()` calls: call this from `ctx.onDispose()`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+
+#### Returns
+
+`boolean`
+
+***
+
+### schedule() {#schedule}
+
+#### Call Signature
+
+```ts
+schedule(cron, fn): ScheduledTask;
+```
+
+Defined in: [core/Bot.ts:1018](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1018)
+
+Run `fn` on a cron expression (e.g. `'0 9 * * *'`).
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `cron` | `string` |
+| `fn` | () => `void` \| `Promise`\<`void`\> |
+
+##### Returns
+
+[`ScheduledTask`](/api/core/interfaces/ScheduledTask)
+
+#### Call Signature
+
+```ts
+schedule(
+   cron, 
+   opts, 
+   fn
+): ScheduledTask;
+```
+
+Defined in: [core/Bot.ts:1023](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1023)
+
+Durable cron task: its schedule is stored under `opts.id` (see `BotConfig.scheduler`),
+survives restarts with the `opts.missed` policy, and each occurrence runs on one replica.
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `cron` | `string` |
+| `opts` | [`DurableTaskOptions`](/api/core/interfaces/DurableTaskOptions) |
+| `fn` | [`DurableTaskHandler`](/api/core/type-aliases/DurableTaskHandler) |
+
+##### Returns
+
+[`ScheduledTask`](/api/core/interfaces/ScheduledTask)
+
+#### Call Signature
+
+```ts
+schedule(
+   cron, 
+   opts, 
+   fn
+): ScheduledTask;
+```
+
+Defined in: [core/Bot.ts:1028](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1028)
+
+Cron task read in a time zone: `bot.schedule('0 9 * * 1-5', { timeZone: 'America/Bogota' }, fn)`
+(see [CronTaskOptions](/api/core/interfaces/CronTaskOptions) for the daylight-saving rules). Add an `id` to make it durable.
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `cron` | `string` |
+| `opts` | [`CronTaskOptions`](/api/core/interfaces/CronTaskOptions) |
+| `fn` | () => `void` \| `Promise`\<`void`\> |
+
+##### Returns
+
+[`ScheduledTask`](/api/core/interfaces/ScheduledTask)
+
+***
+
+### every() {#every}
+
+#### Call Signature
+
+```ts
+every(interval, fn): ScheduledTask;
+```
+
+Defined in: [core/Bot.ts:1037](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1037)
+
+Run `fn` every `interval` (a duration such as `'10m'`, or ms).
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `interval` | `string` \| `number` |
+| `fn` | () => `void` \| `Promise`\<`void`\> |
+
+##### Returns
+
+[`ScheduledTask`](/api/core/interfaces/ScheduledTask)
+
+#### Call Signature
+
+```ts
+every(
+   interval, 
+   opts, 
+   fn
+): ScheduledTask;
+```
+
+Defined in: [core/Bot.ts:1039](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1039)
+
+Durable interval task (see the durable [schedule](#schedule) overload); slots do not drift.
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `interval` | `string` \| `number` |
+| `opts` | [`DurableTaskOptions`](/api/core/interfaces/DurableTaskOptions) |
+| `fn` | [`DurableTaskHandler`](/api/core/type-aliases/DurableTaskHandler) |
+
+##### Returns
+
+[`ScheduledTask`](/api/core/interfaces/ScheduledTask)
+
+***
+
+### delay() {#delay}
+
+#### Call Signature
+
+```ts
+delay(duration, fn): ScheduledTask;
+```
+
+Defined in: [core/Bot.ts:1044](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1044)
+
+Run `fn` once after `duration` (a duration such as `'30s'`, or ms).
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `duration` | `string` \| `number` |
+| `fn` | () => `void` \| `Promise`\<`void`\> |
+
+##### Returns
+
+[`ScheduledTask`](/api/core/interfaces/ScheduledTask)
+
+#### Call Signature
+
+```ts
+delay(
+   duration, 
+   opts, 
+   fn
+): ScheduledTask;
+```
+
+Defined in: [core/Bot.ts:1050](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1050)
+
+Durable one-shot task: its run time is fixed when `opts.id` is first stored, so a
+restart does not push it back, provided the code registers the id again at boot (only
+the schedule is stored, not the handler). See the durable [schedule](#schedule) overload.
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `duration` | `string` \| `number` |
+| `opts` | [`DurableTaskOptions`](/api/core/interfaces/DurableTaskOptions) |
+| `fn` | [`DurableTaskHandler`](/api/core/type-aliases/DurableTaskHandler) |
+
+##### Returns
+
+[`ScheduledTask`](/api/core/interfaces/ScheduledTask)
+
+***
+
+### forgetTask() {#forgettask}
+
+```ts
+forgetTask(id): Promise<void>;
+```
+
+Defined in: [core/Bot.ts:1059](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1059)
+
+Delete the stored schedule of a durable task `id` (the bot's store namespace is
+applied, as on registration): an orphan logged at start (stored, no longer registered
+in code), a one-shot tombstone, or a registered task, which is cancelled as well.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### onIdle() {#onidle}
+
+```ts
+onIdle(duration, handler): () => void;
+```
+
+Defined in: [core/Bot.ts:1084](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1084)
+
+Run `handler` once when a chat stays quiet for `duration` (`'10m'`, `'1h'`, `'1d'`, ms…) after
+its last processed inbound message. Every new inbound message from that chat reschedules it,
+and re-arms it after it fired. `ctx` is that last message's context, so
+`ctx.reply('¿Sigues ahí?')` answers in the right chat. Handler errors go to the bot
+`'error'` event. Pending timers are cancelled by [clearIdle](#clearidle), by the returned
+unsubscribe and by `stop()`. The handler never runs for a chat in human handoff: a
+`'handoff'` event carrying `{ chatId }` cancels that chat's timers, and its messages do not
+re-arm them until a `'resume'` event for that chat (the bot's own `isHandedOff()` state is
+honoured too, when present). `duration` must be positive and at most 2^31 − 1 ms (about
+24.8 days, the longest a Node timer can wait); otherwise it throws `RangeError`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `duration` | `string` \| `number` |
+| `handler` | [`IdleHandler`](/api/core/type-aliases/IdleHandler) |
+
+#### Returns
+
+() => `void`
+
+#### Example
+
+```ts
+bot.onIdle('10m', async (ctx, { idleMs }) => {
+  await ctx.reply(`¿Sigues ahí? (${idleMs / 60_000} min sin respuesta)`)
+})
+```
+
+***
+
+### clearIdle() {#clearidle}
+
+```ts
+clearIdle(chatId?): void;
+```
+
+Defined in: [core/Bot.ts:1092](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1092)
+
+Cancel pending [onIdle](#onidle) timers for `chatId` (every chat when omitted) — e.g. when a
+human agent takes the chat over. They re-arm on that chat's next processed inbound message.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId?` | `string` |
+
+#### Returns
+
+`void`
+
+***
+
+### getStore() {#getstore}
+
+```ts
+getStore(): IStore;
+```
+
+Defined in: [core/Bot.ts:1100](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1100)
+
+#### Returns
+
+[`IStore`](/api/core/interfaces/IStore)
+
+***
+
+### getProvider() {#getprovider}
+
+```ts
+getProvider(): IProvider;
+```
+
+Defined in: [core/Bot.ts:1101](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1101)
+
+#### Returns
+
+[`IProvider`](/api/core/interfaces/IProvider)
+
+***
+
+### getConnectionState() {#getconnectionstate}
+
+```ts
+getConnectionState(): ConnectionState;
+```
+
+Defined in: [core/Bot.ts:1102](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1102)
+
+#### Returns
+
+[`ConnectionState`](/api/core/type-aliases/ConnectionState)
+
+***
+
+### getNamespace() {#getnamespace}
+
+```ts
+getNamespace(): Readonly<StoreNamespace>;
+```
+
+Defined in: [core/Bot.ts:1103](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1103)
+
+#### Returns
+
+`Readonly`\<[`StoreNamespace`](/api/core/interfaces/StoreNamespace)\>
+
+***
+
+### getSessionName() {#getsessionname}
+
+```ts
+getSessionName(): string;
+```
+
+Defined in: [core/Bot.ts:1104](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1104)
+
+#### Returns
+
+`string`
+
+***
+
+### user() {#user}
+
+```ts
+user(userId): UserData;
+```
+
+Defined in: [core/Bot.ts:1116](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1116)
+
+Persistent profile of any subject — the same data a handler sees as
+`ctx.user` when that subject writes (scheduled jobs, webhooks, admin code).
+Requires a store implementing the user-data contract (every built-in one).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+
+#### Returns
+
+[`UserData`](/api/core/interfaces/UserData)
+
+#### Example
+
+```ts
+await bot.user('5491122334455').ns('billing').set('plan', 'pro')
+```
+
+***
+
+### purgeExpiredUserData() {#purgeexpireduserdata}
+
+```ts
+purgeExpiredUserData(): Promise<number>;
+```
+
+Defined in: [core/Bot.ts:1124](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1124)
+
+Physically remove expired `ctx.user` entries store-wide and resolve with
+how many were removed (`0` with native-TTL stores such as Redis). Writes
+already trigger this at most once a minute; schedule it for idle bots:
+`bot.every('1h', () => bot.purgeExpiredUserData())`.
+
+#### Returns
+
+`Promise`\<`number`\>
+
+***
+
+### exportSubject() {#exportsubject}
+
+```ts
+exportSubject(userId, options?): Promise<SubjectDataExport>;
+```
+
+Defined in: [core/Bot.ts:1131](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1131)
+
+Everything this bot keeps about one person: their messages and direct chats, AI histories,
+open flows, `ctx.user` profile and what the plugins hold. Check `failures`: a part that
+could not be read is listed there.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+| `options?` | [`SubjectDataOptions`](/api/core/interfaces/SubjectDataOptions) |
+
+#### Returns
+
+`Promise`\<[`SubjectDataExport`](/api/core/interfaces/SubjectDataExport)\>
+
+***
+
+### deleteSubject() {#deletesubject}
+
+```ts
+deleteSubject(userId, options?): Promise<SubjectDeletionResult>;
+```
+
+Defined in: [core/Bot.ts:1147](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1147)
+
+Erase what [exportSubject](#exportsubject) returns, the person's records in the durable journals and
+their live conversations. Check `failures` before confirming the erasure to anyone, and
+see the privacy guide for what stays outside the bot (backups, the messaging platform,
+the AI provider).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+| `options?` | [`SubjectDataOptions`](/api/core/interfaces/SubjectDataOptions) |
+
+#### Returns
+
+`Promise`\<[`SubjectDeletionResult`](/api/core/interfaces/SubjectDeletionResult)\>
+
+#### Example
+
+```ts
+const { failures } = await bot.deleteSubject('573001112233@s.whatsapp.net')
+if (failures.length) throw new Error(`not erased yet: ${failures.map((f) => f.source).join(', ')}`)
+```
+
+***
+
+### flowInventory() {#flowinventory}
+
+```ts
+flowInventory(): FlowInventory;
+```
+
+Defined in: [core/Bot.ts:1159](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1159)
+
+Read-only snapshot of the registered flows, conversations and trigger routes,
+plus the bits of config the linter needs. Input of `describeFlows()`/`lintFlows()`.
+
+#### Returns
+
+[`FlowInventory`](/api/core/interfaces/FlowInventory)
+
+***
+
+### describe() {#describe}
+
+#### Call Signature
+
+```ts
+describe(options): FlowGraph;
+```
+
+Defined in: [core/Bot.ts:1173](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1173)
+
+Describe every registered flow/conversation as a Mermaid flowchart (default)
+or, with `{ format: 'json' }`, as a JSON graph. See [describeFlows](/api/core/functions/describeFlows).
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `options` | [`DescribeOptions`](/api/core/interfaces/DescribeOptions) & `object` |
+
+##### Returns
+
+[`FlowGraph`](/api/core/interfaces/FlowGraph)
+
+##### Example
+
+```ts
+writeFileSync('flows.mmd', bot.describe())        // open in mermaid.live or any Mermaid viewer
+const graph = bot.describe({ format: 'json' })    // { version, flows, groups, nodes, edges }
+```
+
+#### Call Signature
+
+```ts
+describe(options?): string;
+```
+
+Defined in: [core/Bot.ts:1174](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1174)
+
+Describe every registered flow/conversation as a Mermaid flowchart (default)
+or, with `{ format: 'json' }`, as a JSON graph. See [describeFlows](/api/core/functions/describeFlows).
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `options?` | [`DescribeOptions`](/api/core/interfaces/DescribeOptions) & `object` |
+
+##### Returns
+
+`string`
+
+##### Example
+
+```ts
+writeFileSync('flows.mmd', bot.describe())        // open in mermaid.live or any Mermaid viewer
+const graph = bot.describe({ format: 'json' })    // { version, flows, groups, nodes, edges }
+```
+
+#### Call Signature
+
+```ts
+describe(options?): string | FlowGraph;
+```
+
+Defined in: [core/Bot.ts:1175](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1175)
+
+Describe every registered flow/conversation as a Mermaid flowchart (default)
+or, with `{ format: 'json' }`, as a JSON graph. See [describeFlows](/api/core/functions/describeFlows).
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `options?` | [`DescribeOptions`](/api/core/interfaces/DescribeOptions) |
+
+##### Returns
+
+`string` \| [`FlowGraph`](/api/core/interfaces/FlowGraph)
+
+##### Example
+
+```ts
+writeFileSync('flows.mmd', bot.describe())        // open in mermaid.live or any Mermaid viewer
+const graph = bot.describe({ format: 'json' })    // { version, flows, groups, nodes, edges }
+```
+
+***
+
+### lint() {#lint}
+
+```ts
+lint(options?): LintDiagnostic[];
+```
+
+Defined in: [core/Bot.ts:1187](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1187)
+
+Statically lint the registered flows: unreachable steps/flows, missing goto
+targets, empty/duplicate triggers, risky timeouts, ambiguous menus, … See [lintFlows](/api/core/functions/lintFlows).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `options?` | [`LintOptions`](/api/core/interfaces/LintOptions) |
+
+#### Returns
+
+[`LintDiagnostic`](/api/core/interfaces/LintDiagnostic)[]
+
+#### Example
+
+```ts
+for (const d of bot.lint({ minSeverity: 'warning' })) bot.logger.warn(d, d.message)
+```
+
+## Accessors
+
+### durability {#durability}
+
+#### Get Signature
+
+```ts
+get durability(): DurabilityControl | undefined;
+```
+
+Defined in: [core/Bot.ts:433](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L433)
+
+Durable message processing controls — the inbox/outbox journals, operator replay/retry
+of dead-lettered records and counters. `undefined` unless `BotConfig.durability` is set.
+
+##### Example
+
+```ts
+for (const r of await bot.durability!.outbox.list({ state: 'dead' })) await bot.durability!.retrySend(r.key)
+```
+
+##### Returns
+
+[`DurabilityControl`](/api/core/interfaces/DurabilityControl) \| `undefined`
+
+***
+
+### tracing {#tracing}
+
+#### Get Signature
+
+```ts
+get tracing(): BotTracing;
+```
+
+Defined in: [core/Bot.ts:542](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L542)
+
+The bot's tracing (`BotConfig.telemetry`): start your own spans under the bot's, or
+check `enabled`. Plugins (`@botmesh/ai`) use it to add their spans to the same trace.
+Without `telemetry` it is a disabled no-op ([BotTracing.enabled](/api/core/interfaces/BotTracing#enabled) `false`).
+
+##### Example
+
+```ts
+bot.when('pedido', async (ctx) => {
+  await bot.tracing.trace('erp.lookup', {}, () => erp.find(ctx.body))
+})
+```
+
+##### Returns
+
+[`BotTracing`](/api/core/interfaces/BotTracing)
+
+***
+
+### injectTools {#injecttools}
+
+#### Get Signature
+
+```ts
+get injectTools(): DefaultTools & Record<string, unknown>;
+```
+
+Defined in: [core/Bot.ts:1009](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L1009)
+
+##### Returns
+
+[`DefaultTools`](/api/core/interfaces/DefaultTools) & `Record`\<`string`, `unknown`\>

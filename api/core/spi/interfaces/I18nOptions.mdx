@@ -1,0 +1,109 @@
+---
+title: "I18nOptions"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [i18n/I18n.ts:52](https://github.com/andresayac/botmesh/blob/main/packages/core/src/i18n/I18n.ts#L52)
+
+Options of the [I18n](/api/core/spi/classes/I18n) constructor.
+
+## Extends
+
+- [`I18nConfig`](/api/core/interfaces/I18nConfig)
+
+## Properties
+
+### logger? {#logger}
+
+```ts
+logger?: I18nLogger;
+```
+
+Defined in: [i18n/I18n.ts:53](https://github.com/andresayac/botmesh/blob/main/packages/core/src/i18n/I18n.ts#L53)
+
+***
+
+### defaultLocale? {#defaultlocale}
+
+```ts
+defaultLocale?: string;
+```
+
+Defined in: [i18n/types.ts:87](https://github.com/andresayac/botmesh/blob/main/packages/core/src/i18n/types.ts#L87)
+
+Language used when nothing else resolves, and the fallback for missing keys. Default `'en'` (or `BotConfig.lang`).
+
+#### Inherited from
+
+[`I18nConfig`](/api/core/interfaces/I18nConfig).[`defaultLocale`](/api/core/interfaces/I18nConfig#defaultlocale)
+
+***
+
+### detect? {#detect}
+
+```ts
+detect?: LanguageDetector;
+```
+
+Defined in: [i18n/types.ts:89](https://github.com/andresayac/botmesh/blob/main/packages/core/src/i18n/types.ts#L89)
+
+Custom detector (see [LanguageDetector](/api/core/type-aliases/LanguageDetector)).
+
+#### Inherited from
+
+[`I18nConfig`](/api/core/interfaces/I18nConfig).[`detect`](/api/core/interfaces/I18nConfig#detect)
+
+***
+
+### providerLanguage? {#providerlanguage}
+
+```ts
+providerLanguage?: boolean;
+```
+
+Defined in: [i18n/types.ts:95](https://github.com/andresayac/botmesh/blob/main/packages/core/src/i18n/types.ts#L95)
+
+Use the language the provider reports for the sender (`SenderInfo.language`,
+or `platformData.languageCode` / `language` / `locale`, e.g. Telegram's
+`language_code`). Default `true`.
+
+#### Inherited from
+
+[`I18nConfig`](/api/core/interfaces/I18nConfig).[`providerLanguage`](/api/core/interfaces/I18nConfig#providerlanguage)
+
+***
+
+### userKey? {#userkey}
+
+```ts
+userKey?: string;
+```
+
+Defined in: [i18n/types.ts:97](https://github.com/andresayac/botmesh/blob/main/packages/core/src/i18n/types.ts#L97)
+
+`ctx.user` key holding the user's preference (read on every message, written by `ctx.setLang`). Default `'lang'`.
+
+#### Inherited from
+
+[`I18nConfig`](/api/core/interfaces/I18nConfig).[`userKey`](/api/core/interfaces/I18nConfig#userkey)
+
+***
+
+### locales? {#locales}
+
+```ts
+locales?: readonly string[];
+```
+
+Defined in: [i18n/types.ts:106](https://github.com/andresayac/botmesh/blob/main/packages/core/src/i18n/types.ts#L106)
+
+Allow-list of the languages the bot serves (e.g. `['en']` for a bot whose
+content — persona, flows, button titles — is only in English). A stored
+preference, provider-reported or detected language outside it is ignored, so
+resolution falls back to `defaultLocale` (always served); `ctx.setLang()`
+refuses it. Regional variants follow their base (`'en'` serves `'en-GB'`).
+Default: every registered locale (the built-in `es` and `en` included).
+
+#### Inherited from
+
+[`I18nConfig`](/api/core/interfaces/I18nConfig).[`locales`](/api/core/interfaces/I18nConfig#locales)

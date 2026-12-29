@@ -1,0 +1,74 @@
+---
+title: "SenderInfo"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:108](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L108)
+
+Base, cross-transport sender fields only. WA-only vocabulary (phoneNumber,
+lid, isBusiness) and Telegram/Discord extras (languageCode, nickname, roles)
+live in `platformData`, NOT as named fields on the shared type.
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [core/provider.ts:109](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L109)
+
+***
+
+### displayName? {#displayname}
+
+```ts
+displayName?: string;
+```
+
+Defined in: [core/provider.ts:110](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L110)
+
+***
+
+### username? {#username}
+
+```ts
+username?: string;
+```
+
+Defined in: [core/provider.ts:111](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L111)
+
+***
+
+### isBot? {#isbot}
+
+```ts
+isBot?: boolean;
+```
+
+Defined in: [core/provider.ts:112](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L112)
+
+***
+
+### language? {#language}
+
+```ts
+language?: string;
+```
+
+Defined in: [core/provider.ts:118](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L118)
+
+Language the platform reports for the sender (BCP 47-ish code, e.g. `'en'`,
+`'pt-BR'`), when it has one. Used by i18n language resolution; providers
+that only expose it in `platformData.languageCode` work too.
+
+***
+
+### platformData? {#platformdata}
+
+```ts
+platformData?: Record<string, unknown>;
+```
+
+Defined in: [core/provider.ts:119](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L119)

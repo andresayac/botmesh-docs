@@ -1,0 +1,50 @@
+---
+title: "GroupEvent"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:446](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L446)
+
+A group membership or settings change, as emitted on `bot.on('group', …)`.
+
+## Properties
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [core/provider.ts:447](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L447)
+
+***
+
+### action {#action}
+
+```ts
+action: "add" | "remove" | "promote" | "demote" | "update" | "join-request";
+```
+
+Defined in: [core/provider.ts:449](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L449)
+
+`'join-request'`: the participant asks to enter and an admin must accept them (Baileys).
+
+***
+
+### participants {#participants}
+
+```ts
+participants: string[];
+```
+
+Defined in: [core/provider.ts:450](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L450)
+
+***
+
+### actor? {#actor}
+
+```ts
+actor?: string;
+```
+
+Defined in: [core/provider.ts:451](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L451)

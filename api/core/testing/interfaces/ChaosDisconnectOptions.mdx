@@ -1,0 +1,92 @@
+---
+title: "ChaosDisconnectOptions"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/chaos.ts:223](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L223)
+
+Connection drops and reconnects.
+
+## Properties
+
+### afterInbound? {#afterinbound}
+
+```ts
+afterInbound?: number[];
+```
+
+Defined in: [testing/chaos.ts:225](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L225)
+
+Drop the connection right after the Nth delivered inbound event (1-based).
+
+***
+
+### probability? {#probability}
+
+```ts
+probability?: number;
+```
+
+Defined in: [testing/chaos.ts:227](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L227)
+
+Probability `[0, 1]` of a drop after each delivered inbound event. Default `0`.
+
+***
+
+### downtimeMs? {#downtimems}
+
+```ts
+downtimeMs?: number;
+```
+
+Defined in: [testing/chaos.ts:229](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L229)
+
+Downtime before the automatic reconnect of these drops. Default `10` ms; `Infinity` = until `reconnect()`.
+
+***
+
+### reason? {#reason}
+
+```ts
+reason?: DisconnectReason;
+```
+
+Defined in: [testing/chaos.ts:231](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L231)
+
+Reason carried by the `closed` update. Default `'transient'`.
+
+***
+
+### failSendsWhileDown? {#failsendswhiledown}
+
+```ts
+failSendsWhileDown?: boolean;
+```
+
+Defined in: [testing/chaos.ts:233](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L233)
+
+Reject sends while down with [ChaosDisconnectedError](/api/core/testing/classes/ChaosDisconnectedError). Default `true`.
+
+***
+
+### holdInboundWhileDown? {#holdinboundwhiledown}
+
+```ts
+holdInboundWhileDown?: boolean;
+```
+
+Defined in: [testing/chaos.ts:235](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L235)
+
+Hold inbound events while down and deliver them after the reconnect. Default `true`.
+
+***
+
+### replayOnReconnect? {#replayonreconnect}
+
+```ts
+replayOnReconnect?: number;
+```
+
+Defined in: [testing/chaos.ts:237](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L237)
+
+On reconnect, redeliver this many of the most recently delivered events (offline-sync replay). Default `0`.

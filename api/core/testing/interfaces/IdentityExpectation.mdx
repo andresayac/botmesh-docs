@@ -1,0 +1,56 @@
+---
+title: "IdentityExpectation"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/identityContract.ts:60](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L60)
+
+What one human's events must satisfy.
+
+## Properties
+
+### events {#events}
+
+```ts
+events: number[];
+```
+
+Defined in: [testing/identityContract.ts:62](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L62)
+
+Indices (into the checked array) of the events produced by this human.
+
+***
+
+### senderId? {#senderid}
+
+```ts
+senderId?: string;
+```
+
+Defined in: [testing/identityContract.ts:64](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L64)
+
+The canonical sender id every one of these events must carry.
+
+***
+
+### chatId? {#chatid}
+
+```ts
+chatId?: string;
+```
+
+Defined in: [testing/identityContract.ts:66](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L66)
+
+The chat id every one of these events must carry (e.g. the DM, or a group).
+
+***
+
+### kind? {#kind}
+
+```ts
+kind?: ChatKind;
+```
+
+Defined in: [testing/identityContract.ts:68](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L68)
+
+The `ChatKind` every one of these events must carry.

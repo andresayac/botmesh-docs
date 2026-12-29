@@ -1,0 +1,98 @@
+---
+title: "TranscriptRecorder<P>"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [testing/transcripts/record.ts:67](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/record.ts#L67)
+
+Handle returned by [recordTranscript](/api/core/functions/recordTranscript).
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-p"></a> `P` *extends* [`IProvider`](/api/core/interfaces/IProvider) | [`IProvider`](/api/core/interfaces/IProvider) |
+
+## Properties
+
+### provider {#provider}
+
+```ts
+readonly provider: RecordingProvider<P>;
+```
+
+Defined in: [testing/transcripts/record.ts:69](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/record.ts#L69)
+
+The recording provider to hand to `new Bot({ provider })`.
+
+## Methods
+
+### transcript() {#transcript}
+
+```ts
+transcript(meta?): Transcript;
+```
+
+Defined in: [testing/transcripts/record.ts:71](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/record.ts#L71)
+
+Snapshot of the turns recorded so far as a transcript.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `meta?` | \{ `name?`: `string`; `description?`: `string`; \} |
+| `meta.name?` | `string` |
+| `meta.description?` | `string` |
+
+#### Returns
+
+[`Transcript`](/api/core/interfaces/Transcript)
+
+***
+
+### clear() {#clear}
+
+```ts
+clear(): void;
+```
+
+Defined in: [testing/transcripts/record.ts:73](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/record.ts#L73)
+
+Forget everything recorded so far (the clock restarts on the next turn).
+
+#### Returns
+
+`void`
+
+***
+
+### pause() {#pause}
+
+```ts
+pause(): void;
+```
+
+Defined in: [testing/transcripts/record.ts:75](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/record.ts#L75)
+
+Stop recording; the provider keeps forwarding traffic.
+
+#### Returns
+
+`void`
+
+***
+
+### resume() {#resume}
+
+```ts
+resume(): void;
+```
+
+Defined in: [testing/transcripts/record.ts:77](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/record.ts#L77)
+
+Resume recording after [pause](#pause).
+
+#### Returns
+
+`void`

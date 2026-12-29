@@ -1,0 +1,229 @@
+---
+title: "InboundMessage<TRaw>"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:240](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L240)
+
+The single normalized inbound message. `chatId`/`senderId` are ALREADY stable
+and resolved — the stability contract (see `IProvider`) guarantees the same
+human yields the same `senderId` (and chat the same `chatId`) for the session,
+so `ConversationRuntime.keyFor(`$\{chatId\}:$\{senderId\}`)` is safe for ANY
+conforming provider. Field names `from`/`sender`/`body`/`type`/`isGroup` are
+duplicated to match `RuntimeMessage`/`MessageContext` so the object flows into
+the dispatcher/runtime unchanged.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-traw"></a> `TRaw` | `unknown` |
+
+## Properties
+
+### ref {#ref}
+
+```ts
+ref: MessageRef;
+```
+
+Defined in: [core/provider.ts:247](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L247)
+
+`ref.id` MUST be unique per logical inbound message within its chat and
+stable across redelivery (webhook retry, reconnect replay), or `''` when the
+transport cannot guarantee that. Core dedupes on `chatId` + `ref.id`
+(`BotConfig.dedupe`, on by default); see the INBOUND ID CONTRACT on [IProvider](/api/core/interfaces/IProvider).
+
+***
+
+### chat {#chat}
+
+```ts
+chat: ChatInfo;
+```
+
+Defined in: [core/provider.ts:248](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L248)
+
+***
+
+### senderInfo {#senderinfo}
+
+```ts
+senderInfo: SenderInfo;
+```
+
+Defined in: [core/provider.ts:249](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L249)
+
+***
+
+### from {#from}
+
+```ts
+from: string;
+```
+
+Defined in: [core/provider.ts:252](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L252)
+
+Flattened, keyFor-ready aliases (identical values to chat.id / senderInfo.id).
+
+***
+
+### sender {#sender}
+
+```ts
+sender: string;
+```
+
+Defined in: [core/provider.ts:253](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L253)
+
+***
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [core/provider.ts:254](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L254)
+
+***
+
+### senderId {#senderid}
+
+```ts
+senderId: string;
+```
+
+Defined in: [core/provider.ts:255](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L255)
+
+***
+
+### isGroup {#isgroup}
+
+```ts
+isGroup: boolean;
+```
+
+Defined in: [core/provider.ts:257](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L257)
+
+***
+
+### isBroadcast {#isbroadcast}
+
+```ts
+isBroadcast: boolean;
+```
+
+Defined in: [core/provider.ts:258](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L258)
+
+***
+
+### fromMe {#fromme}
+
+```ts
+fromMe: boolean;
+```
+
+Defined in: [core/provider.ts:259](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L259)
+
+***
+
+### type {#type}
+
+```ts
+type: MessageType;
+```
+
+Defined in: [core/provider.ts:261](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L261)
+
+***
+
+### body {#body}
+
+```ts
+body: string;
+```
+
+Defined in: [core/provider.ts:262](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L262)
+
+***
+
+### timestamp {#timestamp}
+
+```ts
+timestamp: number;
+```
+
+Defined in: [core/provider.ts:268](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L268)
+
+When the message was sent, in **epoch milliseconds** (every provider: transports that
+report seconds multiply by 1000; one that reports none uses the receive time, never
+`0`). Checked by `assertInboundContract` from `@botmesh/core/testing`.
+
+***
+
+### mentions {#mentions}
+
+```ts
+mentions: string[];
+```
+
+Defined in: [core/provider.ts:270](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L270)
+
+***
+
+### quoted? {#quoted}
+
+```ts
+quoted?: QuotedRef;
+```
+
+Defined in: [core/provider.ts:271](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L271)
+
+***
+
+### media? {#media}
+
+```ts
+media?: MediaRef;
+```
+
+Defined in: [core/provider.ts:272](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L272)
+
+***
+
+### location? {#location}
+
+```ts
+location?: InboundLocation;
+```
+
+Defined in: [core/provider.ts:277](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L277)
+
+The shared location of a `type: 'location'` message, when the transport sends
+coordinates. `body` stays the place name/address (or `''`) for text matching.
+
+***
+
+### contacts? {#contacts}
+
+```ts
+contacts?: InboundContact[];
+```
+
+Defined in: [core/provider.ts:282](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L282)
+
+The contact cards of a `type: 'contact'` message; build them with `toInboundContacts()`
+(`@botmesh/core/spi`). `body` stays the name for text matching.
+
+***
+
+### raw {#raw}
+
+```ts
+raw: TRaw;
+```
+
+Defined in: [core/provider.ts:285](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L285)
+
+Provider-native payload (proto.IWebMessageInfo, webhook JSON, gateway obj).

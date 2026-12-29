@@ -1,0 +1,42 @@
+---
+title: "CompiledChooseOption"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [flows/FlowBuilder.ts:197](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L197)
+
+One option of a compiled `choose` step.
+
+## Properties
+
+### label {#label}
+
+```ts
+label: string;
+```
+
+Defined in: [flows/FlowBuilder.ts:198](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L198)
+
+***
+
+### then? {#then}
+
+```ts
+then?: 
+  | CompiledFlow
+| FlowAction<EmptyFlowState>;
+```
+
+Defined in: [flows/FlowBuilder.ts:199](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L199)
+
+***
+
+### goto? {#goto}
+
+```ts
+goto?: string;
+```
+
+Defined in: [flows/FlowBuilder.ts:201](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L201)
+
+Target conversation when the option leaves the flow.

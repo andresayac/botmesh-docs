@@ -1,0 +1,14 @@
+---
+title: "DurableTable"
+description: "Type alias exported by @botmesh/core/spi."
+---
+
+```ts
+type DurableTable = string;
+```
+
+Defined in: [durability/kv.ts:19](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/kv.ts#L19)
+
+A journal table: `'inbox'` / `'outbox'`, or a scoped one (`'inbox:<scope>'`, see
+`DurabilityBackend.scope`). A backend stores any table name as an opaque string and
+keeps tables fully separate (ids, indexes, ranges).

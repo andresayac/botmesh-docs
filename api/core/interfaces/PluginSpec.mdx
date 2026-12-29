@@ -1,0 +1,124 @@
+---
+title: "PluginSpec<TConfig>"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/types.ts:248](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L248)
+
+A plugin: a name, a version and a synchronous `install()` that registers handlers
+through `ctx.bot`. Build one with [definePlugin](/api/core/functions/definePlugin) and plug it with `bot.plug(plugin, config)`.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-tconfig"></a> `TConfig` | `Record`\<`string`, `unknown`\> |
+
+## Properties
+
+### name {#name}
+
+```ts
+name: string;
+```
+
+Defined in: [core/types.ts:249](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L249)
+
+***
+
+### version {#version}
+
+```ts
+version: string;
+```
+
+Defined in: [core/types.ts:250](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L250)
+
+***
+
+### description? {#description}
+
+```ts
+description?: string;
+```
+
+Defined in: [core/types.ts:251](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L251)
+
+***
+
+### requires? {#requires}
+
+```ts
+requires?: string[];
+```
+
+Defined in: [core/types.ts:256](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L256)
+
+Names of plugins that must already be plugged (`bot.plug()` throws a descriptive
+error before `install()` runs otherwise). Checked at plug time only.
+
+***
+
+### multiple? {#multiple}
+
+```ts
+multiple?: boolean;
+```
+
+Defined in: [core/types.ts:263](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L263)
+
+Allow several instances of this plugin (same [name](#name)) on one bot at a time, each
+with its own config and unplugged on its own. Default `false`: plugging a name that is
+already plugged throws, so a plugin registered twice by mistake never runs its handlers
+twice. Every instance must set it.
+
+## Methods
+
+### install() {#install}
+
+```ts
+install(ctx, config?): 
+  | void
+  | "Plugin.install() must be synchronous and return nothing: bot.plug() does not await it. Do async setup lazily on first use (LazyProvider in @botmesh/ai).";
+```
+
+Defined in: [core/types.ts:272](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L272)
+
+Register the plugin's handlers, hooks and tools. It must be **synchronous and return
+nothing**: `bot.plug()` does not await it. An `async install` (or one that returns a
+promise) does not compile ([SyncInstallError](/api/core/type-aliases/SyncInstallError) names the reason); at runtime a
+rejected promise is still reported on the bot's `'error'` event, but the plugin is
+already considered installed and nothing is rolled back. Do async setup lazily on first
+use (the `LazyProvider` pattern in `@botmesh/ai`).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ctx` | [`PluginContext`](/api/core/interfaces/PluginContext) |
+| `config?` | `TConfig` |
+
+#### Returns
+
+  \| `void`
+  \| `"Plugin.install() must be synchronous and return nothing: bot.plug() does not await it. Do async setup lazily on first use (LazyProvider in @botmesh/ai)."`
+
+***
+
+### uninstall()? {#uninstall}
+
+```ts
+uninstall?(ctx): void | Promise<void>;
+```
+
+Defined in: [core/types.ts:273](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L273)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ctx` | [`PluginContext`](/api/core/interfaces/PluginContext) |
+
+#### Returns
+
+`void` \| `Promise`\<`void`\>

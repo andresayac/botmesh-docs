@@ -1,0 +1,61 @@
+---
+title: "MemoryStoreOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [store/MemoryStore.ts:40](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L40)
+
+Options of [MemoryStore](/api/core/classes/MemoryStore).
+
+## Properties
+
+### maxMessagesPerChat? {#maxmessagesperchat}
+
+```ts
+maxMessagesPerChat?: number;
+```
+
+Defined in: [store/MemoryStore.ts:49](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L49)
+
+Max messages retained per chat; older ones are dropped on save. Default
+**1000** — unlike the persistent stores, where the cap is opt-in, because
+this log lives in the process's RAM and is never persisted: an unbounded
+default would grow memory forever on a long-running bot. Pass `Infinity`
+to disable it. Must be a non-negative integer or `Infinity`, else the
+constructor throws a `RangeError`.
+
+***
+
+### file? {#file}
+
+```ts
+file?: string;
+```
+
+Defined in: [store/MemoryStore.ts:51](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L51)
+
+Optional JSON file for persistence across restarts.
+
+***
+
+### autoSaveInterval? {#autosaveinterval}
+
+```ts
+autoSaveInterval?: string | number;
+```
+
+Defined in: [store/MemoryStore.ts:53](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L53)
+
+Auto-save interval: a duration (`'1m'`) or ms. Set 0 to disable. Default 60_000.
+
+***
+
+### logger? {#logger}
+
+```ts
+logger?: MemoryStoreLogger;
+```
+
+Defined in: [store/MemoryStore.ts:55](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L55)
+
+Optional logger for load/persist failures. Falls back to silence when omitted.

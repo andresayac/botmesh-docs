@@ -1,0 +1,25 @@
+---
+title: "ReplayBotFactory"
+description: "Type alias exported by @botmesh/core/testing."
+---
+
+```ts
+type ReplayBotFactory = (provider) => 
+  | Bot
+| Promise<Bot>;
+```
+
+Defined in: [testing/transcripts/replay.ts:31](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L31)
+
+Builds the bot under test around the given provider (same shape as `defineBot` factories). Must not start it.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `provider` | [`IProvider`](/api/core/interfaces/IProvider) |
+
+## Returns
+
+  \| [`Bot`](/api/core/classes/Bot)
+  \| `Promise`\<[`Bot`](/api/core/classes/Bot)\>

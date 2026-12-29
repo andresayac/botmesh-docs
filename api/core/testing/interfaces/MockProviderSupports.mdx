@@ -1,0 +1,44 @@
+---
+title: "MockProviderSupports"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/MockProvider.ts:193](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L193)
+
+[MockProviderOptions.supports](/api/core/testing/interfaces/MockProviderOptions#supports).
+
+## Properties
+
+### edit? {#edit}
+
+```ts
+edit?: boolean;
+```
+
+Defined in: [testing/MockProvider.ts:195](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L195)
+
+`editMessage` (recorded in `edits`); also sets `capabilities.edit` unless given.
+
+***
+
+### delete? {#delete}
+
+```ts
+delete?: boolean;
+```
+
+Defined in: [testing/MockProvider.ts:197](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L197)
+
+`deleteMessage` (recorded in `deleted`).
+
+***
+
+### drafts? {#drafts}
+
+```ts
+drafts?: boolean;
+```
+
+Defined in: [testing/MockProvider.ts:199](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L199)
+
+`sendDraft` (recorded in `drafts`).

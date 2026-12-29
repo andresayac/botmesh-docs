@@ -1,0 +1,59 @@
+---
+title: "MediaTooLargeError"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:845](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L845)
+
+Inbound media over the `maxBytes` cap of [loadMediaOf](/api/core/functions/loadMediaOf). `bytes` is the
+declared size when the provider reported one (nothing was downloaded), or the
+bytes read before the download was cut.
+
+## Extends
+
+- [`PayloadTooLargeError`](/api/core/classes/PayloadTooLargeError)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new MediaTooLargeError(bytes, maxBytes): MediaTooLargeError;
+```
+
+Defined in: [core/provider.ts:846](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L846)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `bytes` | `number` |
+| `maxBytes` | `number` |
+
+#### Returns
+
+`MediaTooLargeError`
+
+#### Overrides
+
+[`PayloadTooLargeError`](/api/core/classes/PayloadTooLargeError).[`constructor`](/api/core/classes/PayloadTooLargeError#constructor)
+
+## Properties
+
+### bytes {#bytes}
+
+```ts
+readonly bytes: number;
+```
+
+Defined in: [core/provider.ts:846](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L846)
+
+***
+
+### maxBytes {#maxbytes}
+
+```ts
+readonly maxBytes: number;
+```
+
+Defined in: [core/provider.ts:846](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L846)

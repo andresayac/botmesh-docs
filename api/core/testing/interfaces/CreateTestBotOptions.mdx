@@ -1,0 +1,32 @@
+---
+title: "CreateTestBotOptions"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/createTestBot.ts:45](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/createTestBot.ts#L45)
+
+Extra knobs for [createTestBot](/api/core/testing/functions/createTestBot).
+
+## Properties
+
+### chaos? {#chaos}
+
+```ts
+chaos?: ChaosOptions;
+```
+
+Defined in: [testing/createTestBot.ts:47](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/createTestBot.ts#L47)
+
+Wrap the MockProvider in a [ChaosProvider](/api/core/testing/classes/ChaosProvider) with these options.
+
+***
+
+### provider? {#provider}
+
+```ts
+provider?: MockProviderOptions;
+```
+
+Defined in: [testing/createTestBot.ts:49](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/createTestBot.ts#L49)
+
+Options for the underlying [MockProvider](/api/core/testing/classes/MockProvider) (e.g. `{ streaming: 'edit' }`).

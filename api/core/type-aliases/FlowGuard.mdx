@@ -1,0 +1,29 @@
+---
+title: "FlowGuard<S>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type FlowGuard<S> = (ctx, c) => unknown | Promise<unknown>;
+```
+
+Defined in: [flows/FlowBuilder.ts:90](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L90)
+
+`.guard()` predicate: a falsy result stops the flow.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-s"></a> `S` *extends* `object` | [`EmptyFlowState`](/api/core/type-aliases/EmptyFlowState) |
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ctx` | [`RuntimeMessage`](/api/core/interfaces/RuntimeMessage) |
+| `c` | [`FlowControls`](/api/core/type-aliases/FlowControls)\<`S`\> |
+
+## Returns
+
+`unknown` \| `Promise`\<`unknown`\>

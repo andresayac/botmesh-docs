@@ -1,0 +1,18 @@
+---
+title: "TraceAttributeValue"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type TraceAttributeValue = 
+  | string
+  | number
+  | boolean
+  | readonly string[]
+  | readonly number[]
+  | readonly boolean[];
+```
+
+Defined in: [telemetry/types.ts:15](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L15)
+
+Attribute values: primitives or homogeneous primitive arrays (OpenTelemetry-compatible).

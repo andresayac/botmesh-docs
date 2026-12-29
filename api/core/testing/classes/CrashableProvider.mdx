@@ -1,0 +1,793 @@
+---
+title: "CrashableProvider"
+description: "Class exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/crash.ts:136](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/crash.ts#L136)
+
+A MockProvider whose sends hang once `crash()` was called (or once `backend` crashed).
+
+## Extends
+
+- [`MockProvider`](/api/core/testing/classes/MockProvider)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new CrashableProvider(backend?): CrashableProvider;
+```
+
+Defined in: [testing/crash.ts:138](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/crash.ts#L138)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `backend?` | `Pick`\<[`CrashableBackend`](/api/core/testing/interfaces/CrashableBackend), `"crashed"`\> |
+
+#### Returns
+
+`CrashableProvider`
+
+#### Overrides
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`constructor`](/api/core/testing/classes/MockProvider#constructor)
+
+## Properties
+
+### id {#id}
+
+```ts
+readonly id: "mock" = 'mock';
+```
+
+Defined in: [testing/MockProvider.ts:237](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L237)
+
+Stable transport tag (e.g. 'baileys', 'telegram') — used to namespace
+ conversation keys if one Bot ever runs multiple providers concurrently.
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`id`](/api/core/testing/classes/MockProvider#id)
+
+***
+
+### capabilities {#capabilities}
+
+```ts
+readonly capabilities: ProviderCapabilities;
+```
+
+Defined in: [testing/MockProvider.ts:238](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L238)
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`capabilities`](/api/core/testing/classes/MockProvider#capabilities)
+
+***
+
+### selfId {#selfid}
+
+```ts
+selfId: string | null = null;
+```
+
+Defined in: [testing/MockProvider.ts:239](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L239)
+
+The bot's own user id once connected (for group mention matching). Optional.
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`selfId`](/api/core/testing/classes/MockProvider#selfid)
+
+***
+
+### outbox {#outbox}
+
+```ts
+outbox: MockOutgoing[] = [];
+```
+
+Defined in: [testing/MockProvider.ts:241](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L241)
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`outbox`](/api/core/testing/classes/MockProvider#outbox)
+
+***
+
+### journal {#journal}
+
+```ts
+journal: MockJournalEntry[] = [];
+```
+
+Defined in: [testing/MockProvider.ts:246](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L246)
+
+Chronological journal of inbound messages/interactions (as emitted, before any chaos
+wrapper) and of every `send` with the `ref` it returned. Bounded by `maxJournal`.
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`journal`](/api/core/testing/classes/MockProvider#journal)
+
+***
+
+### edits {#edits}
+
+```ts
+edits: MockEdit[] = [];
+```
+
+Defined in: [testing/MockProvider.ts:248](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L248)
+
+Edits recorded by [editMessage](/api/core/testing/classes/MockProvider#editmessage) (enabled by `streaming` `'edit'`/`'draft'` or `supports.edit`).
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`edits`](/api/core/testing/classes/MockProvider#edits)
+
+***
+
+### drafts {#drafts}
+
+```ts
+drafts: MockDraft[] = [];
+```
+
+Defined in: [testing/MockProvider.ts:250](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L250)
+
+Draft previews recorded by [sendDraft](/api/core/testing/classes/MockProvider#senddraft) (enabled by `streaming: 'draft'` or `supports.drafts`).
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`drafts`](/api/core/testing/classes/MockProvider#drafts)
+
+***
+
+### deleted {#deleted}
+
+```ts
+deleted: MessageRef[] = [];
+```
+
+Defined in: [testing/MockProvider.ts:252](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L252)
+
+Messages deleted through [deleteMessage](/api/core/testing/classes/MockProvider#deletemessage) (enabled by `streaming` not `'none'` or `supports.delete`).
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`deleted`](/api/core/testing/classes/MockProvider#deleted)
+
+***
+
+### acks {#acks}
+
+```ts
+acks: object[] = [];
+```
+
+Defined in: [testing/MockProvider.ts:254](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L254)
+
+Interaction acks recorded by [acknowledgeInteraction](/api/core/testing/classes/MockProvider#acknowledgeinteraction), in order.
+
+#### interactionId
+
+```ts
+interactionId: string;
+```
+
+#### opts?
+
+```ts
+opts?: object;
+```
+
+##### opts.text?
+
+```ts
+text?: string;
+```
+
+##### opts.defer?
+
+```ts
+defer?: boolean;
+```
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`acks`](/api/core/testing/classes/MockProvider#acks)
+
+***
+
+### textFormatFor? {#textformatfor}
+
+```ts
+textFormatFor?: (chatId) => TextFormat | undefined;
+```
+
+Defined in: [testing/MockProvider.ts:256](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L256)
+
+Per-chat text format — present only when [MockProviderOptions.textFormatFor](/api/core/testing/interfaces/MockProviderOptions#textformatfor) is given.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+
+#### Returns
+
+[`TextFormat`](/api/core/type-aliases/TextFormat) \| `undefined`
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`textFormatFor`](/api/core/testing/classes/MockProvider#textformatfor)
+
+***
+
+### maxJournal {#maxjournal}
+
+```ts
+readonly maxJournal: number;
+```
+
+Defined in: [testing/MockProvider.ts:258](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L258)
+
+Journal cap ([MockProviderOptions.maxJournal](/api/core/testing/interfaces/MockProviderOptions#maxjournal)).
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`maxJournal`](/api/core/testing/classes/MockProvider#maxjournal)
+
+***
+
+### starts {#starts}
+
+```ts
+starts: number = 0;
+```
+
+Defined in: [testing/MockProvider.ts:325](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L325)
+
+`start()` calls so far.
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`starts`](/api/core/testing/classes/MockProvider#starts)
+
+***
+
+### stops {#stops}
+
+```ts
+stops: number = 0;
+```
+
+Defined in: [testing/MockProvider.ts:327](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L327)
+
+`stop()` calls so far.
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`stops`](/api/core/testing/classes/MockProvider#stops)
+
+## Methods
+
+### editMessage() {#editmessage}
+
+```ts
+editMessage(ref, content): Promise<SendResult<unknown>>;
+```
+
+Defined in: [testing/MockProvider.ts:294](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L294)
+
+Records the edit in [edits](/api/core/testing/classes/MockProvider#edits). Hidden (`undefined`) unless enabled — see [MockProviderOptions.supports](/api/core/testing/interfaces/MockProviderOptions#supports).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+| `content` | [`OutboundContent`](/api/core/type-aliases/OutboundContent) |
+
+#### Returns
+
+`Promise`\<[`SendResult`](/api/core/interfaces/SendResult)\<`unknown`\>\>
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`editMessage`](/api/core/testing/classes/MockProvider#editmessage)
+
+***
+
+### acknowledgeInteraction() {#acknowledgeinteraction}
+
+```ts
+acknowledgeInteraction(interactionId, opts?): Promise<void>;
+```
+
+Defined in: [testing/MockProvider.ts:300](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L300)
+
+Records the ack in [acks](/api/core/testing/classes/MockProvider#acks) (button/callback interactions).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `interactionId` | `string` |
+| `opts?` | \{ `text?`: `string`; `defer?`: `boolean`; \} |
+| `opts.text?` | `string` |
+| `opts.defer?` | `boolean` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`acknowledgeInteraction`](/api/core/testing/classes/MockProvider#acknowledgeinteraction)
+
+***
+
+### deleteMessage() {#deletemessage}
+
+```ts
+deleteMessage(ref): Promise<void>;
+```
+
+Defined in: [testing/MockProvider.ts:305](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L305)
+
+Records the ref in [deleted](/api/core/testing/classes/MockProvider#deleted). Hidden (`undefined`) unless enabled — see [MockProviderOptions.supports](/api/core/testing/interfaces/MockProviderOptions#supports).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`deleteMessage`](/api/core/testing/classes/MockProvider#deletemessage)
+
+***
+
+### sendDraft() {#senddraft}
+
+```ts
+sendDraft(
+   chatId, 
+   draftId, 
+   text, 
+   opts?
+): Promise<void>;
+```
+
+Defined in: [testing/MockProvider.ts:310](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L310)
+
+Records the draft in [drafts](/api/core/testing/classes/MockProvider#drafts). Hidden (`undefined`) unless enabled — see [MockProviderOptions.supports](/api/core/testing/interfaces/MockProviderOptions#supports).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `draftId` | `number` |
+| `text` | `string` |
+| `opts?` | [`DraftOptions`](/api/core/interfaces/DraftOptions) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`sendDraft`](/api/core/testing/classes/MockProvider#senddraft)
+
+***
+
+### stopDraft() {#stopdraft}
+
+```ts
+stopDraft(): boolean;
+```
+
+Defined in: [testing/MockProvider.ts:315](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L315)
+
+Simulate the user pressing "stop" on the latest draft that offered it.
+
+#### Returns
+
+`boolean`
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`stopDraft`](/api/core/testing/classes/MockProvider#stopdraft)
+
+***
+
+### start() {#start}
+
+```ts
+start(): Promise<void>;
+```
+
+Defined in: [testing/MockProvider.ts:329](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L329)
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`start`](/api/core/testing/classes/MockProvider#start)
+
+***
+
+### stop() {#stop}
+
+```ts
+stop(): Promise<void>;
+```
+
+Defined in: [testing/MockProvider.ts:333](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L333)
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`stop`](/api/core/testing/classes/MockProvider#stop)
+
+***
+
+### onEvent() {#onevent}
+
+```ts
+onEvent(listener): () => void;
+```
+
+Defined in: [testing/MockProvider.ts:342](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L342)
+
+Subscribe to the normalized event stream. Returns an unsubscriber.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `listener` | (`e`) => `void` \| `Promise`\<`void`\> |
+
+#### Returns
+
+() => `void`
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`onEvent`](/api/core/testing/classes/MockProvider#onevent)
+
+***
+
+### downloadMedia() {#downloadmedia}
+
+```ts
+downloadMedia(ref?): Promise<Buffer<ArrayBufferLike>>;
+```
+
+Defined in: [testing/MockProvider.ts:353](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L353)
+
+Bytes of a simulated media: a copy of the bytes behind the ref (`incomingMedia`,
+`chat.sendMedia`); an empty buffer for a legacy `token: null` ref
+(`incoming(text, { type: 'image' })`). A `{ url }` token without bytes rejects with
+`MediaUnavailableError` — the mock never touches the network.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref?` | [`MediaRef`](/api/core/interfaces/MediaRef) |
+
+#### Returns
+
+`Promise`\<`Buffer`\<`ArrayBufferLike`\>\>
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`downloadMedia`](/api/core/testing/classes/MockProvider#downloadmedia)
+
+***
+
+### clearJournal() {#clearjournal}
+
+```ts
+clearJournal(): void;
+```
+
+Defined in: [testing/MockProvider.ts:366](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L366)
+
+Forget the journal (the `seq` counter keeps growing; `outbox` is untouched).
+
+#### Returns
+
+`void`
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`clearJournal`](/api/core/testing/classes/MockProvider#clearjournal)
+
+***
+
+### incoming() {#incoming}
+
+```ts
+incoming(text, opts?): void;
+```
+
+Defined in: [testing/MockProvider.ts:389](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L389)
+
+Simulate an incoming message.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `text` | `string` |
+| `opts?` | [`MockIncomingOptions`](/api/core/testing/interfaces/MockIncomingOptions) |
+
+#### Returns
+
+`void`
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`incoming`](/api/core/testing/classes/MockProvider#incoming)
+
+***
+
+### incomingMedia() {#incomingmedia}
+
+```ts
+incomingMedia(
+   kind, 
+   source, 
+   opts?
+): void;
+```
+
+Defined in: [testing/MockProvider.ts:419](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L419)
+
+Simulate an inbound media message (`type: kind`, body = caption). `source` bytes are
+what [downloadMedia](/api/core/testing/classes/MockProvider#downloadmedia) returns; `{ url }` alone is metadata only, and the download
+then rejects with `MediaUnavailableError`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `kind` | \| `"image"` \| `"video"` \| `"audio"` \| `"voice"` \| `"document"` \| `"sticker"` \| `"location"` \| `"contact"` |
+| `source` | [`MockMediaSource`](/api/core/testing/type-aliases/MockMediaSource) |
+| `opts?` | [`MockIncomingOptions`](/api/core/testing/interfaces/MockIncomingOptions) & [`MockMediaOptions`](/api/core/testing/interfaces/MockMediaOptions) |
+
+#### Returns
+
+`void`
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`incomingMedia`](/api/core/testing/classes/MockProvider#incomingmedia)
+
+***
+
+### incomingLocation() {#incominglocation}
+
+```ts
+incomingLocation(location, opts?): void;
+```
+
+Defined in: [testing/MockProvider.ts:442](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L442)
+
+Simulate a shared location (`type: 'location'`, `ctx.sharedLocation`). The body is
+the place name, else the address, else `''` — as the real providers set it.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `location` | [`InboundLocation`](/api/core/interfaces/InboundLocation) |
+| `opts?` | `Omit`\<[`MockIncomingOptions`](/api/core/testing/interfaces/MockIncomingOptions), `"location"` \| `"type"`\> |
+
+#### Returns
+
+`void`
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`incomingLocation`](/api/core/testing/classes/MockProvider#incominglocation)
+
+***
+
+### interaction() {#interaction}
+
+```ts
+interaction(data, opts?): void;
+```
+
+Defined in: [testing/MockProvider.ts:447](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L447)
+
+Simulate a UI interaction (button/list row/slash command; `kind` defaults to `'button'`).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `data` | `string` |
+| `opts?` | [`MockIncomingOptions`](/api/core/testing/interfaces/MockIncomingOptions) |
+
+#### Returns
+
+`void`
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`interaction`](/api/core/testing/classes/MockProvider#interaction)
+
+***
+
+### reaction() {#reaction}
+
+```ts
+reaction(emoji, opts): void;
+```
+
+Defined in: [testing/MockProvider.ts:471](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L471)
+
+Simulate a reaction to a message (`bot.on('reaction')`, `'reaction'` hooks). `to` is
+the reacted message; the sender defaults to `from` (the chat), as in a DM.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `emoji` | `string` |
+| `opts` | \{ `to`: [`MessageRef`](/api/core/interfaces/MessageRef); `from?`: `string`; `sender?`: `string`; `removed?`: `boolean`; \} |
+| `opts.to` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+| `opts.from?` | `string` |
+| `opts.sender?` | `string` |
+| `opts.removed?` | `boolean` |
+
+#### Returns
+
+`void`
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`reaction`](/api/core/testing/classes/MockProvider#reaction)
+
+***
+
+### incomingDeletion() {#incomingdeletion}
+
+```ts
+incomingDeletion(ref, opts?): void;
+```
+
+Defined in: [testing/MockProvider.ts:483](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L483)
+
+Simulate a message deleted for everyone (`bot.on('message-deleted')`). `deletedBy`
+defaults to the chat, as when the other person of a DM deletes their message.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+| `opts?` | \{ `deletedBy?`: `string`; `byAdmin?`: `boolean`; \} |
+| `opts.deletedBy?` | `string` |
+| `opts.byAdmin?` | `boolean` |
+
+#### Returns
+
+`void`
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`incomingDeletion`](/api/core/testing/classes/MockProvider#incomingdeletion)
+
+***
+
+### call() {#call}
+
+```ts
+call(opts?): void;
+```
+
+Defined in: [testing/MockProvider.ts:492](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L492)
+
+Simulate an inbound call notification (what `bot.on('call')` and the `CALL`
+trigger receive). Reuse the same `id` to emit later updates of one call. For a
+group call pass `chatId` (the group) and `isGroup: true`; `from` is the caller.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `opts?` | `Partial`\<[`CallEvent`](/api/core/interfaces/CallEvent)\> |
+
+#### Returns
+
+`void`
+
+#### Inherited from
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`call`](/api/core/testing/classes/MockProvider#call)
+
+***
+
+### crash() {#crash}
+
+```ts
+crash(): void;
+```
+
+Defined in: [testing/crash.ts:140](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/crash.ts#L140)
+
+Stop delivering sends: every later `send` hangs forever.
+
+#### Returns
+
+`void`
+
+***
+
+### send() {#send}
+
+```ts
+send(
+   chatId, 
+   content, 
+   options?
+): Promise<SendResult<unknown>>;
+```
+
+Defined in: [testing/crash.ts:142](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/crash.ts#L142)
+
+Send normalized content. Rejects with a typed error (section 8) on failure.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `content` | [`OutboundContent`](/api/core/type-aliases/OutboundContent) |
+| `options?` | [`SendOptions`](/api/core/interfaces/SendOptions) |
+
+#### Returns
+
+`Promise`\<[`SendResult`](/api/core/interfaces/SendResult)\<`unknown`\>\>
+
+#### Overrides
+
+[`MockProvider`](/api/core/testing/classes/MockProvider).[`send`](/api/core/testing/classes/MockProvider#send)
+
+## Accessors
+
+### crashed {#crashed}
+
+#### Get Signature
+
+```ts
+get crashed(): boolean;
+```
+
+Defined in: [testing/crash.ts:141](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/crash.ts#L141)
+
+##### Returns
+
+`boolean`

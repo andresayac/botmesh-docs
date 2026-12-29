@@ -1,0 +1,23 @@
+---
+title: "createSeededRandom()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function createSeededRandom(seed): () => number;
+```
+
+Defined in: [testing/chaos.ts:88](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L88)
+
+Deterministic PRNG (mulberry32). Same seed → same sequence of floats in
+`[0, 1)`. Exposed so tests can derive their own reproducible choices.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `seed` | `number` |
+
+## Returns
+
+() => `number`

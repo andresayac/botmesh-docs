@@ -1,0 +1,145 @@
+---
+title: "RecordingTracer"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/recordingTracer.ts:71](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L71)
+
+What [createRecordingTracer](/api/core/testing/functions/createRecordingTracer) returns.
+
+## Properties
+
+### tracer {#tracer}
+
+```ts
+readonly tracer: BotTracer;
+```
+
+Defined in: [testing/recordingTracer.ts:72](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L72)
+
+***
+
+### spans {#spans}
+
+```ts
+readonly spans: RecordedSpan[];
+```
+
+Defined in: [testing/recordingTracer.ts:74](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L74)
+
+Every span started so far, in start order.
+
+## Methods
+
+### find() {#find}
+
+```ts
+find(name, pred?): RecordedSpan | undefined;
+```
+
+Defined in: [testing/recordingTracer.ts:76](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L76)
+
+First span named `name` (matching `pred` when given).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+| `pred?` | (`span`) => `boolean` |
+
+#### Returns
+
+[`RecordedSpan`](/api/core/testing/interfaces/RecordedSpan) \| `undefined`
+
+***
+
+### findAll() {#findall}
+
+```ts
+findAll(name): RecordedSpan[];
+```
+
+Defined in: [testing/recordingTracer.ts:78](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L78)
+
+Every span named `name`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+
+#### Returns
+
+[`RecordedSpan`](/api/core/testing/interfaces/RecordedSpan)[]
+
+***
+
+### parentOf() {#parentof}
+
+```ts
+parentOf(span): RecordedSpan | undefined;
+```
+
+Defined in: [testing/recordingTracer.ts:79](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L79)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `span` | [`RecordedSpan`](/api/core/testing/interfaces/RecordedSpan) |
+
+#### Returns
+
+[`RecordedSpan`](/api/core/testing/interfaces/RecordedSpan) \| `undefined`
+
+***
+
+### childrenOf() {#childrenof}
+
+```ts
+childrenOf(span): RecordedSpan[];
+```
+
+Defined in: [testing/recordingTracer.ts:80](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L80)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `span` | [`RecordedSpan`](/api/core/testing/interfaces/RecordedSpan) |
+
+#### Returns
+
+[`RecordedSpan`](/api/core/testing/interfaces/RecordedSpan)[]
+
+***
+
+### allValues() {#allvalues}
+
+```ts
+allValues(): string[];
+```
+
+Defined in: [testing/recordingTracer.ts:82](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L82)
+
+Every attribute value and event attribute value as strings (for "no PII" scans).
+
+#### Returns
+
+`string`[]
+
+***
+
+### reset() {#reset}
+
+```ts
+reset(): void;
+```
+
+Defined in: [testing/recordingTracer.ts:83](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L83)
+
+#### Returns
+
+`void`

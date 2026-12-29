@@ -1,0 +1,24 @@
+---
+title: "HookBeforeContext<T>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type HookBeforeContext<T> = T & object;
+```
+
+Defined in: [core/types.ts:194](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L194)
+
+A `before` hook's context: the event context plus `abort()`.
+
+## Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-t"></a> `T` |
+
+## Type Declaration
+
+| Name | Type | Defined in |
+| ------ | ------ | ------ |
+| `abort()` | () => `void` | [core/types.ts:194](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L194) |

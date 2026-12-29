@@ -1,0 +1,49 @@
+---
+title: "ChaosDisconnectedError"
+description: "Class exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/chaos.ts:312](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L312)
+
+Rejected by [ChaosProvider.send](/api/core/testing/classes/ChaosProvider#send) while the simulated connection is down
+(or for the `'disconnected'` failure kind). A `ProviderError`, like the
+errors real providers reject with.
+
+## Extends
+
+- [`ProviderError`](/api/core/classes/ProviderError)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new ChaosDisconnectedError(chatId, message?): ChaosDisconnectedError;
+```
+
+Defined in: [testing/chaos.ts:313](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L313)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `message?` | `string` |
+
+#### Returns
+
+`ChaosDisconnectedError`
+
+#### Overrides
+
+[`ProviderError`](/api/core/classes/ProviderError).[`constructor`](/api/core/classes/ProviderError#constructor)
+
+## Properties
+
+### chatId {#chatid}
+
+```ts
+readonly chatId: string;
+```
+
+Defined in: [testing/chaos.ts:313](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L313)

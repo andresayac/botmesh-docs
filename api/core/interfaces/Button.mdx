@@ -1,0 +1,41 @@
+---
+title: "Button"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:503](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L503)
+
+A button of a `buttons` or `card` message. Sent natively where
+`capabilities.buttons` is `true` (Cloud API, Telegram, Discord…); elsewhere it degrades to numbered text.
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [core/provider.ts:504](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L504)
+
+***
+
+### title {#title}
+
+```ts
+title: string;
+```
+
+Defined in: [core/provider.ts:505](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L505)
+
+***
+
+### url? {#url}
+
+```ts
+url?: string;
+```
+
+Defined in: [core/provider.ts:507](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L507)
+
+Optional link/URL variant (Telegram url button, WA CTA-URL).

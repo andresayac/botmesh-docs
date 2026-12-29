@@ -1,0 +1,131 @@
+---
+title: "StoredChat"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:1427](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1427)
+
+A chat record in the store (name, kind, handoff state…).
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [core/provider.ts:1428](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1428)
+
+***
+
+### tenantId? {#tenantid}
+
+```ts
+tenantId?: string;
+```
+
+Defined in: [core/provider.ts:1429](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1429)
+
+***
+
+### environmentId? {#environmentid}
+
+```ts
+environmentId?: string;
+```
+
+Defined in: [core/provider.ts:1430](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1430)
+
+***
+
+### botId? {#botid}
+
+```ts
+botId?: string;
+```
+
+Defined in: [core/provider.ts:1431](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1431)
+
+***
+
+### providerId? {#providerid}
+
+```ts
+providerId?: string;
+```
+
+Defined in: [core/provider.ts:1432](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1432)
+
+***
+
+### connectionId? {#connectionid}
+
+```ts
+connectionId?: string;
+```
+
+Defined in: [core/provider.ts:1433](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1433)
+
+***
+
+### kind? {#kind}
+
+```ts
+kind?: ChatKind;
+```
+
+Defined in: [core/provider.ts:1434](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1434)
+
+***
+
+### name? {#name}
+
+```ts
+name?: string;
+```
+
+Defined in: [core/provider.ts:1435](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1435)
+
+***
+
+### lastMessageAt? {#lastmessageat}
+
+```ts
+lastMessageAt?: number;
+```
+
+Defined in: [core/provider.ts:1436](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1436)
+
+***
+
+### updatedAt? {#updatedat}
+
+```ts
+updatedAt?: number;
+```
+
+Defined in: [core/provider.ts:1437](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1437)
+
+***
+
+### raw? {#raw}
+
+```ts
+raw?: unknown;
+```
+
+Defined in: [core/provider.ts:1438](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1438)
+
+***
+
+### handoff? {#handoff}
+
+```ts
+handoff?: StoredHandoff | null;
+```
+
+Defined in: [core/provider.ts:1443](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1443)
+
+Human-handoff state; `null` once resumed. Written by the Bot; `bot.start()` restores
+the chats listed in the bot's handoff index (`HANDOFF_INDEX_KEY` store cursor).

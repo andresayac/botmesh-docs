@@ -1,0 +1,24 @@
+---
+title: "supportsUserData()"
+description: "Function exported by @botmesh/core/spi."
+---
+
+```ts
+function supportsUserData(store): store is UserDataStore;
+```
+
+Defined in: [user/UserDataService.ts:45](https://github.com/andresayac/botmesh/blob/main/packages/core/src/user/UserDataService.ts#L45)
+
+Whether `store` implements the user-data contract (`getUserData`,
+`setUserData`, `deleteUserData`, `listUserData`; `purgeExpiredUserData` is
+optional). All built-in stores do; custom stores may not.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `store` | [`IStore`](/api/core/interfaces/IStore) |
+
+## Returns
+
+`store is UserDataStore`

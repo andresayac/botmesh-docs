@@ -1,0 +1,29 @@
+---
+title: "typeTrigger()"
+description: "Function exported by @botmesh/core."
+---
+
+```ts
+function typeTrigger(...types): TypeTrigger;
+```
+
+Defined in: [core/triggers.ts:114](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/triggers.ts#L114)
+
+Build a type trigger for one or more inbound kinds.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| ...`types` | [`MessageType`](/api/core/type-aliases/MessageType)[] |
+
+## Returns
+
+[`TypeTrigger`](/api/core/interfaces/TypeTrigger)
+
+## Example
+
+```ts
+// any visual media, but not audio/documents
+bot.when(typeTrigger('image', 'video'), (ctx) => ctx.reply('¡Qué buena toma!'))
+```

@@ -1,0 +1,217 @@
+---
+title: "FileDurability"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [durability/file.ts:216](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/file.ts#L216)
+
+[DurabilityBackend](/api/core/interfaces/DurabilityBackend) persisted to a JSON file (single process).
+
+## Extends
+
+- [`KvDurability`](/api/core/spi/classes/KvDurability)
+
+## Properties
+
+### inbox {#inbox}
+
+```ts
+readonly inbox: InboxJournal;
+```
+
+Defined in: [durability/journal.ts:388](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L388)
+
+#### Inherited from
+
+[`KvDurability`](/api/core/spi/classes/KvDurability).[`inbox`](/api/core/spi/classes/KvDurability#inbox)
+
+***
+
+### outbox {#outbox}
+
+```ts
+readonly outbox: OutboxJournal;
+```
+
+Defined in: [durability/journal.ts:389](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L389)
+
+#### Inherited from
+
+[`KvDurability`](/api/core/spi/classes/KvDurability).[`outbox`](/api/core/spi/classes/KvDurability#outbox)
+
+***
+
+### exclusive {#exclusive}
+
+```ts
+readonly exclusive: boolean;
+```
+
+Defined in: [durability/journal.ts:390](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L390)
+
+`true` when only one process can use the backend at a time (memory, file). A restarted
+process then knows every lease of its `instanceId` is its own dead incarnation's.
+
+#### Inherited from
+
+[`KvDurability`](/api/core/spi/classes/KvDurability).[`exclusive`](/api/core/spi/classes/KvDurability#exclusive)
+
+***
+
+### scopeName {#scopename}
+
+```ts
+readonly scopeName: string | undefined;
+```
+
+Defined in: [durability/journal.ts:392](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L392)
+
+The scope of this view (`undefined` = the unscoped tables).
+
+#### Inherited from
+
+[`KvDurability`](/api/core/spi/classes/KvDurability).[`scopeName`](/api/core/spi/classes/KvDurability#scopename)
+
+***
+
+### kv {#kv}
+
+```ts
+readonly kv: DurableKv;
+```
+
+Defined in: [durability/journal.ts:393](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L393)
+
+#### Inherited from
+
+[`KvDurability`](/api/core/spi/classes/KvDurability).[`kv`](/api/core/spi/classes/KvDurability#kv)
+
+## Methods
+
+### open() {#open}
+
+```ts
+static open(filePath, options?): Promise<FileDurability>;
+```
+
+Defined in: [durability/file.ts:233](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/file.ts#L233)
+
+Open (or create) the journal at `filePath`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `filePath` | `string` |
+| `options?` | [`FileDurabilityOptions`](/api/core/interfaces/FileDurabilityOptions) |
+
+#### Returns
+
+`Promise`\<`FileDurability`\>
+
+#### Throws
+
+when another live process holds the lock, another open journal of this
+  process holds it, or the file is not a valid journal.
+
+***
+
+### close() {#close}
+
+```ts
+close(): Promise<void>;
+```
+
+Defined in: [durability/file.ts:315](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/file.ts#L315)
+
+Wait for pending writes and release the lock file. Idempotent; later writes reject (a
+closed journal never writes without its lock). The bot does NOT call this on `stop()`
+(a restart reuses the instance).
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### scope() {#scope}
+
+```ts
+scope(name): KvDurability;
+```
+
+Defined in: [durability/journal.ts:402](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L402)
+
+A view over the same KV holding only the records of `name` (tables `inbox:<name>` / `outbox:<name>`).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+
+#### Returns
+
+[`KvDurability`](/api/core/spi/classes/KvDurability)
+
+#### Inherited from
+
+[`KvDurability`](/api/core/spi/classes/KvDurability).[`scope`](/api/core/spi/classes/KvDurability#scope)
+
+***
+
+### start() {#start}
+
+```ts
+start(): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:407](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L407)
+
+Called by `bot.start()` before anything is replayed.
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Inherited from
+
+[`KvDurability`](/api/core/spi/classes/KvDurability).[`start`](/api/core/spi/classes/KvDurability#start)
+
+***
+
+### stop() {#stop}
+
+```ts
+stop(): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:408](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L408)
+
+Called by `bot.stop()` after the provider stopped.
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Inherited from
+
+[`KvDurability`](/api/core/spi/classes/KvDurability).[`stop`](/api/core/spi/classes/KvDurability#stop)
+
+## Accessors
+
+### locked {#locked}
+
+#### Get Signature
+
+```ts
+get locked(): boolean;
+```
+
+Defined in: [durability/file.ts:226](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/file.ts#L226)
+
+The file is held under the advisory lock and the journal is not closed.
+
+##### Returns
+
+`boolean`

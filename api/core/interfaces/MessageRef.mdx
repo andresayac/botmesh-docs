@@ -1,0 +1,41 @@
+---
+title: "MessageRef"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:60](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L60)
+
+Transport-neutral reference to a specific message. Replaces `WAMessageKey`.
+`{id, chatId}` is the portable minimum; `native` round-trips the provider's
+own key shape (WAMessageKey, Telegram \{chat_id,message_id\}, Discord snowflakes)
+so a provider can act on it later without the core knowing its structure.
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [core/provider.ts:61](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L61)
+
+***
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [core/provider.ts:62](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L62)
+
+***
+
+### native? {#native}
+
+```ts
+native?: unknown;
+```
+
+Defined in: [core/provider.ts:63](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L63)

@@ -1,0 +1,32 @@
+---
+title: "RetryUnavailableError"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [conversations/retry.ts:114](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/retry.ts#L114)
+
+`c.retry()` had nothing to re-run: no wait happened yet in this conversation (or, in a
+flow, no earlier `.ask()`/`.choose()` step — or `.use()` of a sub-flow that waits — exists). It is a programming error — the
+conversation ends through the error path (`onError` / bot `'error'` event + `errorMessage`).
+
+## Extends
+
+- [`ConversationError`](/api/core/classes/ConversationError)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new RetryUnavailableError(): RetryUnavailableError;
+```
+
+Defined in: [conversations/retry.ts:115](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/retry.ts#L115)
+
+#### Returns
+
+`RetryUnavailableError`
+
+#### Overrides
+
+[`ConversationError`](/api/core/classes/ConversationError).[`constructor`](/api/core/classes/ConversationError#constructor)

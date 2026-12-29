@@ -1,0 +1,24 @@
+---
+title: "HandoverFallback"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type HandoverFallback = (info, ctx) => boolean | Promise<boolean>;
+```
+
+Defined in: [coordination/types.ts:287](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L287)
+
+A custom [ConversationHandoverConfig.fallback](/api/core/interfaces/ConversationHandoverConfig#fallback): `ctx` is the waking message's context
+(a `MessageContext` in a Bot). Resolve `true` when it consumed the message.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `info` | [`InterruptedConversation`](/api/core/interfaces/InterruptedConversation) |
+| `ctx` | [`HandoverContext`](/api/core/interfaces/HandoverContext) |
+
+## Returns
+
+`boolean` \| `Promise`\<`boolean`\>

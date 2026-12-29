@@ -1,0 +1,54 @@
+---
+title: "IdentityViolation"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/identityContract.ts:116](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L116)
+
+One broken promise of the identity stability contract.
+
+## Properties
+
+### rule {#rule}
+
+```ts
+rule: IdentityRule;
+```
+
+Defined in: [testing/identityContract.ts:117](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L117)
+
+***
+
+### message {#message}
+
+```ts
+message: string;
+```
+
+Defined in: [testing/identityContract.ts:119](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L119)
+
+Human-readable explanation (ids included, so the failure is actionable).
+
+***
+
+### index? {#index}
+
+```ts
+index?: number;
+```
+
+Defined in: [testing/identityContract.ts:121](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L121)
+
+Index of the offending event, for per-event rules.
+
+***
+
+### human? {#human}
+
+```ts
+human?: string;
+```
+
+Defined in: [testing/identityContract.ts:123](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L123)
+
+Label of the human, for per-human rules.

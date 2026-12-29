@@ -1,0 +1,69 @@
+---
+title: "ConversationSnapshot"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [conversations/ConversationRuntime.ts:372](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L372)
+
+Read-only view of a live conversation (diagnostics / dev tooling).
+
+## Properties
+
+### key {#key}
+
+```ts
+key: string;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:374](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L374)
+
+Conversation key (`keyFor`): the chat id, or `${chatId}:${senderId}` per group participant.
+
+***
+
+### state {#state}
+
+```ts
+state: Record<string, unknown>;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:376](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L376)
+
+Shallow copy of the conversation's `c.state` (captured `ask` answers, ...).
+
+***
+
+### waiting {#waiting}
+
+```ts
+waiting: boolean;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:378](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L378)
+
+True while the conversation is blocked waiting for the user's next message.
+
+***
+
+### queued {#queued}
+
+```ts
+queued: number;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:380](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L380)
+
+Messages buffered for the conversation that it has not consumed yet.
+
+***
+
+### accepts? {#accepts}
+
+```ts
+accepts?: WaitAccepts;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:385](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L385)
+
+What the pending wait takes as an answer (`'text'`, a list of message types,
+or `'any'`); `undefined` when not waiting or the wait did not declare it.

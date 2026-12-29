@@ -1,0 +1,54 @@
+---
+title: "MockMediaOptions"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/MockProvider.ts:84](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L84)
+
+Media fields of [MockProvider.incomingMedia](/api/core/testing/classes/MockProvider#incomingmedia).
+
+## Properties
+
+### caption? {#caption}
+
+```ts
+caption?: string;
+```
+
+Defined in: [testing/MockProvider.ts:86](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L86)
+
+Message body (`ctx.body`), as real providers set it. Default `''`.
+
+***
+
+### mimetype? {#mimetype}
+
+```ts
+mimetype?: string;
+```
+
+Defined in: [testing/MockProvider.ts:88](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L88)
+
+Default: a common type for the kind (`image/jpeg`, `audio/ogg`, ...).
+
+***
+
+### filename? {#filename}
+
+```ts
+filename?: string;
+```
+
+Defined in: [testing/MockProvider.ts:89](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L89)
+
+***
+
+### size? {#size}
+
+```ts
+size?: number;
+```
+
+Defined in: [testing/MockProvider.ts:91](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L91)
+
+Default: the byte length of the source, when bytes were given.

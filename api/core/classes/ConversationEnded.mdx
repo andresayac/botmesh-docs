@@ -1,0 +1,57 @@
+---
+title: "ConversationEnded"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [conversations/errors.ts:30](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/errors.ts#L30)
+
+`c.end(farewell?)` — or a failed `.guard()` (`guarded: true`, reported with outcome `'guarded'`).
+
+## Extends
+
+- [`ConversationError`](/api/core/classes/ConversationError)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new ConversationEnded(farewell?, guarded?): ConversationEnded;
+```
+
+Defined in: [conversations/errors.ts:31](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/errors.ts#L31)
+
+#### Parameters
+
+| Parameter | Type | Default value |
+| ------ | ------ | ------ |
+| `farewell?` | `string` | `undefined` |
+| `guarded?` | `boolean` | `false` |
+
+#### Returns
+
+`ConversationEnded`
+
+#### Overrides
+
+[`ConversationError`](/api/core/classes/ConversationError).[`constructor`](/api/core/classes/ConversationError#constructor)
+
+## Properties
+
+### farewell? {#farewell}
+
+```ts
+farewell?: string;
+```
+
+Defined in: [conversations/errors.ts:31](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/errors.ts#L31)
+
+***
+
+### guarded {#guarded}
+
+```ts
+guarded: boolean = false;
+```
+
+Defined in: [conversations/errors.ts:31](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/errors.ts#L31)

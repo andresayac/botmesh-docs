@@ -1,0 +1,26 @@
+---
+title: "BotFactory"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type BotFactory = (provider) => Bot | Promise<Bot>;
+```
+
+Defined in: [dev/defineBot.ts:48](https://github.com/andresayac/botmesh/blob/main/packages/core/src/dev/defineBot.ts#L48)
+
+A bot factory: receives the transport provider to use and returns the
+configured (not yet started) [Bot](/api/core/classes/Bot). It may be async (e.g. to load data
+before registering handlers). It must pass `provider` to `new Bot({ provider })`
+and must NOT call `bot.start()` — the caller (your main block, or `botmesh dev`)
+starts it.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `provider` | [`IProvider`](/api/core/interfaces/IProvider) |
+
+## Returns
+
+[`Bot`](/api/core/classes/Bot) \| `Promise`\<[`Bot`](/api/core/classes/Bot)\>

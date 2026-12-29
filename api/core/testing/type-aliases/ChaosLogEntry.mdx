@@ -1,0 +1,53 @@
+---
+title: "ChaosLogEntry"
+description: "Type alias exported by @botmesh/core/testing."
+---
+
+```ts
+type ChaosLogEntry = 
+  | {
+  type: "duplicate";
+  ref: string;
+  copies: number;
+}
+  | {
+  type: "latency";
+  ms: number;
+}
+  | {
+  type: "reorder";
+  size: number;
+  order: number[];
+}
+  | {
+  type: "alias";
+  canonical: UserId;
+  wire: UserId;
+  emitted: UserId;
+}
+  | {
+  type: "hold";
+  held: number;
+}
+  | {
+  type: "disconnect";
+  reason: DisconnectReason;
+}
+  | {
+  type: "reconnect";
+}
+  | {
+  type: "replay";
+  count: number;
+}
+  | {
+  type: "send-failure";
+  attempt: number;
+  chatId: ChatId;
+  error: string;
+};
+```
+
+Defined in: [testing/chaos.ts:294](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L294)
+
+One thing the kit injected, in order (see [ChaosProvider.log](/api/core/testing/classes/ChaosProvider#log)).

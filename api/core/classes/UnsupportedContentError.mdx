@@ -1,0 +1,64 @@
+---
+title: "UnsupportedContentError"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:792](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L792)
+
+A provider cannot honor an OutboundContent kind/field.
+
+## Extends
+
+- [`ProviderError`](/api/core/classes/ProviderError)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new UnsupportedContentError(kind, message?): UnsupportedContentError;
+```
+
+Defined in: [core/provider.ts:793](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L793)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `kind` | \| `"text"` \| `"image"` \| `"video"` \| `"audio"` \| `"voice"` \| `"document"` \| `"sticker"` \| `"location"` \| `"contact"` \| `"poll"` \| `"buttons"` \| `"list"` \| `"form"` \| `"reaction"` \| `"native"` \| `"card"` \| `"template"` |
+| `message?` | `string` |
+
+#### Returns
+
+`UnsupportedContentError`
+
+#### Overrides
+
+[`ProviderError`](/api/core/classes/ProviderError).[`constructor`](/api/core/classes/ProviderError#constructor)
+
+## Properties
+
+### kind {#kind}
+
+```ts
+readonly kind: 
+  | "text"
+  | "image"
+  | "video"
+  | "audio"
+  | "voice"
+  | "document"
+  | "sticker"
+  | "location"
+  | "contact"
+  | "poll"
+  | "buttons"
+  | "list"
+  | "form"
+  | "reaction"
+  | "native"
+  | "card"
+  | "template";
+```
+
+Defined in: [core/provider.ts:793](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L793)

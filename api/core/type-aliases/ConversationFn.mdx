@@ -1,0 +1,29 @@
+---
+title: "ConversationFn<C>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type ConversationFn<C> = (c, ctx) => Promise<void>;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:99](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L99)
+
+Body of a conversation: receives the conversation controls and the message that started it.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-c"></a> `C` *extends* [`ConversationControlsBase`](/api/core/interfaces/ConversationControlsBase) | [`ConversationControlsBase`](/api/core/interfaces/ConversationControlsBase) |
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `c` | `C` |
+| `ctx` | [`RuntimeMessage`](/api/core/interfaces/RuntimeMessage) |
+
+## Returns
+
+`Promise`\<`void`\>

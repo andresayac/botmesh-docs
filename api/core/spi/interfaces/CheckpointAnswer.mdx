@@ -1,0 +1,116 @@
+---
+title: "CheckpointAnswer"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [core/provider.ts:1527](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1527)
+
+See [FlowCheckpoint.answer](/api/core/interfaces/FlowCheckpoint#answer). Stores persist it opaquely, as JSON.
+
+## Properties
+
+### inboundId? {#inboundid}
+
+```ts
+inboundId?: string;
+```
+
+Defined in: [core/provider.ts:1529](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1529)
+
+Durability on: the inbox record holding the message (read back from the journal).
+
+***
+
+### cause? {#cause}
+
+```ts
+cause?: object;
+```
+
+Defined in: [core/provider.ts:1531](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1531)
+
+Durability: where the answered step's send keys continue (re-derived on the replica that resumes it).
+
+#### id
+
+```ts
+id: string;
+```
+
+#### seq
+
+```ts
+seq: number;
+```
+
+***
+
+### message? {#message}
+
+```ts
+message?: unknown;
+```
+
+Defined in: [core/provider.ts:1533](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1533)
+
+Durability off: the encoded inbound message (`raw` stripped), when it fits `handover.maxAnswerBytes`.
+
+***
+
+### interaction? {#interaction}
+
+```ts
+interaction?: unknown;
+```
+
+Defined in: [core/provider.ts:1535](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1535)
+
+Button/callback answers: the interaction projection (`id`, `data`, `respondBy`).
+
+***
+
+### body? {#body}
+
+```ts
+body?: string;
+```
+
+Defined in: [core/provider.ts:1537](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1537)
+
+`ctx.body` after the `before('message')` hooks (a voice transcript survives the hand-over).
+
+***
+
+### type? {#type}
+
+```ts
+type?: string;
+```
+
+Defined in: [core/provider.ts:1539](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1539)
+
+`ctx.type` after the hooks, when they changed it (a transcribed voice note becomes `'text'`).
+
+***
+
+### lang? {#lang}
+
+```ts
+lang?: string;
+```
+
+Defined in: [core/provider.ts:1541](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1541)
+
+`ctx.lang` as resolved for the message.
+
+***
+
+### at {#at}
+
+```ts
+at: number;
+```
+
+Defined in: [core/provider.ts:1543](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1543)
+
+When it was captured (epoch ms).

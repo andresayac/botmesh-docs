@@ -1,0 +1,44 @@
+---
+title: "TriggerObject"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/types.ts:465](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L465)
+
+A text trigger with an explicit match strategy and scope.
+
+## Example
+
+```ts
+bot.when({ pattern: 'price', match: 'contains', scope: 'dm' }, (ctx) => ctx.reply('Our prices: …'))
+```
+
+## Properties
+
+### pattern {#pattern}
+
+```ts
+pattern: string | RegExp | (string | RegExp)[];
+```
+
+Defined in: [core/types.ts:466](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L466)
+
+***
+
+### match? {#match}
+
+```ts
+match?: MatchStrategy;
+```
+
+Defined in: [core/types.ts:467](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L467)
+
+***
+
+### scope? {#scope}
+
+```ts
+scope?: TriggerScope;
+```
+
+Defined in: [core/types.ts:468](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L468)

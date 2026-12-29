@@ -1,0 +1,25 @@
+---
+title: "FlowControls<S>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type FlowControls<S> = ConversationControls & object;
+```
+
+Defined in: [flows/FlowBuilder.ts:45](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L45)
+
+Conversation controls as seen by a flow step: `c.state` carries the keys the flow captured
+so far (`.ask(..., 'edad', { schema })` → `c.state.edad: number`) plus any other key as `unknown`.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-s"></a> `S` *extends* `object` | [`EmptyFlowState`](/api/core/type-aliases/EmptyFlowState) |
+
+## Type Declaration
+
+| Name | Type | Defined in |
+| ------ | ------ | ------ |
+| `state` | `S` & `Record`\<`string`, `unknown`\> | [flows/FlowBuilder.ts:45](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L45) |

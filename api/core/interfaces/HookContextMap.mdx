@@ -1,0 +1,116 @@
+---
+title: "HookContextMap"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/types.ts:169](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L169)
+
+Context type of each built-in hook event. Augment it (declaration merging) to type the
+hooks of a plugin's custom event:
+
+```ts
+declare module '@botmesh/core' {
+  interface HookContextMap { 'crm.lead': { leadId: string } }
+}
+bot.after('crm.lead', (lead) => lead.leadId) // typed
+```
+
+## Properties
+
+### message {#message}
+
+```ts
+message: MessageContext;
+```
+
+Defined in: [core/types.ts:170](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L170)
+
+***
+
+### send {#send}
+
+```ts
+send: SendHookContext;
+```
+
+Defined in: [core/types.ts:171](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L171)
+
+***
+
+### connection {#connection}
+
+```ts
+connection: ConnectionUpdate;
+```
+
+Defined in: [core/types.ts:172](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L172)
+
+***
+
+### group {#group}
+
+```ts
+group: GroupEvent;
+```
+
+Defined in: [core/types.ts:173](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L173)
+
+***
+
+### call {#call}
+
+```ts
+call: CallEvent;
+```
+
+Defined in: [core/types.ts:174](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L174)
+
+***
+
+### presence {#presence}
+
+```ts
+presence: PresenceEvent;
+```
+
+Defined in: [core/types.ts:175](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L175)
+
+***
+
+### reaction {#reaction}
+
+```ts
+reaction: InboundReaction;
+```
+
+Defined in: [core/types.ts:176](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L176)
+
+***
+
+### poll {#poll}
+
+```ts
+poll: PollVote;
+```
+
+Defined in: [core/types.ts:177](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L177)
+
+***
+
+### status {#status}
+
+```ts
+status: DeliveryStatus;
+```
+
+Defined in: [core/types.ts:178](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L178)
+
+***
+
+### message-deleted {#message-deleted}
+
+```ts
+"message-deleted": MessageDeletion;
+```
+
+Defined in: [core/types.ts:179](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L179)

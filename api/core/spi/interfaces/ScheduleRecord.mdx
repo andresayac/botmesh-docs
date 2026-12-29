@@ -1,0 +1,116 @@
+---
+title: "ScheduleRecord"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [scheduler/ScheduleStore.ts:28](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L28)
+
+Persisted state of one durable task.
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:29](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L29)
+
+***
+
+### kind {#kind}
+
+```ts
+kind: ScheduleKind;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:30](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L30)
+
+***
+
+### spec {#spec}
+
+```ts
+spec: string;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:35](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L35)
+
+Cron expression, interval in ms, or one-shot delay in ms (as a string). A cron task
+with a time zone stores `TZ=<zone> <cron>` (an opaque string for the store).
+
+***
+
+### nextRunAt {#nextrunat}
+
+```ts
+nextRunAt: number | null;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:37](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L37)
+
+Epoch ms of the next occurrence; `null` once a one-shot task has run (a tombstone).
+
+***
+
+### lastRunAt? {#lastrunat}
+
+```ts
+lastRunAt?: number;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:38](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L38)
+
+***
+
+### lastStatus? {#laststatus}
+
+```ts
+lastStatus?: "ok" | "error";
+```
+
+Defined in: [scheduler/ScheduleStore.ts:39](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L39)
+
+***
+
+### fencingToken {#fencingtoken}
+
+```ts
+fencingToken: number;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:44](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L44)
+
+Bumped by every successful [ScheduleStore.claimDue](/api/core/interfaces/ScheduleStore#claimdue); starts at 0 for a new id.
+Never goes backwards for an id, even across `delete` and a new `register`.
+
+***
+
+### leaseOwner? {#leaseowner}
+
+```ts
+leaseOwner?: string;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:45](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L45)
+
+***
+
+### leaseUntil? {#leaseuntil}
+
+```ts
+leaseUntil?: number;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:46](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L46)
+
+***
+
+### updatedAt {#updatedat}
+
+```ts
+updatedAt: number;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:47](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L47)

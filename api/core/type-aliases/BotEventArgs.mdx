@@ -1,0 +1,18 @@
+---
+title: "BotEventArgs<K>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type BotEventArgs<K> = BotEvents[K] extends void ? [] : [BotEvents[K]];
+```
+
+Defined in: [core/Bot.ts:205](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L205)
+
+Listener arguments of a [BotEvents](/api/core/interfaces/BotEvents) entry (none for `void` events).
+
+## Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-k"></a> `K` *extends* keyof [`BotEvents`](/api/core/interfaces/BotEvents) |

@@ -1,0 +1,23 @@
+---
+title: "formatTraceparent()"
+description: "Function exported by @botmesh/core/spi."
+---
+
+```ts
+function formatTraceparent(ctx): string | undefined;
+```
+
+Defined in: [telemetry/w3c.ts:39](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/w3c.ts#L39)
+
+The W3C `traceparent` of `ctx` (version `00`), or `undefined` when its ids are not
+W3C-shaped. `traceFlags` defaults to `01` (sampled).
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ctx` | [`SpanContextRef`](/api/core/interfaces/SpanContextRef) |
+
+## Returns
+
+`string` \| `undefined`

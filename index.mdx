@@ -1,0 +1,79 @@
+---
+title: "botmesh"
+sidebarTitle: "Home"
+description: "A TypeScript framework for messaging bots. Write handlers and conversation flows once, run them on WhatsApp (Baileys or the official Cloud API) and Telegram, and try them in your terminal without a phone."
+mode: "wide"
+---
+
+## One bot, every chat channel
+
+<Columns cols={3}>
+  <Card title="Get started" icon="rocket" href="/guide/getting-started" horizontal />
+  <Card title="Your first bot" icon="book-open" href="/guide/first-bot" horizontal />
+  <Card title="API reference" icon="code" href="/api/core" horizontal />
+</Columns>
+
+<Columns cols={3}>
+  <Card title="Transport-agnostic" icon="🔌" href="/guide/channels">
+    One engine, many providers: @botmesh/baileys (WhatsApp Web), @botmesh/meta (official WhatsApp Cloud API), @botmesh/telegram, @botmesh/messenger, @botmesh/instagram, Discord, Twilio, email and more. Switching channels changes one line.
+  </Card>
+  <Card title="Conversation flows" icon="🔀" href="/guide/flows">
+    flow('signup').ask().choose().say() compiles to a real async conversation with validation, retries, branching and timeouts. Persistent flows survive a restart.
+  </Card>
+  <Card title="Try it without a phone" icon="💻" href="/guide/dev-simulator">
+    npx botmesh dev bot.js chats with your bot in the terminal, with hot reload and no account, number or ban risk.
+  </Card>
+  <Card title="Testable" icon="✅" href="/guide/testing">
+    createTestBot and MockProvider run your flows in unit tests with no network. Golden transcripts catch regressions in whole conversations.
+  </Card>
+  <Card title="AI when you need it" icon="🤖" href="/guide/ai">
+    @botmesh/ai answers with Anthropic, OpenAI, Gemini, Ollama or OpenAI-compatible models, calls your tools with confirmation and remembers each user.
+  </Card>
+  <Card title="Hooks and plugins" icon="🧩" href="/guide/plugins">
+    before / after / onError middleware on every message and send, and reusable plugins such as the built-in slash commands.
+  </Card>
+  <Card title="Pluggable stores" icon="📦" href="/guide/store">
+    MemoryStore by default; SQLite, Redis, PostgreSQL, MySQL and MongoDB stores for persistence, or your own IStore.
+  </Card>
+  <Card title="Ready for production" icon="🚀" href="/guide/deploy">
+    Inbound dedupe on by default and an anti-ban rate limiter on Baileys; opt-in durable processing, multiple replicas, a durable scheduler and OpenTelemetry traces.
+  </Card>
+  <Card title="Typed throughout" icon="🔷">
+    ESM packages written in TypeScript: autocomplete and type checking on every handler, flow state and plugin. Plain JavaScript works too.
+  </Card>
+</Columns>
+
+## A bot in a few lines
+
+```js
+import { Bot, flow } from '@botmesh/core'
+import { BaileysProvider } from '@botmesh/baileys'
+
+const bot = new Bot({ provider: new BaileysProvider({ session: 'my-bot' }) })
+
+bot.when('hi', (ctx) => ctx.reply('👋 Hello!'))
+
+bot.use(
+  flow('signup')
+    .ask('What is your name?', 'name')
+    .say((_ctx, c) => `Nice to meet you, ${c.state.name}!`),
+)
+
+await bot.start() // scan the QR with WhatsApp → Linked devices
+```
+
+Swap `BaileysProvider` for `TelegramProvider` or `CloudAPIProvider` and the
+rest of the code stays the same.
+
+## Start in five minutes
+
+```bash
+npm create botmesh my-bot
+cd my-bot && npm install
+npm run dev        # chat with it in the terminal
+npm start          # connect WhatsApp or Telegram
+```
+
+botmesh is in beta; see [Packages and versions](/guide/packages) for npm tags and package status.
+[Getting started](/guide/getting-started) walks through every step, including setting up a
+project by hand.

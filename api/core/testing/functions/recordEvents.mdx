@@ -1,0 +1,24 @@
+---
+title: "recordEvents()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function recordEvents(provider): EventRecorder;
+```
+
+Defined in: [testing/identityContract.ts:323](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L323)
+
+Subscribe to `provider.onEvent` and keep everything it emits — handy to feed
+[assertStableIdentity](/api/core/testing/functions/assertStableIdentity) from a provider suite that drives `ingest()`
+or a fake socket.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `provider` | `Pick`\<[`IProvider`](/api/core/interfaces/IProvider), `"onEvent"`\> |
+
+## Returns
+
+[`EventRecorder`](/api/core/testing/interfaces/EventRecorder)

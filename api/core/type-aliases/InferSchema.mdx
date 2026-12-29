@@ -1,0 +1,18 @@
+---
+title: "InferSchema<Sch>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type InferSchema<Sch> = Sch extends SchemaLike<infer T> ? T : never;
+```
+
+Defined in: [flows/schema.ts:51](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/schema.ts#L51)
+
+Output type of a [SchemaLike](/api/core/interfaces/SchemaLike).
+
+## Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-sch"></a> `Sch` |

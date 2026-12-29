@@ -1,0 +1,48 @@
+---
+title: "OutsideSessionWindowError"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:857](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L857)
+
+Outside the send window for free-form content (Cloud API 24h window). The chat is on
+[OutsideSessionWindowError.chatId](#chatid); the default message leaves it out (it ends up in logs).
+
+## Extends
+
+- [`ProviderError`](/api/core/classes/ProviderError)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new OutsideSessionWindowError(chatId, message?): OutsideSessionWindowError;
+```
+
+Defined in: [core/provider.ts:858](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L858)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `message?` | `string` |
+
+#### Returns
+
+`OutsideSessionWindowError`
+
+#### Overrides
+
+[`ProviderError`](/api/core/classes/ProviderError).[`constructor`](/api/core/classes/ProviderError#constructor)
+
+## Properties
+
+### chatId {#chatid}
+
+```ts
+readonly chatId: string;
+```
+
+Defined in: [core/provider.ts:858](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L858)

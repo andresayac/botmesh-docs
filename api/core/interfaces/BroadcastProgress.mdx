@@ -1,0 +1,50 @@
+---
+title: "BroadcastProgress"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [ops/broadcast.ts:21](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L21)
+
+Progress info passed to [BroadcastOptions.onProgress](/api/core/interfaces/BroadcastOptions#onprogress) after each chat settles.
+
+## Properties
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [ops/broadcast.ts:22](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L22)
+
+***
+
+### ok {#ok}
+
+```ts
+ok: boolean;
+```
+
+Defined in: [ops/broadcast.ts:24](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L24)
+
+`true` when the provider accepted the send (or a `before('send')` hook skipped it).
+
+***
+
+### sent {#sent}
+
+```ts
+sent: number;
+```
+
+Defined in: [ops/broadcast.ts:25](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L25)
+
+***
+
+### failed {#failed}
+
+```ts
+failed: number;
+```
+
+Defined in: [ops/broadcast.ts:26](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L26)

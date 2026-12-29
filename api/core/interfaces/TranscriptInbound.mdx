@@ -1,0 +1,118 @@
+---
+title: "TranscriptInbound"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [testing/transcripts/format.ts:37](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L37)
+
+A user → bot turn.
+
+## Properties
+
+### dir {#dir}
+
+```ts
+dir: "in";
+```
+
+Defined in: [testing/transcripts/format.ts:38](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L38)
+
+***
+
+### event? {#event}
+
+```ts
+event?: "message" | "interaction";
+```
+
+Defined in: [testing/transcripts/format.ts:40](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L40)
+
+`'message'` (default) or `'interaction'` (button/list/callback; `text` holds its data).
+
+***
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [testing/transcripts/format.ts:41](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L41)
+
+***
+
+### senderId {#senderid}
+
+```ts
+senderId: string;
+```
+
+Defined in: [testing/transcripts/format.ts:42](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L42)
+
+***
+
+### type {#type}
+
+```ts
+type: string;
+```
+
+Defined in: [testing/transcripts/format.ts:44](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L44)
+
+Message type (`'text'`, `'image'`, ...).
+
+***
+
+### text {#text}
+
+```ts
+text: string;
+```
+
+Defined in: [testing/transcripts/format.ts:46](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L46)
+
+Body / caption, or the interaction data.
+
+***
+
+### isGroup? {#isgroup}
+
+```ts
+isGroup?: boolean;
+```
+
+Defined in: [testing/transcripts/format.ts:47](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L47)
+
+***
+
+### displayName? {#displayname}
+
+```ts
+displayName?: string;
+```
+
+Defined in: [testing/transcripts/format.ts:48](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L48)
+
+***
+
+### id? {#id}
+
+```ts
+id?: string;
+```
+
+Defined in: [testing/transcripts/format.ts:50](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L50)
+
+Inbound message id (replayed as-is so dedupe behaves the same).
+
+***
+
+### t? {#t}
+
+```ts
+t?: number;
+```
+
+Defined in: [testing/transcripts/format.ts:52](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L52)
+
+Milliseconds since the transcript started.

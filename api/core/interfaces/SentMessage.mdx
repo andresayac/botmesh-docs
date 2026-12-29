@@ -1,0 +1,78 @@
+---
+title: "SentMessage<TRaw>"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:1273](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1273)
+
+Result of an outbound send handed back to `ctx.reply(...)` callers.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-traw"></a> `TRaw` | `unknown` |
+
+## Properties
+
+### ref {#ref}
+
+```ts
+ref: MessageRef;
+```
+
+Defined in: [core/provider.ts:1274](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1274)
+
+***
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [core/provider.ts:1276](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1276)
+
+Convenience mirrors of ref (avoids callers destructuring `ref`).
+
+***
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [core/provider.ts:1277](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1277)
+
+***
+
+### raw? {#raw}
+
+```ts
+raw?: TRaw;
+```
+
+Defined in: [core/provider.ts:1278](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1278)
+
+***
+
+### skipped? {#skipped}
+
+```ts
+skipped?: boolean;
+```
+
+Defined in: [core/provider.ts:1279](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1279)
+
+***
+
+### parts? {#parts}
+
+```ts
+parts?: MessageRef[];
+```
+
+Defined in: [core/provider.ts:1281](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1281)
+
+The ref of every part when a long text was split (see [SendResult.parts](/api/core/interfaces/SendResult#parts)).

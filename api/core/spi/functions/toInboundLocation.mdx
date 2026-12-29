@@ -1,0 +1,31 @@
+---
+title: "toInboundLocation()"
+description: "Function exported by @botmesh/core/spi."
+---
+
+```ts
+function toInboundLocation(input): InboundLocation | undefined;
+```
+
+Defined in: [core/location.ts:34](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/location.ts#L34)
+
+Build a normalized [InboundLocation](/api/core/interfaces/InboundLocation), or `undefined` when the coordinates are
+missing, not finite or out of range (latitude −90…90, longitude −180…180). Numeric
+strings are accepted; empty `name`/`address` strings are dropped; `live` is set only
+when `true`.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `input` | \| [`InboundLocationInput`](/api/core/spi/interfaces/InboundLocationInput) \| `null` \| `undefined` |
+
+## Returns
+
+[`InboundLocation`](/api/core/interfaces/InboundLocation) \| `undefined`
+
+## Example
+
+```ts
+const location = toInboundLocation({ latitude: msg.location?.latitude, longitude: msg.location?.longitude, name: msg.location?.name })
+```

@@ -1,0 +1,50 @@
+---
+title: "ChooseOption<S>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type ChooseOption<S> = 
+  | string
+  | {
+  label: string;
+  then?:   | FlowBuilder<object>
+     | CompiledFlow
+     | FlowAction<S>;
+  goto?: string | FlowBuilder<object>;
+};
+```
+
+Defined in: [flows/FlowBuilder.ts:171](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L171)
+
+One option of `.choose()`: a label, or a label plus what happens when it is picked.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-s"></a> `S` *extends* `object` | [`EmptyFlowState`](/api/core/type-aliases/EmptyFlowState) |
+
+## Union Members
+
+`string`
+
+***
+
+### Type Literal
+
+```ts
+{
+  label: string;
+  then?:   | FlowBuilder<object>
+     | CompiledFlow
+     | FlowAction<S>;
+  goto?: string | FlowBuilder<object>;
+}
+```
+
+| Name | Type | Description | Defined in |
+| ------ | ------ | ------ | ------ |
+| `label` | `string` | - | [flows/FlowBuilder.ts:174](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L174) |
+| `then?` | \| [`FlowBuilder`](/api/core/classes/FlowBuilder)\<`object`\> \| [`CompiledFlow`](/api/core/interfaces/CompiledFlow) \| [`FlowAction`](/api/core/type-aliases/FlowAction)\<`S`\> | Inline sub-flow (runs and RETURNS to the parent, sharing `c.state`) or an action. | [flows/FlowBuilder.ts:176](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L176) |
+| `goto?` | `string` \| [`FlowBuilder`](/api/core/classes/FlowBuilder)\<`object`\> | Leave this flow for another conversation (e.g. `volver: { label: 'Volver', goto: menu }`). | [flows/FlowBuilder.ts:178](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L178) |

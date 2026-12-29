@@ -1,0 +1,73 @@
+---
+title: "DraftOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:706](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L706)
+
+Options of one [IProvider.sendDraft](/api/core/interfaces/IProvider#senddraft) call.
+
+## Properties
+
+### canStop? {#canstop}
+
+```ts
+canStop?: boolean;
+```
+
+Defined in: [core/provider.ts:708](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L708)
+
+Show the user a button to stop the generation (Telegram `can_stop`).
+
+***
+
+### keepOnStop? {#keeponstop}
+
+```ts
+keepOnStop?: boolean;
+```
+
+Defined in: [core/provider.ts:710](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L710)
+
+Keep the draft visible when the user presses stop (Telegram `keep_on_stop`).
+
+***
+
+### onStop? {#onstop}
+
+```ts
+onStop?: () => void;
+```
+
+Defined in: [core/provider.ts:715](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L715)
+
+Called (at most once) when the user stops this draft. Providers without a
+stop control never call it.
+
+#### Returns
+
+`void`
+
+***
+
+### threadId? {#threadid}
+
+```ts
+threadId?: string;
+```
+
+Defined in: [core/provider.ts:717](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L717)
+
+Topic or thread of the chat (see [ChatInfo.threadId](/api/core/interfaces/ChatInfo#threadid)).
+
+***
+
+### platformData? {#platformdata}
+
+```ts
+platformData?: Record<string, unknown>;
+```
+
+Defined in: [core/provider.ts:719](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L719)
+
+Transport-native passthrough.

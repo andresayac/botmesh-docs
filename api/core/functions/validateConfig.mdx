@@ -1,0 +1,29 @@
+---
+title: "validateConfig()"
+description: "Function exported by @botmesh/core."
+---
+
+```ts
+function validateConfig<T>(config): T;
+```
+
+Defined in: [utils/validateConfig.ts:107](https://github.com/andresayac/botmesh/blob/main/packages/core/src/utils/validateConfig.ts#L107)
+
+Validate a BotConfig object at construction time. Throws
+[ConfigValidationError](/api/core/classes/ConfigValidationError) with a clear message on invalid input.
+
+## Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-t"></a> `T` *extends* `Partial`\<[`BotConfig`](/api/core/interfaces/BotConfig)\> |
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `config` | `T` |
+
+## Returns
+
+`T`

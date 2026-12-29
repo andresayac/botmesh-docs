@@ -1,0 +1,66 @@
+---
+title: "ReplayResult"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/transcripts/replay.ts:129](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L129)
+
+Outcome of [replayTranscript](/api/core/testing/functions/replayTranscript).
+
+## Properties
+
+### ok {#ok}
+
+```ts
+ok: boolean;
+```
+
+Defined in: [testing/transcripts/replay.ts:130](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L130)
+
+***
+
+### diffs {#diffs}
+
+```ts
+diffs: TranscriptDiff[];
+```
+
+Defined in: [testing/transcripts/replay.ts:131](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L131)
+
+***
+
+### expected {#expected}
+
+```ts
+expected: Transcript;
+```
+
+Defined in: [testing/transcripts/replay.ts:132](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L132)
+
+***
+
+### actual {#actual}
+
+```ts
+actual: Transcript;
+```
+
+Defined in: [testing/transcripts/replay.ts:134](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L134)
+
+The conversation the bot actually produced (same inbound turns, actual replies).
+
+## Methods
+
+### report() {#report}
+
+```ts
+report(): string;
+```
+
+Defined in: [testing/transcripts/replay.ts:136](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L136)
+
+Human-readable diff report (`'✓ transcript matches'` when ok).
+
+#### Returns
+
+`string`

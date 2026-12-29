@@ -1,0 +1,217 @@
+---
+title: "BotMetricsSnapshot"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [ops/metrics.ts:36](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L36)
+
+Snapshot returned by `bot.metrics()`. Plain JSON — safe to serialise.
+
+## Properties
+
+### startedAt? {#startedat}
+
+```ts
+startedAt?: number;
+```
+
+Defined in: [ops/metrics.ts:38](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L38)
+
+Epoch ms of the last `start()`; `undefined` while the bot is not running.
+
+***
+
+### uptimeMs {#uptimems}
+
+```ts
+uptimeMs: number;
+```
+
+Defined in: [ops/metrics.ts:40](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L40)
+
+Ms since the last `start()`; `0` while the bot is not running.
+
+***
+
+### uptime {#uptime}
+
+```ts
+uptime: string;
+```
+
+Defined in: [ops/metrics.ts:42](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L42)
+
+Human uptime, e.g. `'3d 4h'`, `'5m 12s'`.
+
+***
+
+### conversations {#conversations}
+
+```ts
+conversations: ConversationCounters & object;
+```
+
+Defined in: [ops/metrics.ts:43](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L43)
+
+#### Type Declaration
+
+##### active
+
+```ts
+active: number;
+```
+
+Conversations alive right now (running or waiting for a reply).
+
+***
+
+### flows {#flows}
+
+```ts
+flows: Record<string, ConversationCounters>;
+```
+
+Defined in: [ops/metrics.ts:48](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L48)
+
+Per conversation/flow name.
+
+***
+
+### messages {#messages}
+
+```ts
+messages: object;
+```
+
+Defined in: [ops/metrics.ts:49](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L49)
+
+#### in
+
+```ts
+in: number;
+```
+
+Inbound messages/interactions accepted (after dedupe and access lists).
+
+#### out
+
+```ts
+out: number;
+```
+
+Outbound sends the provider accepted.
+
+#### outFailed
+
+```ts
+outFailed: number;
+```
+
+Outbound sends the provider rejected.
+
+***
+
+### dropped {#dropped}
+
+```ts
+dropped: object;
+```
+
+Defined in: [ops/metrics.ts:57](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L57)
+
+#### duplicate
+
+```ts
+duplicate: number;
+```
+
+Redelivered inbound events dropped by `BotConfig.dedupe`.
+
+#### blocked
+
+```ts
+blocked: number;
+```
+
+Inbound dropped by the blacklist / whitelist.
+
+#### handoff
+
+```ts
+handoff: number;
+```
+
+Inbound not routed because the chat is in human handoff.
+
+#### echo?
+
+```ts
+echo?: number;
+```
+
+Echoes of the bot's own sends dropped by `BotConfig.echoFilter` (present only with the filter on).
+
+#### stopped?
+
+```ts
+stopped?: number;
+```
+
+Messages refused because the bot was not running (present only once it happens).
+
+#### failed?
+
+```ts
+failed?: number;
+```
+
+Messages given up after the store or the journal failed to record them (present only once it happens).
+
+***
+
+### presenceSkipped {#presenceskipped}
+
+```ts
+presenceSkipped: object;
+```
+
+Defined in: [ops/metrics.ts:75](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L75)
+
+Presence hints (`ctx.typing()`/`recording()`, the automatic typing indicator,
+`ctx.markRead()`) skipped because the transport was disconnected (best-effort policy).
+
+#### typing
+
+```ts
+typing: number;
+```
+
+#### markRead
+
+```ts
+markRead: number;
+```
+
+***
+
+### triggered {#triggered}
+
+```ts
+triggered: number;
+```
+
+Defined in: [ops/metrics.ts:77](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L77)
+
+`bot.trigger()` calls that started a conversation.
+
+***
+
+### errors {#errors}
+
+```ts
+errors: number;
+```
+
+Defined in: [ops/metrics.ts:79](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/metrics.ts#L79)
+
+Errors reported to the bot `'error'` channel.

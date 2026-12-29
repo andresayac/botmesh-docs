@@ -1,0 +1,67 @@
+---
+title: "CompiledFlow"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [flows/FlowBuilder.ts:233](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L233)
+
+A flow in compiled form (`builder.compile()`): id, trigger, steps and options.
+`bot.use()` accepts it as well as a [FlowBuilder](/api/core/classes/FlowBuilder).
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [flows/FlowBuilder.ts:234](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L234)
+
+***
+
+### trigger {#trigger}
+
+```ts
+trigger: Trigger;
+```
+
+Defined in: [flows/FlowBuilder.ts:235](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L235)
+
+***
+
+### steps {#steps}
+
+```ts
+steps: CompiledStep[];
+```
+
+Defined in: [flows/FlowBuilder.ts:236](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L236)
+
+***
+
+### opts {#opts}
+
+```ts
+opts: object;
+```
+
+Defined in: [flows/FlowBuilder.ts:237](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L237)
+
+#### timeoutMs?
+
+```ts
+timeoutMs?: number;
+```
+
+#### persistent?
+
+```ts
+persistent?: boolean;
+```
+
+#### scope?
+
+```ts
+scope?: TriggerScope;
+```

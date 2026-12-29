@@ -1,0 +1,32 @@
+---
+title: "transcriptFromStore()"
+description: "Function exported by @botmesh/core."
+---
+
+```ts
+function transcriptFromStore(
+   source, 
+   chatIds, 
+   options?
+): Promise<Transcript>;
+```
+
+Defined in: [testing/transcripts/format.ts:403](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L403)
+
+Read one or more chats from a store message log and merge them into one transcript.
+
+Pass the **bot** (or `bot.getStore()`): a `Bot` wraps the store it is given in a
+namespaced view, so reading the raw store you passed to `new Bot({ store })`
+finds nothing under the plain chat ids.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `source` | \| [`TranscriptMessageSource`](/api/core/interfaces/TranscriptMessageSource) \| [`TranscriptStoreOwner`](/api/core/interfaces/TranscriptStoreOwner) |
+| `chatIds` | `string` \| `string`[] |
+| `options?` | [`FromMessagesOptions`](/api/core/interfaces/FromMessagesOptions) & `object` |
+
+## Returns
+
+`Promise`\<[`Transcript`](/api/core/interfaces/Transcript)\>

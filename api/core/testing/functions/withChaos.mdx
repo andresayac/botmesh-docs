@@ -1,0 +1,38 @@
+---
+title: "withChaos()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function withChaos<P>(provider, options?): ChaosProvider<P>;
+```
+
+Defined in: [testing/chaos.ts:812](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/chaos.ts#L812)
+
+Wrap `provider` in a [ChaosProvider](/api/core/testing/classes/ChaosProvider).
+
+## Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-p"></a> `P` *extends* [`IProvider`](/api/core/interfaces/IProvider)\<`unknown`\> |
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `provider` | `P` |
+| `options?` | [`ChaosOptions`](/api/core/testing/interfaces/ChaosOptions) |
+
+## Returns
+
+[`ChaosProvider`](/api/core/testing/classes/ChaosProvider)\<`P`\>
+
+## Example
+
+```ts
+const mock = new MockProvider()
+const chaos = withChaos(mock, { seed: 3, duplicates: 1 })
+const bot = new Bot({ provider: chaos })
+mock.incoming('hola') // delivered twice; the Bot's inbound dedupe drops the copy
+```

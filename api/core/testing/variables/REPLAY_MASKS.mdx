@@ -1,0 +1,21 @@
+---
+title: "REPLAY_MASKS"
+description: "Variable exported by @botmesh/core/testing."
+---
+
+```ts
+const REPLAY_MASKS: object;
+```
+
+Defined in: [testing/transcripts/replay.ts:45](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L45)
+
+Ready-made masks for volatile values inside replies.
+
+## Type Declaration
+
+| Name | Type | Description | Defined in |
+| ------ | ------ | ------ | ------ |
+| <a id="property-isodate"></a> `isoDate` | `RegExp` | ISO-8601 dates / date-times. | [testing/transcripts/replay.ts:47](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L47) |
+| <a id="property-time"></a> `time` | `RegExp` | Clock times (`09:30`, `9:30:15`). | [testing/transcripts/replay.ts:49](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L49) |
+| <a id="property-uuid"></a> `uuid` | `RegExp` | UUIDs. | [testing/transcripts/replay.ts:51](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L51) |
+| <a id="property-number"></a> `number` | `RegExp` | Any run of digits. | [testing/transcripts/replay.ts:53](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L53) |

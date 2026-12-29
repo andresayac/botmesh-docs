@@ -1,0 +1,42 @@
+---
+title: "FlowTriggerTarget"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/flowRegistry.ts:31](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/flowRegistry.ts#L31)
+
+Who [Bot.triggerFlow](/api/core/classes/Bot#triggerflow) starts the flow with. Ids are opaque strings.
+
+## Properties
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [core/flowRegistry.ts:32](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/flowRegistry.ts#L32)
+
+***
+
+### userId? {#userid}
+
+```ts
+userId?: string;
+```
+
+Defined in: [core/flowRegistry.ts:34](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/flowRegistry.ts#L34)
+
+Participant id in a group; defaults to `chatId` (a DM).
+
+***
+
+### isGroup? {#isgroup}
+
+```ts
+isGroup?: boolean;
+```
+
+Defined in: [core/flowRegistry.ts:36](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/flowRegistry.ts#L36)
+
+Whether `chatId` is a group (selects per-participant conversation keys). Default `false`.

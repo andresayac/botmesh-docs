@@ -1,0 +1,16 @@
+---
+title: "OutboxState"
+description: "Type alias exported by @botmesh/core/spi."
+---
+
+```ts
+type OutboxState = "pending" | "sending" | "sent" | "failed" | "dead" | "unknown";
+```
+
+Defined in: [durability/types.ts:191](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L191)
+
+Lifecycle of an outbound record:
+`pending` → (begin/claim) `sending` → `sent` (provider id recorded) | `failed` (retry later) |
+`dead` (gave up). A `sending` record whose lease expired is AMBIGUOUS — the process died
+between calling the provider and recording the outcome; it becomes `unknown` (policy
+`'skip'`) or is sent again (`'resend'`).

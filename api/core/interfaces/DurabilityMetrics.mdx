@@ -1,0 +1,164 @@
+---
+title: "DurabilityMetrics"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [durability/engine.ts:49](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L49)
+
+Counters behind `bot.durability.metrics()`.
+
+## Properties
+
+### inboundJournaled {#inboundjournaled}
+
+```ts
+inboundJournaled: number;
+```
+
+Defined in: [durability/engine.ts:51](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L51)
+
+Inbound events written to the inbox.
+
+***
+
+### inboundDuplicates {#inboundduplicates}
+
+```ts
+inboundDuplicates: number;
+```
+
+Defined in: [durability/engine.ts:53](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L53)
+
+Redeliveries the inbox recognised (already done / in flight).
+
+***
+
+### inboundReplayed {#inboundreplayed}
+
+```ts
+inboundReplayed: number;
+```
+
+Defined in: [durability/engine.ts:55](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L55)
+
+Journaled events processed again (restart recovery, background retry).
+
+***
+
+### inboundDead {#inbounddead}
+
+```ts
+inboundDead: number;
+```
+
+Defined in: [durability/engine.ts:57](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L57)
+
+Inbound events dead-lettered after `inbox.maxAttempts`.
+
+***
+
+### outboxJournaled {#outboxjournaled}
+
+```ts
+outboxJournaled: number;
+```
+
+Defined in: [durability/engine.ts:59](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L59)
+
+Sends written to the outbox.
+
+***
+
+### outboxDeduped {#outboxdeduped}
+
+```ts
+outboxDeduped: number;
+```
+
+Defined in: [durability/engine.ts:61](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L61)
+
+Sends answered from the outbox without calling the provider (already sent).
+
+***
+
+### outboxRetried {#outboxretried}
+
+```ts
+outboxRetried: number;
+```
+
+Defined in: [durability/engine.ts:63](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L63)
+
+Provider attempts beyond the first.
+
+***
+
+### outboxDeferred {#outboxdeferred}
+
+```ts
+outboxDeferred: number;
+```
+
+Defined in: [durability/engine.ts:65](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L65)
+
+Sends handed to the background sweeper (`SendDeferredError`).
+
+***
+
+### outboxDead {#outboxdead}
+
+```ts
+outboxDead: number;
+```
+
+Defined in: [durability/engine.ts:67](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L67)
+
+Sends dead-lettered.
+
+***
+
+### outboxAmbiguous {#outboxambiguous}
+
+```ts
+outboxAmbiguous: number;
+```
+
+Defined in: [durability/engine.ts:69](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L69)
+
+Sends whose outcome was unknown after a crash.
+
+***
+
+### outboxBypassed {#outboxbypassed}
+
+```ts
+outboxBypassed: number;
+```
+
+Defined in: [durability/engine.ts:71](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L71)
+
+Sends that bypassed the outbox (unencodable or larger than `maxPayloadBytes`).
+
+***
+
+### staleLeases {#staleleases}
+
+```ts
+staleLeases: number;
+```
+
+Defined in: [durability/engine.ts:73](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L73)
+
+Completions rejected because their lease had been superseded.
+
+***
+
+### outboxDiverged {#outboxdiverged}
+
+```ts
+outboxDiverged: number;
+```
+
+Defined in: [durability/engine.ts:75](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/engine.ts#L75)
+
+Replayed sends whose content differed from the one recorded under the same derived key.

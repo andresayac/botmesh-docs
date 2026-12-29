@@ -1,0 +1,93 @@
+---
+title: "InboundFeed<TRaw>"
+description: "Class exported by @botmesh/core/spi."
+---
+
+Defined in: [core/inboundFeed.ts:57](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/inboundFeed.ts#L57)
+
+The listeners behind a provider's `onEvent`, with error isolation: a listener that throws
+never affects the others nor the transport.
+
+## Example
+
+```ts
+private readonly feed = new InboundFeed<MyRaw>(this.logger)
+onEvent(listener: InboundListener<MyRaw>) { return this.feed.onEvent(listener) }
+
+ingest(body: unknown) {
+  return ingestStatus(parse(body).map((event) => this.feed.emit(event))) // 200, or 503 when refused
+}
+```
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-traw"></a> `TRaw` | `unknown` |
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new InboundFeed<TRaw>(logger): InboundFeed<TRaw>;
+```
+
+Defined in: [core/inboundFeed.ts:60](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/inboundFeed.ts#L60)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `logger` | [`InboundFeedLogger`](/api/core/spi/interfaces/InboundFeedLogger) |
+
+#### Returns
+
+`InboundFeed`\<`TRaw`\>
+
+## Methods
+
+### onEvent() {#onevent}
+
+```ts
+onEvent(listener): () => void;
+```
+
+Defined in: [core/inboundFeed.ts:63](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/inboundFeed.ts#L63)
+
+Subscribe; returns the unsubscriber.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `listener` | [`InboundListener`](/api/core/type-aliases/InboundListener)\<`TRaw`\> |
+
+#### Returns
+
+() => `void`
+
+***
+
+### emit() {#emit}
+
+```ts
+emit(event): Promise<void> | undefined;
+```
+
+Defined in: [core/inboundFeed.ts:74](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/inboundFeed.ts#L74)
+
+Hand `event` to every listener. `undefined` when none returned a promise (nothing to wait
+for); otherwise a promise that resolves when all accepted it and rejects with
+[InboundNotAcceptedError](/api/core/spi/classes/InboundNotAcceptedError) when one refused. Any other listener error is logged and
+does not count as a refusal. The promise may be ignored safely.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `event` | [`InboundEvent`](/api/core/type-aliases/InboundEvent)\<`TRaw`\> |
+
+#### Returns
+
+`Promise`\<`void`\> \| `undefined`

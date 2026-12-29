@@ -1,0 +1,30 @@
+---
+title: "ClaimedSend"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [durability/types.ts:265](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L265)
+
+A record returned by [OutboxJournal.claimDue](/api/core/spi/interfaces/OutboxJournal#claimdue).
+
+## Properties
+
+### record {#record}
+
+```ts
+record: OutboxRecord;
+```
+
+Defined in: [durability/types.ts:266](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L266)
+
+***
+
+### ambiguous {#ambiguous}
+
+```ts
+ambiguous: boolean;
+```
+
+Defined in: [durability/types.ts:268](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L268)
+
+The record was `sending` under an expired lease: the outcome of its last attempt is unknown.

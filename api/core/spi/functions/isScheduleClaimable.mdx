@@ -1,0 +1,23 @@
+---
+title: "isScheduleClaimable()"
+description: "Function exported by @botmesh/core/spi."
+---
+
+```ts
+function isScheduleClaimable(row, now): boolean;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:242](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L242)
+
+The claim condition of the contract, shared by the JS-side backends.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `row` | [`ScheduleRecord`](/api/core/spi/interfaces/ScheduleRecord) |
+| `now` | `number` |
+
+## Returns
+
+`boolean`

@@ -1,0 +1,229 @@
+---
+title: "MemoryScheduleStore"
+description: "Class exported by @botmesh/core/spi."
+---
+
+Defined in: [scheduler/ScheduleStore.ts:172](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L172)
+
+Reference, in-process [ScheduleStore](/api/core/interfaces/ScheduleStore). Nothing survives the process.
+
+## Implements
+
+- [`ScheduleStore`](/api/core/interfaces/ScheduleStore)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new MemoryScheduleStore(): MemoryScheduleStore;
+```
+
+#### Returns
+
+`MemoryScheduleStore`
+
+## Methods
+
+### get() {#get}
+
+```ts
+get(id): Promise<ScheduleRecord | null>;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:177](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L177)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+
+#### Returns
+
+`Promise`\<[`ScheduleRecord`](/api/core/spi/interfaces/ScheduleRecord) \| `null`\>
+
+#### Implementation of
+
+[`ScheduleStore`](/api/core/interfaces/ScheduleStore).[`get`](/api/core/interfaces/ScheduleStore#get)
+
+***
+
+### register() {#register}
+
+```ts
+register(rec, now): Promise<ScheduleRecord>;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:182](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L182)
+
+Insert the task if absent. If it exists with the same `kind` and `spec`, keep it
+untouched (that is how a restart keeps its `nextRunAt`); if either differs, overwrite
+`kind`, `spec` and `nextRunAt` with the given ones (the fencing token is kept). Returns
+the stored record.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `rec` | `Pick`\<[`ScheduleRecord`](/api/core/spi/interfaces/ScheduleRecord), `"id"` \| `"kind"` \| `"spec"` \| `"nextRunAt"`\> |
+| `now` | `number` |
+
+#### Returns
+
+`Promise`\<[`ScheduleRecord`](/api/core/spi/interfaces/ScheduleRecord)\>
+
+#### Implementation of
+
+[`ScheduleStore`](/api/core/interfaces/ScheduleStore).[`register`](/api/core/interfaces/ScheduleStore#register)
+
+***
+
+### claimDue() {#claimdue}
+
+```ts
+claimDue(
+   id, 
+   owner, 
+   now, 
+   leaseMs
+): Promise<ClaimResult | null>;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:199](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L199)
+
+Atomic claim: succeeds only when `nextRunAt !== null && nextRunAt <= now` and the
+record has no live lease (`leaseUntil` absent or `<= now`). Then it sets
+`leaseOwner = owner`, `leaseUntil = now + leaseMs` and increments `fencingToken`.
+Returns `null` otherwise (not due, leased elsewhere, or unknown id).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+| `owner` | `string` |
+| `now` | `number` |
+| `leaseMs` | `number` |
+
+#### Returns
+
+`Promise`\<[`ClaimResult`](/api/core/spi/interfaces/ClaimResult) \| `null`\>
+
+#### Implementation of
+
+[`ScheduleStore`](/api/core/interfaces/ScheduleStore).[`claimDue`](/api/core/interfaces/ScheduleStore#claimdue)
+
+***
+
+### renew() {#renew}
+
+```ts
+renew(
+   id, 
+   fencingToken, 
+   leaseUntil
+): Promise<boolean>;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:209](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L209)
+
+Set `leaseUntil` only if `fencingToken` still matches; `false` means the lease was lost.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+| `fencingToken` | `number` |
+| `leaseUntil` | `number` |
+
+#### Returns
+
+`Promise`\<`boolean`\>
+
+#### Implementation of
+
+[`ScheduleStore`](/api/core/interfaces/ScheduleStore).[`renew`](/api/core/interfaces/ScheduleStore#renew)
+
+***
+
+### complete() {#complete}
+
+```ts
+complete(
+   id, 
+   fencingToken, 
+   patch, 
+   now
+): Promise<boolean>;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:216](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L216)
+
+Commit an occurrence only if `fencingToken` still matches: write the patch, clear the
+lease and set `updatedAt = now`. `false` when stale (claimed again since) or deleted.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+| `fencingToken` | `number` |
+| `patch` | [`CompletePatch`](/api/core/spi/interfaces/CompletePatch) |
+| `now` | `number` |
+
+#### Returns
+
+`Promise`\<`boolean`\>
+
+#### Implementation of
+
+[`ScheduleStore`](/api/core/interfaces/ScheduleStore).[`complete`](/api/core/interfaces/ScheduleStore#complete)
+
+***
+
+### delete() {#delete}
+
+```ts
+delete(id): Promise<void>;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:225](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L225)
+
+Remove the record. The id's fencing token is kept as a high-water mark: a later
+`register()` of the same id starts from it, so tokens never go backwards per id.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`ScheduleStore`](/api/core/interfaces/ScheduleStore).[`delete`](/api/core/interfaces/ScheduleStore#delete)
+
+***
+
+### list() {#list}
+
+```ts
+list(): Promise<ScheduleRecord[]>;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:232](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L232)
+
+Every stored record (orphans included), in no particular order.
+
+#### Returns
+
+`Promise`\<[`ScheduleRecord`](/api/core/spi/interfaces/ScheduleRecord)[]\>
+
+#### Implementation of
+
+[`ScheduleStore`](/api/core/interfaces/ScheduleStore).[`list`](/api/core/interfaces/ScheduleStore#list)

@@ -1,0 +1,48 @@
+---
+title: "StopOnSignalsOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [ops/signals.ts:14](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/signals.ts#L14)
+
+Options of [stopOnSignals](/api/core/functions/stopOnSignals).
+
+## Properties
+
+### timeout? {#timeout}
+
+```ts
+timeout?: string | number;
+```
+
+Defined in: [ops/signals.ts:16](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/signals.ts#L16)
+
+How long `bot.stop({ drain: true })` waits for the work in progress. Default `'15s'`.
+
+***
+
+### signals? {#signals}
+
+```ts
+signals?: Signals[];
+```
+
+Defined in: [ops/signals.ts:18](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/signals.ts#L18)
+
+Signals to react to. Default `['SIGINT', 'SIGTERM']`.
+
+***
+
+### cleanup? {#cleanup}
+
+```ts
+cleanup?: () => void | Promise<void>;
+```
+
+Defined in: [ops/signals.ts:20](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/signals.ts#L20)
+
+Runs once the bot stopped and before the process exits: close an HTTP server, a database pool…
+
+#### Returns
+
+`void` \| `Promise`\<`void`\>

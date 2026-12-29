@@ -1,0 +1,88 @@
+---
+title: "TelemetryConfig"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [telemetry/types.ts:136](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L136)
+
+`BotConfig.telemetry` (opt-in): where spans go and what they may contain.
+
+## Properties
+
+### tracer {#tracer}
+
+```ts
+tracer: BotTracer;
+```
+
+Defined in: [telemetry/types.ts:137](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L137)
+
+***
+
+### ids? {#ids}
+
+```ts
+ids?: "hash" | "raw" | "omit";
+```
+
+Defined in: [telemetry/types.ts:144](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L144)
+
+How chat, sender and message ids appear on spans:
+- `'hash'` (default): HMAC-SHA256 with [idKey](#idkey), base64url, 16 chars;
+- `'raw'`: the opaque id as the provider gave it (personal data on most channels);
+- `'omit'`: not recorded.
+
+***
+
+### idKey? {#idkey}
+
+```ts
+idKey?: string | Uint8Array<ArrayBufferLike>;
+```
+
+Defined in: [telemetry/types.ts:149](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L149)
+
+HMAC key of `ids: 'hash'`. Default: 32 random bytes per process, so hashes do not
+correlate across replicas or restarts — set it from a secret for that.
+
+***
+
+### errorMessages? {#errormessages}
+
+```ts
+errorMessages?: boolean;
+```
+
+Defined in: [telemetry/types.ts:151](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L151)
+
+Record `Error.message` on spans (it may contain user text). Default `false`: error name and code only.
+
+***
+
+### spans? {#spans}
+
+```ts
+spans?: object;
+```
+
+Defined in: [telemetry/types.ts:153](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L153)
+
+Granularity toggles. Defaults: `persist` true, `pace` true, `streamUpdates` false (stream edits are span events).
+
+#### persist?
+
+```ts
+persist?: boolean;
+```
+
+#### pace?
+
+```ts
+pace?: boolean;
+```
+
+#### streamUpdates?
+
+```ts
+streamUpdates?: boolean;
+```

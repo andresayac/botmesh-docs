@@ -1,0 +1,195 @@
+---
+title: "ReplayOptions"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/transcripts/replay.ts:61](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L61)
+
+Options for [replayTranscript](/api/core/testing/functions/replayTranscript).
+
+## Properties
+
+### settleMs? {#settlems}
+
+```ts
+settleMs?: number;
+```
+
+Defined in: [testing/transcripts/replay.ts:63](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L63)
+
+Quiet period that ends a step once the expected replies arrived (default 30 ms).
+
+***
+
+### stepTimeoutMs? {#steptimeoutms}
+
+```ts
+stepTimeoutMs?: number;
+```
+
+Defined in: [testing/transcripts/replay.ts:65](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L65)
+
+Max time to wait for a step's replies (default 2000 ms).
+
+***
+
+### order? {#order}
+
+```ts
+order?: "strict" | "per-chat";
+```
+
+Defined in: [testing/transcripts/replay.ts:70](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L70)
+
+Reply ordering: `'per-chat'` (default) compares each chat's replies in order
+but tolerates interleaving between chats; `'strict'` compares the global order.
+
+***
+
+### timestamps? {#timestamps}
+
+```ts
+timestamps?: 
+  | {
+  toleranceMs: number;
+}
+  | "ignore";
+```
+
+Defined in: [testing/transcripts/replay.ts:76](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L76)
+
+Timestamp tolerance. `'ignore'` (default) skips timing. `{ toleranceMs }`
+flags a reply whose delay after its triggering inbound turn differs from the
+recorded delay by more than `toleranceMs`.
+
+***
+
+### compareIds? {#compareids}
+
+```ts
+compareIds?: boolean;
+```
+
+Defined in: [testing/transcripts/replay.ts:78](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L78)
+
+Compare message ids of outbound turns (default `false`: ids are volatile).
+
+***
+
+### compareContent? {#comparecontent}
+
+```ts
+compareContent?: boolean;
+```
+
+Defined in: [testing/transcripts/replay.ts:83](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L83)
+
+Compare the full `content` when the expected turn has one (default `true`).
+`false` compares only `kind` + `text`.
+
+***
+
+### ignoreContentFields? {#ignorecontentfields}
+
+```ts
+ignoreContentFields?: string[];
+```
+
+Defined in: [testing/transcripts/replay.ts:85](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L85)
+
+Dot paths inside `content` to ignore (e.g. `'media'`, `'target.id'`).
+
+***
+
+### redact? {#redact}
+
+```ts
+redact?: object;
+```
+
+Defined in: [testing/transcripts/replay.ts:92](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L92)
+
+Category-level redaction for goldens made with `redactTranscript(..., { outboundPatterns: true })`.
+On both sides, matches of the enabled patterns and placeholders/surrogates of those
+categories (`<phone:2>`, `+10000000001`) all become `<category:*>` before comparing,
+so bot-printed values that were redacted still match the real ones.
+
+#### emails?
+
+```ts
+emails?: boolean;
+```
+
+#### phones?
+
+```ts
+phones?: boolean;
+```
+
+#### rules?
+
+```ts
+rules?: RedactionRule[];
+```
+
+***
+
+### masks? {#masks}
+
+```ts
+masks?: ReplayMask[];
+```
+
+Defined in: [testing/transcripts/replay.ts:94](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L94)
+
+Masks applied to every string on both sides before comparing.
+
+***
+
+### normalizeWhitespace? {#normalizewhitespace}
+
+```ts
+normalizeWhitespace?: boolean;
+```
+
+Defined in: [testing/transcripts/replay.ts:96](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L96)
+
+Collapse runs of whitespace and trim (default `true`).
+
+***
+
+### normalizeText? {#normalizetext}
+
+```ts
+normalizeText?: (text) => string;
+```
+
+Defined in: [testing/transcripts/replay.ts:98](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L98)
+
+Custom text normalizer, applied after masks.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `text` | `string` |
+
+#### Returns
+
+`string`
+
+***
+
+### now? {#now}
+
+```ts
+now?: () => number;
+```
+
+Defined in: [testing/transcripts/replay.ts:100](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/replay.ts#L100)
+
+Clock for actual `t` offsets (default `Date.now`).
+
+#### Returns
+
+`number`

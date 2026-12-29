@@ -1,0 +1,51 @@
+---
+title: "RecordTranscriptOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [testing/transcripts/record.ts:41](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/record.ts#L41)
+
+Options for [recordTranscript](/api/core/functions/recordTranscript).
+
+## Properties
+
+### now? {#now}
+
+```ts
+now?: () => number;
+```
+
+Defined in: [testing/transcripts/record.ts:43](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/record.ts#L43)
+
+Clock used for `t` offsets (default `Date.now`).
+
+#### Returns
+
+`number`
+
+***
+
+### includeFromMe? {#includefromme}
+
+```ts
+includeFromMe?: boolean;
+```
+
+Defined in: [testing/transcripts/record.ts:45](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/record.ts#L45)
+
+Also record messages flagged `fromMe` (echoes of the bot's own sends). Default `false`.
+
+***
+
+### maxTurns? {#maxturns}
+
+```ts
+maxTurns?: number;
+```
+
+Defined in: [testing/transcripts/record.ts:52](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/record.ts#L52)
+
+Keep at most this many turns; older ones are dropped first (default
+[DEFAULT\_MAX\_TURNS](/api/core/variables/DEFAULT_MAX_TURNS)). The buffer holds message bodies, display names and
+ids in RAM, unredacted, so keep it bounded on a long-running bot and
+`clear()` it once a transcript has been taken. `Infinity` disables the cap.

@@ -1,0 +1,29 @@
+---
+title: "MockJournalEntry"
+description: "Type alias exported by @botmesh/core/testing."
+---
+
+```ts
+type MockJournalEntry = 
+  | {
+  dir: "in";
+  seq: number;
+  at: number;
+  event: Extract<InboundEvent, {
+     kind: "message" | "interaction";
+  }>;
+}
+  | {
+  dir: "out";
+  seq: number;
+  at: number;
+  chatId: ChatId;
+  content: OutboundContent;
+  options?: SendOptions;
+  ref: MessageRef;
+};
+```
+
+Defined in: [testing/MockProvider.ts:130](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L130)
+
+One entry of [MockProvider.journal](/api/core/testing/classes/MockProvider#journal): what the "user" did or what the bot sent, in order.

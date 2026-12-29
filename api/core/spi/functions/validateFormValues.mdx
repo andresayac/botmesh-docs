@@ -1,0 +1,31 @@
+---
+title: "validateFormValues()"
+description: "Function exported by @botmesh/core/spi."
+---
+
+```ts
+function validateFormValues(
+   def, 
+   raw, 
+   t?
+): FormValidation;
+```
+
+Defined in: [forms/validate.ts:376](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/validate.ts#L376)
+
+Validate and normalize a whole submission (e.g. a native form reply): unknown
+keys are dropped, missing optional fields are omitted, values are coerced to
+the [FormValues](/api/core/type-aliases/FormValues) types. `t` localizes the error messages (default: built-in
+Spanish `core.form.*`; the form runtime passes `c.t`).
+
+## Parameters
+
+| Parameter | Type | Default value |
+| ------ | ------ | ------ |
+| `def` | [`FormDefinition`](/api/core/interfaces/FormDefinition) | `undefined` |
+| `raw` | `Record`\<`string`, `unknown`\> | `undefined` |
+| `t?` | [`Translate`](/api/core/type-aliases/Translate) | `defaultT` |
+
+## Returns
+
+[`FormValidation`](/api/core/spi/type-aliases/FormValidation)

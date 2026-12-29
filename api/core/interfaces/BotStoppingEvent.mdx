@@ -1,0 +1,32 @@
+---
+title: "BotStoppingEvent"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/Bot.ts:193](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L193)
+
+Payload of the `'stopping'` event.
+
+## Properties
+
+### drain {#drain}
+
+```ts
+drain: boolean;
+```
+
+Defined in: [core/Bot.ts:195](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L195)
+
+The bot is waiting for the work in progress (`stop({ drain: true })`).
+
+***
+
+### signal {#signal}
+
+```ts
+signal: AbortSignal;
+```
+
+Defined in: [core/Bot.ts:197](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L197)
+
+Aborts when the drain ends (finished or timed out); without a drain, right after this event.

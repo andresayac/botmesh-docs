@@ -1,0 +1,174 @@
+---
+title: "MockIncomingOptions"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/MockProvider.ts:99](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L99)
+
+Options of [MockProvider.incoming](/api/core/testing/classes/MockProvider#incoming) / [MockProvider.interaction](/api/core/testing/classes/MockProvider#interaction).
+
+## Properties
+
+### from? {#from}
+
+```ts
+from?: string;
+```
+
+Defined in: [testing/MockProvider.ts:100](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L100)
+
+***
+
+### sender? {#sender}
+
+```ts
+sender?: string;
+```
+
+Defined in: [testing/MockProvider.ts:101](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L101)
+
+***
+
+### isGroup? {#isgroup}
+
+```ts
+isGroup?: boolean;
+```
+
+Defined in: [testing/MockProvider.ts:102](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L102)
+
+***
+
+### type? {#type}
+
+```ts
+type?: MessageType;
+```
+
+Defined in: [testing/MockProvider.ts:103](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L103)
+
+***
+
+### id? {#id}
+
+```ts
+id?: string;
+```
+
+Defined in: [testing/MockProvider.ts:104](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L104)
+
+***
+
+### pushName? {#pushname}
+
+```ts
+pushName?: string;
+```
+
+Defined in: [testing/MockProvider.ts:105](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L105)
+
+***
+
+### mentions? {#mentions}
+
+```ts
+mentions?: string[];
+```
+
+Defined in: [testing/MockProvider.ts:106](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L106)
+
+***
+
+### language? {#language}
+
+```ts
+language?: string;
+```
+
+Defined in: [testing/MockProvider.ts:108](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L108)
+
+Provider-reported sender language (`SenderInfo.language`).
+
+***
+
+### platformData? {#platformdata}
+
+```ts
+platformData?: Record<string, unknown>;
+```
+
+Defined in: [testing/MockProvider.ts:110](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L110)
+
+Transport extras on `SenderInfo.platformData` (e.g. `{ languageCode: 'en' }`).
+
+***
+
+### location? {#location}
+
+```ts
+location?: InboundLocation;
+```
+
+Defined in: [testing/MockProvider.ts:112](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L112)
+
+Shared location (`InboundMessage.location`); implies `type: 'location'` unless `type` is given.
+
+***
+
+### contacts? {#contacts}
+
+```ts
+contacts?: InboundContact[];
+```
+
+Defined in: [testing/MockProvider.ts:114](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L114)
+
+Shared contact cards (`InboundMessage.contacts`); implies `type: 'contact'` unless `type` is given.
+
+***
+
+### threadId? {#threadid}
+
+```ts
+threadId?: string;
+```
+
+Defined in: [testing/MockProvider.ts:116](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L116)
+
+Topic or thread of the chat (`ChatInfo.threadId`).
+
+***
+
+### media? {#media}
+
+```ts
+media?: Partial<Omit<MediaRef, "kind">>;
+```
+
+Defined in: [testing/MockProvider.ts:118](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L118)
+
+Override fields of the auto-built `MediaRef` of a media `type` (`token`, `mimetype`, `filename`, `size`).
+
+***
+
+### kind? {#kind}
+
+```ts
+kind?: "list" | "button" | "command" | "modal" | "autocomplete";
+```
+
+Defined in: [testing/MockProvider.ts:120](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L120)
+
+Interaction kind for [MockProvider.interaction](/api/core/testing/classes/MockProvider#interaction) (default `'button'`; `'list'` for list rows).
+
+***
+
+### respondBy? {#respondby}
+
+```ts
+respondBy?: number;
+```
+
+Defined in: [testing/MockProvider.ts:122](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L122)
+
+Ack deadline of [MockProvider.interaction](/api/core/testing/classes/MockProvider#interaction) (`InboundInteraction.respondBy`, epoch ms). Default: unset.

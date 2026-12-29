@@ -1,0 +1,18 @@
+---
+title: "FlowStateOf<F>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type FlowStateOf<F> = F extends FlowBuilder<infer S> ? S : never;
+```
+
+Defined in: [flows/FlowBuilder.ts:70](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L70)
+
+State type captured by a builder: `FlowStateOf<typeof registro>`.
+
+## Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-f"></a> `F` |

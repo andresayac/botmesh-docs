@@ -1,0 +1,44 @@
+---
+title: "IdentityContractOptions"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/identityContract.ts:83](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L83)
+
+Tuning for [checkIdentityContract](/api/core/testing/functions/checkIdentityContract).
+
+## Properties
+
+### requireRefChatId? {#requirerefchatid}
+
+```ts
+requireRefChatId?: boolean;
+```
+
+Defined in: [testing/identityContract.ts:85](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L85)
+
+Require `ref.chatId === chatId`. Default `true`.
+
+***
+
+### rejectSuspiciousIds? {#rejectsuspiciousids}
+
+```ts
+rejectSuspiciousIds?: boolean;
+```
+
+Defined in: [testing/identityContract.ts:87](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L87)
+
+Flag ids that look like stringified `undefined`/`null`/`NaN`/objects. Default `true`.
+
+***
+
+### distinctHumans? {#distincthumans}
+
+```ts
+distinctHumans?: boolean;
+```
+
+Defined in: [testing/identityContract.ts:89](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L89)
+
+Flag two different humans sharing one `senderId`. Default `true`.

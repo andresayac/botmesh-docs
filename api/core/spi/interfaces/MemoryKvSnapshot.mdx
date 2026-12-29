@@ -1,0 +1,40 @@
+---
+title: "MemoryKvSnapshot"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [durability/kv.ts:89](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/kv.ts#L89)
+
+Serializable state of a [MemoryKv](/api/core/spi/classes/MemoryKv) (the file backend's snapshot).
+
+## Properties
+
+### version {#version}
+
+```ts
+version: 1;
+```
+
+Defined in: [durability/kv.ts:90](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/kv.ts#L90)
+
+***
+
+### tables {#tables}
+
+```ts
+tables: Record<string, [id: string, value: string, version: number, due: number | null, done: number | null][]>;
+```
+
+Defined in: [durability/kv.ts:91](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/kv.ts#L91)
+
+***
+
+### logSeq? {#logseq}
+
+```ts
+logSeq?: number;
+```
+
+Defined in: [durability/kv.ts:93](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/kv.ts#L93)
+
+Sequence of the append-only log this snapshot already contains (absent on whole-file snapshots).

@@ -1,0 +1,26 @@
+---
+title: "assertPresenceWhileDisconnected()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function assertPresenceWhileDisconnected(provider, probe): Promise<void>;
+```
+
+Defined in: [testing/capabilityContract.ts:164](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/capabilityContract.ts#L164)
+
+Throw a [CapabilityContractError](/api/core/testing/classes/CapabilityContractError) unless the (not connected) provider follows the
+presence-while-disconnected rule (see [checkPresenceWhileDisconnected](/api/core/testing/functions/checkPresenceWhileDisconnected)).
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `provider` | `Partial`\<[`IProvider`](/api/core/interfaces/IProvider)\> |
+| `probe` | [`PresenceProbe`](/api/core/testing/interfaces/PresenceProbe) |
+
+## Returns
+
+`Promise`\<`void`\>
+
+## Throws

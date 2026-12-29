@@ -1,0 +1,162 @@
+---
+title: "BotSpan"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [telemetry/types.ts:85](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L85)
+
+One span, as the core drives it.
+
+## Methods
+
+### setAttribute() {#setattribute}
+
+```ts
+setAttribute(key, value): this;
+```
+
+Defined in: [telemetry/types.ts:86](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L86)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `value` | \| [`TraceAttributeValue`](/api/core/type-aliases/TraceAttributeValue) \| `undefined` |
+
+#### Returns
+
+`this`
+
+***
+
+### setAttributes() {#setattributes}
+
+```ts
+setAttributes(attrs): this;
+```
+
+Defined in: [telemetry/types.ts:87](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L87)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `attrs` | [`TraceAttributes`](/api/core/type-aliases/TraceAttributes) |
+
+#### Returns
+
+`this`
+
+***
+
+### addEvent() {#addevent}
+
+```ts
+addEvent(name, attrs?): this;
+```
+
+Defined in: [telemetry/types.ts:88](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L88)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+| `attrs?` | [`TraceAttributes`](/api/core/type-aliases/TraceAttributes) |
+
+#### Returns
+
+`this`
+
+***
+
+### recordException() {#recordexception}
+
+```ts
+recordException(error): this;
+```
+
+Defined in: [telemetry/types.ts:90](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L90)
+
+The core passes a sanitized error (see [SpanException](/api/core/interfaces/SpanException)).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `error` | [`SpanException`](/api/core/interfaces/SpanException) |
+
+#### Returns
+
+`this`
+
+***
+
+### setStatus() {#setstatus}
+
+```ts
+setStatus(status): this;
+```
+
+Defined in: [telemetry/types.ts:91](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L91)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `status` | [`SpanStatus`](/api/core/interfaces/SpanStatus) |
+
+#### Returns
+
+`this`
+
+***
+
+### end() {#end}
+
+```ts
+end(endTimeMs?): void;
+```
+
+Defined in: [telemetry/types.ts:92](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L92)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `endTimeMs?` | `number` |
+
+#### Returns
+
+`void`
+
+***
+
+### isRecording() {#isrecording}
+
+```ts
+isRecording(): boolean;
+```
+
+Defined in: [telemetry/types.ts:94](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L94)
+
+`false` when sampled out: the core then skips computing optional attributes (id hashing).
+
+#### Returns
+
+`boolean`
+
+***
+
+### spanContext() {#spancontext}
+
+```ts
+spanContext(): SpanContextRef | undefined;
+```
+
+Defined in: [telemetry/types.ts:95](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L95)
+
+#### Returns
+
+[`SpanContextRef`](/api/core/interfaces/SpanContextRef) \| `undefined`

@@ -1,0 +1,219 @@
+---
+title: "MemoryKv"
+description: "Class exported by @botmesh/core/spi."
+---
+
+Defined in: [durability/kv.ts:101](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/kv.ts#L101)
+
+In-process [DurableKv](/api/core/interfaces/DurableKv): the reference implementation.
+
+## Implements
+
+- [`DurableKv`](/api/core/interfaces/DurableKv)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new MemoryKv(): MemoryKv;
+```
+
+#### Returns
+
+`MemoryKv`
+
+## Methods
+
+### get() {#get}
+
+```ts
+get(table, id): Promise<DurableKvEntry | undefined>;
+```
+
+Defined in: [durability/kv.ts:110](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/kv.ts#L110)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `table` | `string` |
+| `id` | `string` |
+
+#### Returns
+
+`Promise`\<[`DurableKvEntry`](/api/core/spi/interfaces/DurableKvEntry) \| `undefined`\>
+
+#### Implementation of
+
+[`DurableKv`](/api/core/interfaces/DurableKv).[`get`](/api/core/interfaces/DurableKv#get)
+
+***
+
+### insert() {#insert}
+
+```ts
+insert(
+   table, 
+   id, 
+   value, 
+   index
+): Promise<string | undefined>;
+```
+
+Defined in: [durability/kv.ts:115](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/kv.ts#L115)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `table` | `string` |
+| `id` | `string` |
+| `value` | `string` |
+| `index` | [`DurableKvIndex`](/api/core/spi/interfaces/DurableKvIndex) |
+
+#### Returns
+
+`Promise`\<`string` \| `undefined`\>
+
+#### Implementation of
+
+[`DurableKv`](/api/core/interfaces/DurableKv).[`insert`](/api/core/interfaces/DurableKv#insert)
+
+***
+
+### replace() {#replace}
+
+```ts
+replace(
+   table, 
+   id, 
+   version, 
+   value, 
+   index
+): Promise<string | undefined>;
+```
+
+Defined in: [durability/kv.ts:123](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/kv.ts#L123)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `table` | `string` |
+| `id` | `string` |
+| `version` | `string` |
+| `value` | `string` |
+| `index` | [`DurableKvIndex`](/api/core/spi/interfaces/DurableKvIndex) |
+
+#### Returns
+
+`Promise`\<`string` \| `undefined`\>
+
+#### Implementation of
+
+[`DurableKv`](/api/core/interfaces/DurableKv).[`replace`](/api/core/interfaces/DurableKv#replace)
+
+***
+
+### remove() {#remove}
+
+```ts
+remove(
+   table, 
+   id, 
+   version
+): Promise<boolean>;
+```
+
+Defined in: [durability/kv.ts:133](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/kv.ts#L133)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `table` | `string` |
+| `id` | `string` |
+| `version` | `string` |
+
+#### Returns
+
+`Promise`\<`boolean`\>
+
+#### Implementation of
+
+[`DurableKv`](/api/core/interfaces/DurableKv).[`remove`](/api/core/interfaces/DurableKv#remove)
+
+***
+
+### range() {#range}
+
+```ts
+range(
+   table, 
+   index, 
+   max, 
+   limit
+): Promise<string[]>;
+```
+
+Defined in: [durability/kv.ts:142](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/kv.ts#L142)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `table` | `string` |
+| `index` | keyof [`DurableKvIndex`](/api/core/spi/interfaces/DurableKvIndex) |
+| `max` | `number` |
+| `limit` | `number` |
+
+#### Returns
+
+`Promise`\<`string`[]\>
+
+#### Implementation of
+
+[`DurableKv`](/api/core/interfaces/DurableKv).[`range`](/api/core/interfaces/DurableKv#range)
+
+***
+
+### snapshot() {#snapshot}
+
+```ts
+snapshot(): MemoryKvSnapshot;
+```
+
+Defined in: [durability/kv.ts:153](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/kv.ts#L153)
+
+Copy of the whole state.
+
+#### Returns
+
+[`MemoryKvSnapshot`](/api/core/spi/interfaces/MemoryKvSnapshot)
+
+***
+
+### restore() {#restore}
+
+```ts
+restore(snapshot): void;
+```
+
+Defined in: [durability/kv.ts:162](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/kv.ts#L162)
+
+Replace the whole state with `snapshot`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `snapshot` | [`MemoryKvSnapshot`](/api/core/spi/interfaces/MemoryKvSnapshot) |
+
+#### Returns
+
+`void`
+
+#### Throws
+
+on an invalid snapshot.

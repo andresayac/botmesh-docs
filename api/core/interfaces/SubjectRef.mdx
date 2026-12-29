@@ -1,0 +1,45 @@
+---
+title: "SubjectRef"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:874](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L874)
+
+The person of a `bot.exportSubject()` / `bot.deleteSubject()` request, as plugins and the
+provider receive it.
+
+## Properties
+
+### userId {#userid}
+
+```ts
+userId: string;
+```
+
+Defined in: [core/provider.ts:876](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L876)
+
+The id the request was made with.
+
+***
+
+### ids {#ids}
+
+```ts
+ids: string[];
+```
+
+Defined in: [core/provider.ts:878](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L878)
+
+Every id of the person: `userId`, the aliases given and the ones the channel knows.
+
+***
+
+### chatIds {#chatids}
+
+```ts
+chatIds: string[];
+```
+
+Defined in: [core/provider.ts:880](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L880)
+
+The direct chats that are only theirs. A group they wrote in is not listed.

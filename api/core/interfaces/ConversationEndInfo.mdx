@@ -1,0 +1,102 @@
+---
+title: "ConversationEndInfo"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [conversations/ConversationRuntime.ts:264](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L264)
+
+Describes a conversation instance when it ends: its outcome, duration and `goto` target.
+
+## Extends
+
+- [`ConversationStartInfo`](/api/core/interfaces/ConversationStartInfo)
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:253](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L253)
+
+Unique per conversation instance: pairs a start with its end (several can share `key`/`name`).
+
+#### Inherited from
+
+[`ConversationStartInfo`](/api/core/interfaces/ConversationStartInfo).[`id`](/api/core/interfaces/ConversationStartInfo#id)
+
+***
+
+### name {#name}
+
+```ts
+name: string;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:254](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L254)
+
+#### Inherited from
+
+[`ConversationStartInfo`](/api/core/interfaces/ConversationStartInfo).[`name`](/api/core/interfaces/ConversationStartInfo#name)
+
+***
+
+### key {#key}
+
+```ts
+key: string;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:255](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L255)
+
+#### Inherited from
+
+[`ConversationStartInfo`](/api/core/interfaces/ConversationStartInfo).[`key`](/api/core/interfaces/ConversationStartInfo#key)
+
+***
+
+### ctx {#ctx}
+
+```ts
+ctx: RuntimeMessage;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:256](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L256)
+
+#### Inherited from
+
+[`ConversationStartInfo`](/api/core/interfaces/ConversationStartInfo).[`ctx`](/api/core/interfaces/ConversationStartInfo#ctx)
+
+***
+
+### outcome {#outcome}
+
+```ts
+outcome: ConversationOutcome;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:265](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L265)
+
+***
+
+### durationMs {#durationms}
+
+```ts
+durationMs: number;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:266](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L266)
+
+***
+
+### goto? {#goto}
+
+```ts
+goto?: string;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:268](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L268)
+
+Target of the `c.goto()` that ended it, when it ended that way.

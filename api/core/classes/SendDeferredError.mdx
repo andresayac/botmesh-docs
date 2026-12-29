@@ -1,0 +1,64 @@
+---
+title: "SendDeferredError"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [durability/errors.ts:40](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/errors.ts#L40)
+
+A durable send could not go out within `durability.outbox.inlineMaxMs`. It is NOT lost:
+the outbox keeps it and the background sweeper keeps retrying it (see `key`). Callers
+that must know the final outcome enqueue with `bot.enqueue()` and watch
+`bot.durability.outbox.get(key)` / the `'durability:dead'` event instead.
+
+## Extends
+
+- [`ProviderError`](/api/core/classes/ProviderError)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new SendDeferredError(key, lastError?): SendDeferredError;
+```
+
+Defined in: [durability/errors.ts:41](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/errors.ts#L41)
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `key` | `string` | The outbox key of the deferred send. |
+| `lastError?` | `unknown` | The error of the last attempt. |
+
+#### Returns
+
+`SendDeferredError`
+
+#### Overrides
+
+[`ProviderError`](/api/core/classes/ProviderError).[`constructor`](/api/core/classes/ProviderError#constructor)
+
+## Properties
+
+### key {#key}
+
+```ts
+readonly key: string;
+```
+
+Defined in: [durability/errors.ts:43](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/errors.ts#L43)
+
+The outbox key of the deferred send.
+
+***
+
+### lastError? {#lasterror}
+
+```ts
+readonly lastError?: unknown;
+```
+
+Defined in: [durability/errors.ts:45](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/errors.ts#L45)
+
+The error of the last attempt.

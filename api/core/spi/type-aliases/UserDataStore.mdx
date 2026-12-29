@@ -1,0 +1,12 @@
+---
+title: "UserDataStore"
+description: "Type alias exported by @botmesh/core/spi."
+---
+
+```ts
+type UserDataStore = IStore & Required<Pick<IStore, "getUserData" | "setUserData" | "deleteUserData" | "listUserData">>;
+```
+
+Defined in: [user/UserDataService.ts:36](https://github.com/andresayac/botmesh/blob/main/packages/core/src/user/UserDataService.ts#L36)
+
+An IStore whose user-data methods are all present.

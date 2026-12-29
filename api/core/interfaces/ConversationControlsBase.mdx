@@ -1,0 +1,82 @@
+---
+title: "ConversationControlsBase"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [conversations/ConversationRuntime.ts:87](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L87)
+
+Minimal controls surface; `controls.ts` extends it with ask/waitText/choose/...
+
+## Extended by
+
+- [`ConversationControls`](/api/core/interfaces/ConversationControls)
+
+## Properties
+
+### state {#state}
+
+```ts
+state: Record<string, unknown>;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:90](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L90)
+
+## Methods
+
+### waitAny() {#waitany}
+
+```ts
+waitAny(opts?): Promise<RuntimeMessage>;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:88](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L88)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `opts?` | [`ResolvedWaitOptions`](/api/core/interfaces/ResolvedWaitOptions) |
+
+#### Returns
+
+`Promise`\<[`RuntimeMessage`](/api/core/interfaces/RuntimeMessage)\>
+
+***
+
+### say() {#say}
+
+```ts
+say(text): Promise<void>;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:89](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L89)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `text` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### end() {#end}
+
+```ts
+end(farewell?): never;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:91](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L91)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `farewell?` | `string` |
+
+#### Returns
+
+`never`

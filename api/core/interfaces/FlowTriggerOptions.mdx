@@ -1,0 +1,46 @@
+---
+title: "FlowTriggerOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/flowRegistry.ts:44](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/flowRegistry.ts#L44)
+
+Options of [Bot.triggerFlow](/api/core/classes/Bot#triggerflow) (mapped onto [Bot.trigger](/api/core/classes/Bot#trigger)'s `data` / `body`).
+
+## Properties
+
+### data? {#data}
+
+```ts
+data?: Record<string, unknown>;
+```
+
+Defined in: [core/flowRegistry.ts:46](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/flowRegistry.ts#L46)
+
+Shallow-merged into `c.state` before the first step runs (same as [Bot.trigger](/api/core/classes/Bot#trigger)'s `data`).
+
+***
+
+### ~~state?~~ {#state}
+
+```ts
+state?: Record<string, unknown>;
+```
+
+Defined in: [core/flowRegistry.ts:48](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/flowRegistry.ts#L48)
+
+#### Deprecated
+
+Use `data`. Alias kept for the alpha; passing both throws a `TypeError`.
+
+***
+
+### body? {#body}
+
+```ts
+body?: string;
+```
+
+Defined in: [core/flowRegistry.ts:50](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/flowRegistry.ts#L50)
+
+`ctx.body` of the synthetic triggering message. Default `''`.

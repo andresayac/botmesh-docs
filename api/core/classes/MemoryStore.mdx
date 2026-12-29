@@ -1,0 +1,881 @@
+---
+title: "MemoryStore"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [store/MemoryStore.ts:81](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L81)
+
+The built-in [IStore](/api/core/interfaces/IStore): everything in RAM, optionally saved to a JSON `file` on
+an interval and when the bot stops. It is the default store. It keeps the newest 1000 messages
+per chat unless `maxMessagesPerChat` says otherwise. For a database, use
+`@botmesh/sqlite-store` or `@botmesh/redis-store`.
+
+## Example
+
+```ts
+const bot = new Bot({ provider, store: new MemoryStore({ file: './data/store.json' }) })
+```
+
+## Implements
+
+- [`IStore`](/api/core/interfaces/IStore)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new MemoryStore(opts?): MemoryStore;
+```
+
+Defined in: [store/MemoryStore.ts:98](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L98)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `opts?` | [`MemoryStoreOptions`](/api/core/interfaces/MemoryStoreOptions) |
+
+#### Returns
+
+`MemoryStore`
+
+## Methods
+
+### start() {#start}
+
+```ts
+start(): Promise<void>;
+```
+
+Defined in: [store/MemoryStore.ts:113](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L113)
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`start`](/api/core/interfaces/IStore#start)
+
+***
+
+### stop() {#stop}
+
+```ts
+stop(): Promise<void>;
+```
+
+Defined in: [store/MemoryStore.ts:135](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L135)
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`stop`](/api/core/interfaces/IStore#stop)
+
+***
+
+### saveMessage() {#savemessage}
+
+```ts
+saveMessage(msg): Promise<void>;
+```
+
+Defined in: [store/MemoryStore.ts:200](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L200)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `msg` | [`StoredMessage`](/api/core/interfaces/StoredMessage) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`saveMessage`](/api/core/interfaces/IStore#savemessage)
+
+***
+
+### getMessage() {#getmessage}
+
+```ts
+getMessage(ref): Promise<StoredMessage | undefined>;
+```
+
+Defined in: [store/MemoryStore.ts:207](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L207)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+
+#### Returns
+
+`Promise`\<[`StoredMessage`](/api/core/interfaces/StoredMessage) \| `undefined`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getMessage`](/api/core/interfaces/IStore#getmessage)
+
+***
+
+### getMessagesByChat() {#getmessagesbychat}
+
+```ts
+getMessagesByChat(chatId, limit?): Promise<StoredMessage[]>;
+```
+
+Defined in: [store/MemoryStore.ts:211](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L211)
+
+#### Parameters
+
+| Parameter | Type | Default value |
+| ------ | ------ | ------ |
+| `chatId` | `string` | `undefined` |
+| `limit?` | `number` | `50` |
+
+#### Returns
+
+`Promise`\<[`StoredMessage`](/api/core/interfaces/StoredMessage)[]\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getMessagesByChat`](/api/core/interfaces/IStore#getmessagesbychat)
+
+***
+
+### deleteMessage() {#deletemessage}
+
+```ts
+deleteMessage(ref): Promise<void>;
+```
+
+Defined in: [store/MemoryStore.ts:218](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L218)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`deleteMessage`](/api/core/interfaces/IStore#deletemessage)
+
+***
+
+### getMessagesBySender() {#getmessagesbysender}
+
+```ts
+getMessagesBySender(senderId): Promise<StoredMessage[]>;
+```
+
+Defined in: [store/MemoryStore.ts:222](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L222)
+
+Every message whose `senderId` is `senderId`, in any chat; order unspecified. Optional:
+without it, `bot.exportSubject()` and `bot.deleteSubject()` read every message of every chat.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `senderId` | `string` |
+
+#### Returns
+
+`Promise`\<[`StoredMessage`](/api/core/interfaces/StoredMessage)[]\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getMessagesBySender`](/api/core/interfaces/IStore#getmessagesbysender)
+
+***
+
+### upsertChat() {#upsertchat}
+
+```ts
+upsertChat(chat): Promise<void>;
+```
+
+Defined in: [store/MemoryStore.ts:228](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L228)
+
+Shallow-merge `chat` onto the stored record. An own field set to `undefined` UNSETS
+that field, so a partial upsert must omit what it does not know (the Bot does).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chat` | [`StoredChat`](/api/core/interfaces/StoredChat) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`upsertChat`](/api/core/interfaces/IStore#upsertchat)
+
+***
+
+### getChat() {#getchat}
+
+```ts
+getChat(chatId): Promise<StoredChat | undefined>;
+```
+
+Defined in: [store/MemoryStore.ts:233](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L233)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+
+#### Returns
+
+`Promise`\<[`StoredChat`](/api/core/interfaces/StoredChat) \| `undefined`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getChat`](/api/core/interfaces/IStore#getchat)
+
+***
+
+### listChats() {#listchats}
+
+```ts
+listChats(__namedParameters?): Promise<StoredChat[]>;
+```
+
+Defined in: [store/MemoryStore.ts:237](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L237)
+
+Every chat, or only those whose id starts with `options.prefix`. A store may ignore the
+options and return more than asked (callers filter), but then a backend shared by several
+bots sends all of their records to each one. Same for the other listings.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters?` | [`StoreListOptions`](/api/core/interfaces/StoreListOptions) |
+
+#### Returns
+
+`Promise`\<[`StoredChat`](/api/core/interfaces/StoredChat)[]\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`listChats`](/api/core/interfaces/IStore#listchats)
+
+***
+
+### deleteChat() {#deletechat}
+
+```ts
+deleteChat(chatId): Promise<void>;
+```
+
+Defined in: [store/MemoryStore.ts:241](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L241)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`deleteChat`](/api/core/interfaces/IStore#deletechat)
+
+***
+
+### upsertContact() {#upsertcontact}
+
+```ts
+upsertContact(contact): Promise<void>;
+```
+
+Defined in: [store/MemoryStore.ts:248](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L248)
+
+Shallow-merge `contact` onto the stored record; same `undefined` = unset rule as [upsertChat](/api/core/interfaces/IStore#upsertchat).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `contact` | [`StoredContact`](/api/core/interfaces/StoredContact) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`upsertContact`](/api/core/interfaces/IStore#upsertcontact)
+
+***
+
+### getContact() {#getcontact}
+
+```ts
+getContact(userId): Promise<StoredContact | undefined>;
+```
+
+Defined in: [store/MemoryStore.ts:253](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L253)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+
+#### Returns
+
+`Promise`\<[`StoredContact`](/api/core/interfaces/StoredContact) \| `undefined`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getContact`](/api/core/interfaces/IStore#getcontact)
+
+***
+
+### listContacts() {#listcontacts}
+
+```ts
+listContacts(__namedParameters?): Promise<StoredContact[]>;
+```
+
+Defined in: [store/MemoryStore.ts:257](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L257)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters?` | [`StoreListOptions`](/api/core/interfaces/StoreListOptions) |
+
+#### Returns
+
+`Promise`\<[`StoredContact`](/api/core/interfaces/StoredContact)[]\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`listContacts`](/api/core/interfaces/IStore#listcontacts)
+
+***
+
+### deleteContact() {#deletecontact}
+
+```ts
+deleteContact(userId): Promise<void>;
+```
+
+Defined in: [store/MemoryStore.ts:261](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L261)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`deleteContact`](/api/core/interfaces/IStore#deletecontact)
+
+***
+
+### getCursor() {#getcursor}
+
+```ts
+getCursor(key): Promise<string | undefined>;
+```
+
+Defined in: [store/MemoryStore.ts:267](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L267)
+
+Delivery cursor for long-poll/webhook transports (Telegram update_id).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<`string` \| `undefined`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getCursor`](/api/core/interfaces/IStore#getcursor)
+
+***
+
+### setCursor() {#setcursor}
+
+```ts
+setCursor(key, value): Promise<void>;
+```
+
+Defined in: [store/MemoryStore.ts:271](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L271)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `value` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`setCursor`](/api/core/interfaces/IStore#setcursor)
+
+***
+
+### getCheckpoint() {#getcheckpoint}
+
+```ts
+getCheckpoint(key): Promise<FlowCheckpoint | undefined>;
+```
+
+Defined in: [store/MemoryStore.ts:277](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L277)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<[`FlowCheckpoint`](/api/core/interfaces/FlowCheckpoint) \| `undefined`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getCheckpoint`](/api/core/interfaces/IStore#getcheckpoint)
+
+***
+
+### setCheckpoint() {#setcheckpoint}
+
+```ts
+setCheckpoint(key, cp): Promise<void>;
+```
+
+Defined in: [store/MemoryStore.ts:281](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L281)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `cp` | [`FlowCheckpoint`](/api/core/interfaces/FlowCheckpoint) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`setCheckpoint`](/api/core/interfaces/IStore#setcheckpoint)
+
+***
+
+### clearCheckpoint() {#clearcheckpoint}
+
+```ts
+clearCheckpoint(key): Promise<void>;
+```
+
+Defined in: [store/MemoryStore.ts:285](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L285)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`clearCheckpoint`](/api/core/interfaces/IStore#clearcheckpoint)
+
+***
+
+### setCheckpointIf() {#setcheckpointif}
+
+```ts
+setCheckpointIf(
+   key, 
+   cp, 
+   expectedRevision
+): Promise<boolean>;
+```
+
+Defined in: [store/MemoryStore.ts:290](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L290)
+
+Compare-and-set (see `IStore.setCheckpointIf`): one synchronous step, so concurrent callers see one winner.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `cp` | [`FlowCheckpoint`](/api/core/interfaces/FlowCheckpoint) |
+| `expectedRevision` | `number` |
+
+#### Returns
+
+`Promise`\<`boolean`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`setCheckpointIf`](/api/core/interfaces/IStore#setcheckpointif)
+
+***
+
+### clearCheckpointIf() {#clearcheckpointif}
+
+```ts
+clearCheckpointIf(key, expectedRevision): Promise<boolean>;
+```
+
+Defined in: [store/MemoryStore.ts:297](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L297)
+
+Conditional delete: `true` when the row is absent, or its revision (`0` without one)
+matched `expectedRevision` and it was deleted; `false` when a different revision is
+stored (the row is left untouched). Same atomicity rule as [setCheckpointIf](/api/core/interfaces/IStore#setcheckpointif).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `expectedRevision` | `number` |
+
+#### Returns
+
+`Promise`\<`boolean`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`clearCheckpointIf`](/api/core/interfaces/IStore#clearcheckpointif)
+
+***
+
+### listCheckpoints() {#listcheckpoints}
+
+```ts
+listCheckpoints(__namedParameters?): Promise<[string, FlowCheckpoint][]>;
+```
+
+Defined in: [store/MemoryStore.ts:306](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L306)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters?` | [`StoreListOptions`](/api/core/interfaces/StoreListOptions) |
+
+#### Returns
+
+`Promise`\<\[`string`, [`FlowCheckpoint`](/api/core/interfaces/FlowCheckpoint)\][]\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`listCheckpoints`](/api/core/interfaces/IStore#listcheckpoints)
+
+***
+
+### getConversation() {#getconversation}
+
+```ts
+getConversation(key): Promise<AIMessage[] | undefined>;
+```
+
+Defined in: [store/MemoryStore.ts:312](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L312)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<[`AIMessage`](/api/core/interfaces/AIMessage)[] \| `undefined`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getConversation`](/api/core/interfaces/IStore#getconversation)
+
+***
+
+### setConversation() {#setconversation}
+
+```ts
+setConversation(key, messages): Promise<void>;
+```
+
+Defined in: [store/MemoryStore.ts:317](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L317)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `messages` | [`AIMessage`](/api/core/interfaces/AIMessage)[] |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`setConversation`](/api/core/interfaces/IStore#setconversation)
+
+***
+
+### clearConversation() {#clearconversation}
+
+```ts
+clearConversation(key): Promise<void>;
+```
+
+Defined in: [store/MemoryStore.ts:321](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L321)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`clearConversation`](/api/core/interfaces/IStore#clearconversation)
+
+***
+
+### listConversations() {#listconversations}
+
+```ts
+listConversations(__namedParameters?): Promise<string[]>;
+```
+
+Defined in: [store/MemoryStore.ts:325](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L325)
+
+Keys that hold a conversation, all or those starting with `options.prefix`. Optional:
+without it, a data-subject request derives the keys from the stored chats and messages.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters?` | [`StoreListOptions`](/api/core/interfaces/StoreListOptions) |
+
+#### Returns
+
+`Promise`\<`string`[]\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`listConversations`](/api/core/interfaces/IStore#listconversations)
+
+***
+
+### getUserData() {#getuserdata}
+
+```ts
+getUserData(
+   userId, 
+   namespace, 
+   key
+): Promise<UserDataEntry | undefined>;
+```
+
+Defined in: [store/MemoryStore.ts:331](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L331)
+
+Read one entry. MUST return `undefined` when the entry is missing OR its
+`expiresAt` is `<= Date.now()` (lazy expiry — expired rows may still exist
+physically until purged).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+| `namespace` | `string` |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<[`UserDataEntry`](/api/core/spi/interfaces/UserDataEntry) \| `undefined`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`getUserData`](/api/core/interfaces/IStore#getuserdata)
+
+***
+
+### setUserData() {#setuserdata}
+
+```ts
+setUserData(entry): Promise<void>;
+```
+
+Defined in: [store/MemoryStore.ts:335](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L335)
+
+Upsert one entry as a SINGLE atomic write that replaces both `value` and
+`expiresAt` (no read-modify-write inside the store). An entry whose
+`expiresAt` is already in the past may be dropped instead of written.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `entry` | [`UserDataEntry`](/api/core/spi/interfaces/UserDataEntry) |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`setUserData`](/api/core/interfaces/IStore#setuserdata)
+
+***
+
+### deleteUserData() {#deleteuserdata}
+
+```ts
+deleteUserData(
+   userId, 
+   namespace?, 
+   key?
+): Promise<void>;
+```
+
+Defined in: [store/MemoryStore.ts:339](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L339)
+
+Delete one key (`namespace` + `key`), one whole namespace (`key` omitted)
+or every namespace of the user (`namespace` omitted; `key` is then ignored).
+Deleting missing data is a no-op.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+| `namespace?` | `string` |
+| `key?` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`deleteUserData`](/api/core/interfaces/IStore#deleteuserdata)
+
+***
+
+### listUserData() {#listuserdata}
+
+```ts
+listUserData(userId, namespace?): Promise<UserDataEntry[]>;
+```
+
+Defined in: [store/MemoryStore.ts:343](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L343)
+
+Live (non-expired) entries of a user — all namespaces, or just `namespace`. Order unspecified.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `userId` | `string` |
+| `namespace?` | `string` |
+
+#### Returns
+
+`Promise`\<[`UserDataEntry`](/api/core/spi/interfaces/UserDataEntry)[]\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`listUserData`](/api/core/interfaces/IStore#listuserdata)
+
+***
+
+### purgeExpiredUserData() {#purgeexpireduserdata}
+
+```ts
+purgeExpiredUserData(now?): Promise<number>;
+```
+
+Defined in: [store/MemoryStore.ts:347](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L347)
+
+Physically remove entries whose `expiresAt <= now` (default `Date.now()`)
+across the whole store; resolves with how many were removed. Stores with
+native expiry (Redis) resolve `0`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `now?` | `number` |
+
+#### Returns
+
+`Promise`\<`number`\>
+
+#### Implementation of
+
+[`IStore`](/api/core/interfaces/IStore).[`purgeExpiredUserData`](/api/core/interfaces/IStore#purgeexpireduserdata)
+
+## Accessors
+
+### durable {#durable}
+
+#### Get Signature
+
+```ts
+get durable(): boolean;
+```
+
+Defined in: [store/MemoryStore.ts:111](https://github.com/andresayac/botmesh/blob/main/packages/core/src/store/MemoryStore.ts#L111)
+
+`true` when this store mirrors itself to a JSON `file`, so its data (including
+`persistent()` flow checkpoints) survives a process restart. `false` = RAM only.
+
+##### Returns
+
+`boolean`

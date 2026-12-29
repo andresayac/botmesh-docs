@@ -1,0 +1,16 @@
+---
+title: "LocaleMessages"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [i18n/types.ts:44](https://github.com/andresayac/botmesh/blob/main/packages/core/src/i18n/types.ts#L44)
+
+A locale's message tree: leaves are strings (with `{param}` placeholders) or
+[PluralForms](/api/core/interfaces/PluralForms); objects nest (`ctx.t('menu.title')`). A key may also
+contain dots literally (`{ 'menu.title': '…' }`).
+
+## Indexable
+
+```ts
+[key: string]: string | PluralForms | LocaleMessages
+```

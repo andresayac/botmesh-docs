@@ -1,0 +1,15 @@
+---
+title: "SchedulerLease"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type SchedulerLease = 
+  | LeaseProvider
+| Pick<Coordinator, "tryLead">;
+```
+
+Defined in: [coordination/lease.ts:20](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/lease.ts#L20)
+
+Leadership backend of the persistent scheduler: a fenced [LeaseProvider](/api/core/interfaces/LeaseProvider), or a
+multi-replica [Coordinator](/api/core/interfaces/Coordinator) (only its `tryLead` is used).

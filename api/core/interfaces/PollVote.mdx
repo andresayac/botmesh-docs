@@ -1,0 +1,58 @@
+---
+title: "PollVote"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:398](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L398)
+
+The tallies of a poll after a vote, as emitted on `bot.on('poll', …)`.
+
+## Properties
+
+### ref {#ref}
+
+```ts
+ref: MessageRef;
+```
+
+Defined in: [core/provider.ts:399](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L399)
+
+***
+
+### senderId {#senderid}
+
+```ts
+senderId: string;
+```
+
+Defined in: [core/provider.ts:400](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L400)
+
+***
+
+### options {#options}
+
+```ts
+options: object[];
+```
+
+Defined in: [core/provider.ts:402](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L402)
+
+Aggregated per-option tallies the provider computed internally.
+
+#### name
+
+```ts
+name: string;
+```
+
+#### votes
+
+```ts
+votes: number;
+```
+
+#### voters?
+
+```ts
+voters?: string[];
+```

@@ -1,0 +1,81 @@
+---
+title: "InterruptedConversation"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [coordination/types.ts:308](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L308)
+
+A conversation the replica that took the chat could not continue (see [HandoverFallback](/api/core/type-aliases/HandoverFallback)).
+
+## Properties
+
+### name {#name}
+
+```ts
+name: string;
+```
+
+Defined in: [coordination/types.ts:310](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L310)
+
+Conversation (or flow) name.
+
+***
+
+### key {#key}
+
+```ts
+key: string;
+```
+
+Defined in: [coordination/types.ts:312](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L312)
+
+Conversation key (chat id, or `chatId:senderId` per group participant).
+
+***
+
+### reason {#reason}
+
+```ts
+reason: "unforwardable" | "changed";
+```
+
+Defined in: [coordination/types.ts:314](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L314)
+
+`'unforwardable'`: it kept no checkpoint; `'changed'`: a forwarded flow changed on this replica.
+
+***
+
+### startedAt? {#startedat}
+
+```ts
+startedAt?: number;
+```
+
+Defined in: [coordination/types.ts:316](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L316)
+
+When it started on the previous replica (epoch ms), when known.
+
+***
+
+### startState? {#startstate}
+
+```ts
+startState?: Record<string, unknown>;
+```
+
+Defined in: [coordination/types.ts:318](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L318)
+
+Its initial `c.state`, when that was plain JSON.
+
+***
+
+### trace? {#trace}
+
+```ts
+trace?: CheckpointTrace;
+```
+
+Defined in: [coordination/types.ts:323](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L323)
+
+Tracing (`BotConfig.telemetry`): W3C trace context of its last turn on the previous
+replica, to link a migrated conversation's spans to it (`'restart'` does it itself).

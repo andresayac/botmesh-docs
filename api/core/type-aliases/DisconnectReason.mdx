@@ -1,0 +1,17 @@
+---
+title: "DisconnectReason"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type DisconnectReason = 
+  | "sessionInvalid"
+  | "sessionTakenOver"
+  | "transient"
+  | "rateLimited"
+  | "unknown";
+```
+
+Defined in: [core/provider.ts:738](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L738)
+
+Transport-neutral disconnect taxonomy. Providers map their codes into this.

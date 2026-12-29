@@ -1,0 +1,32 @@
+---
+title: "RedactionRule"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [testing/transcripts/redact.ts:33](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/redact.ts#L33)
+
+One custom redaction rule. Every match becomes `<name:N>`.
+
+## Properties
+
+### name {#name}
+
+```ts
+name: string;
+```
+
+Defined in: [testing/transcripts/redact.ts:35](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/redact.ts#L35)
+
+Placeholder label (`[a-z0-9_-]+`).
+
+***
+
+### pattern {#pattern}
+
+```ts
+pattern: RegExp;
+```
+
+Defined in: [testing/transcripts/redact.ts:37](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/redact.ts#L37)
+
+Pattern to replace (the global flag is added when missing).

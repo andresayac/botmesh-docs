@@ -1,0 +1,32 @@
+---
+title: "parseFieldAnswer()"
+description: "Function exported by @botmesh/core/spi."
+---
+
+```ts
+function parseFieldAnswer(
+   field, 
+   input, 
+   skipWord?, 
+   t?
+): FieldCheck;
+```
+
+Defined in: [forms/validate.ts:249](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/validate.ts#L249)
+
+Degraded mode: parse a typed answer for `field`. `{ ok: true, value: undefined }`
+means an optional field was skipped (`skipWord`, default: the localized
+`core.form.skipWord`). `t` localizes the error messages (default: built-in Spanish).
+
+## Parameters
+
+| Parameter | Type | Default value |
+| ------ | ------ | ------ |
+| `field` | [`FormField`](/api/core/type-aliases/FormField) | `undefined` |
+| `input` | `string` | `undefined` |
+| `skipWord?` | `string` | `undefined` |
+| `t?` | [`Translate`](/api/core/type-aliases/Translate) | `defaultT` |
+
+## Returns
+
+[`FieldCheck`](/api/core/spi/type-aliases/FieldCheck)

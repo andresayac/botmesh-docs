@@ -1,0 +1,96 @@
+---
+title: "ConversationRetry"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [conversations/retry.ts:90](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/retry.ts#L90)
+
+Control signal thrown by `c.retry()` inside a flow step (`flow().do()`, a `.choose()`
+`then` action) when the retried wait belongs to an earlier step. The flow interpreter
+catches it and replays the flow from that step; code after `c.retry()` in the step does
+not run (like `c.end()` / `c.goto()`). If you wrap a step body in `try/catch`, rethrow
+every [ConversationError](/api/core/classes/ConversationError).
+
+## Extends
+
+- [`ConversationError`](/api/core/classes/ConversationError)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new ConversationRetry(
+   prompt, 
+   flow, 
+   index, 
+   attempts
+): ConversationRetry;
+```
+
+Defined in: [conversations/retry.ts:97](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/retry.ts#L97)
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `prompt` | `string` \| `undefined` | Message sent instead of the step's prompt when it is re-run (undefined: re-send the prompt). |
+| `flow` | `object` | Flow that owns the target step (internal). |
+| `index` | `number` | Step index the flow rewinds to (internal). |
+| `attempts` | `number` | Invalid attempts carried into the re-run wait (internal). |
+
+#### Returns
+
+`ConversationRetry`
+
+#### Overrides
+
+[`ConversationError`](/api/core/classes/ConversationError).[`constructor`](/api/core/classes/ConversationError#constructor)
+
+## Properties
+
+### prompt {#prompt}
+
+```ts
+readonly prompt: string | undefined;
+```
+
+Defined in: [conversations/retry.ts:98](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/retry.ts#L98)
+
+Message sent instead of the step's prompt when it is re-run (undefined: re-send the prompt).
+
+***
+
+### flow {#flow}
+
+```ts
+readonly flow: object;
+```
+
+Defined in: [conversations/retry.ts:99](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/retry.ts#L99)
+
+Flow that owns the target step (internal).
+
+***
+
+### index {#index}
+
+```ts
+readonly index: number;
+```
+
+Defined in: [conversations/retry.ts:100](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/retry.ts#L100)
+
+Step index the flow rewinds to (internal).
+
+***
+
+### attempts {#attempts}
+
+```ts
+readonly attempts: number;
+```
+
+Defined in: [conversations/retry.ts:101](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/retry.ts#L101)
+
+Invalid attempts carried into the re-run wait (internal).

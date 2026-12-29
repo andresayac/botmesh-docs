@@ -1,0 +1,33 @@
+---
+title: "FormReply"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [forms/types.ts:198](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L198)
+
+Normalized native form submission carried by an inbound message of type
+`'form'` (its `body` is `JSON.stringify(reply)`; see `formReplyBody()` /
+`parseFormReply()`). `token` echoes the `token` of the `'form'` content that
+opened the form, so the runtime can match the reply to the pending step.
+
+## Properties
+
+### token? {#token}
+
+```ts
+token?: string;
+```
+
+Defined in: [forms/types.ts:199](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L199)
+
+***
+
+### values {#values}
+
+```ts
+values: Record<string, unknown>;
+```
+
+Defined in: [forms/types.ts:201](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L201)
+
+Raw submitted values, keyed by field name (validated and coerced by the core).

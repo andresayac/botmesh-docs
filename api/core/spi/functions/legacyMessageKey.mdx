@@ -1,0 +1,26 @@
+---
+title: "legacyMessageKey()"
+description: "Function exported by @botmesh/core/spi."
+---
+
+```ts
+function legacyMessageKey(ref): string;
+```
+
+Defined in: [core/provider.ts:1754](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1754)
+
+The pre-escaping message key (`${chatId}:${id}`), ambiguous when either part
+contains `:`. Only for stores migrating rows written before
+[messageKey](/api/core/spi/functions/messageKey) escaped its parts: it differs from `messageKey(ref)`
+exactly when a part contains `:` or `%`, and a row found under it must be
+checked to belong to `ref` (same chat id and message id) before use.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ref` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+
+## Returns
+
+`string`

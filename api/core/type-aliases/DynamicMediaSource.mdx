@@ -1,0 +1,29 @@
+---
+title: "DynamicMediaSource<T>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type DynamicMediaSource<T> = (ctx, c) => T | Promise<T>;
+```
+
+Defined in: [flows/media.ts:63](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/media.ts#L63)
+
+A source computed at runtime from the message and the conversation controls.
+
+## Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-t"></a> `T` |
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ctx` | [`RuntimeMessage`](/api/core/interfaces/RuntimeMessage) |
+| `c` | [`ConversationControls`](/api/core/interfaces/ConversationControls) |
+
+## Returns
+
+`T` \| `Promise`\<`T`\>

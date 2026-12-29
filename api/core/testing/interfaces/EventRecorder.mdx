@@ -1,0 +1,68 @@
+---
+title: "EventRecorder"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/identityContract.ts:305](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L305)
+
+Live recording of a provider's event stream (see [recordEvents](/api/core/testing/functions/recordEvents)).
+
+## Properties
+
+### events {#events}
+
+```ts
+readonly events: InboundEvent[];
+```
+
+Defined in: [testing/identityContract.ts:307](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L307)
+
+Every event emitted since recording started, in order.
+
+## Methods
+
+### messages() {#messages}
+
+```ts
+messages(): InboundMessage<unknown>[];
+```
+
+Defined in: [testing/identityContract.ts:309](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L309)
+
+Just the inbound messages.
+
+#### Returns
+
+[`InboundMessage`](/api/core/interfaces/InboundMessage)\<`unknown`\>[]
+
+***
+
+### interactions() {#interactions}
+
+```ts
+interactions(): InboundInteraction<unknown>[];
+```
+
+Defined in: [testing/identityContract.ts:311](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L311)
+
+Just the interactions.
+
+#### Returns
+
+[`InboundInteraction`](/api/core/interfaces/InboundInteraction)\<`unknown`\>[]
+
+***
+
+### stop() {#stop}
+
+```ts
+stop(): void;
+```
+
+Defined in: [testing/identityContract.ts:313](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L313)
+
+Stop recording (unsubscribes from the provider).
+
+#### Returns
+
+`void`

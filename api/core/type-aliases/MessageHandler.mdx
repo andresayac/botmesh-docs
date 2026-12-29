@@ -1,0 +1,22 @@
+---
+title: "MessageHandler"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type MessageHandler = (ctx) => unknown | Promise<unknown>;
+```
+
+Defined in: [core/Bot.ts:105](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L105)
+
+A user message handler — receives the full inbound [MessageContext](/api/core/interfaces/MessageContext).
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ctx` | [`MessageContext`](/api/core/interfaces/MessageContext) |
+
+## Returns
+
+`unknown` \| `Promise`\<`unknown`\>

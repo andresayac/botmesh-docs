@@ -1,0 +1,26 @@
+---
+title: "ConversationOutcome"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type ConversationOutcome = 
+  | "completed"
+  | "ended"
+  | "guarded"
+  | "cancelled"
+  | "timedOut"
+  | "retriesExceeded"
+  | "error";
+```
+
+Defined in: [conversations/ConversationRuntime.ts:232](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L232)
+
+How a conversation ended:
+- `completed` — the function returned or it `c.goto()`-ed elsewhere;
+- `ended` — `c.end()` was called;
+- `guarded` — a `.guard()` failed (whether it ended the flow or redirected it);
+- `cancelled` — aborted (`/reset`, handoff, replaced by a new conversation, `stop()`) or `ConversationCancelled`;
+- `timedOut` — a wait expired;
+- `retriesExceeded` — `c.retry()` ran out of attempts;
+- `error` — the conversation threw anything else.

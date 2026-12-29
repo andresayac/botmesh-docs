@@ -1,0 +1,287 @@
+---
+title: "ProviderCapabilities"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:607](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L607)
+
+What a transport can do: content kinds, buttons, typing, edits, text limits and so on.
+Handlers usually ask through `ctx.supports(feature)`; an unsupported operation is an absent
+provider method with a `false` flag here.
+
+## Properties
+
+### contentKinds {#contentkinds}
+
+```ts
+contentKinds: readonly (
+  | "text"
+  | "image"
+  | "video"
+  | "audio"
+  | "voice"
+  | "document"
+  | "sticker"
+  | "location"
+  | "contact"
+  | "poll"
+  | "buttons"
+  | "list"
+  | "form"
+  | "reaction"
+  | "native"
+  | "card"
+  | "template")[];
+```
+
+Defined in: [core/provider.ts:609](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L609)
+
+Content kinds this provider can actually deliver.
+
+***
+
+### maxTextLength? {#maxtextlength}
+
+```ts
+maxTextLength?: number;
+```
+
+Defined in: [core/provider.ts:615](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L615)
+
+Max length of one text message in UTF-16 code units (`string.length`). A longer
+`text` send is split by the core into several messages (`BotConfig.splitLongText`);
+`ctx.stream()` honours it too. Unset = no known limit.
+
+***
+
+### maxTextBytes? {#maxtextbytes}
+
+```ts
+maxTextBytes?: number;
+```
+
+Defined in: [core/provider.ts:620](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L620)
+
+Max size of one text message in UTF-8 bytes, for transports that count bytes
+(Instagram: 1000). Applied together with [maxTextLength](#maxtextlength). Unset = no byte limit.
+
+***
+
+### maxMediaBytes? {#maxmediabytes}
+
+```ts
+maxMediaBytes?: number;
+```
+
+Defined in: [core/provider.ts:621](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L621)
+
+***
+
+### maxButtonDataBytes? {#maxbuttondatabytes}
+
+```ts
+maxButtonDataBytes?: number;
+```
+
+Defined in: [core/provider.ts:622](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L622)
+
+***
+
+### buttons {#buttons}
+
+```ts
+buttons: boolean;
+```
+
+Defined in: [core/provider.ts:623](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L623)
+
+***
+
+### lists {#lists}
+
+```ts
+lists: boolean;
+```
+
+Defined in: [core/provider.ts:624](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L624)
+
+***
+
+### polls {#polls}
+
+```ts
+polls: boolean;
+```
+
+Defined in: [core/provider.ts:625](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L625)
+
+***
+
+### reactions {#reactions}
+
+```ts
+reactions: boolean;
+```
+
+Defined in: [core/provider.ts:632](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L632)
+
+Can SEND reactions (an outbound `reaction` OutboundContent). This does NOT
+describe inbound reaction receipt — providers may emit inbound `reaction`
+events regardless of this flag (e.g. Messenger/Instagram receive reactions
+but cannot send them, so they set this false).
+
+***
+
+### edit {#edit}
+
+```ts
+edit: boolean;
+```
+
+Defined in: [core/provider.ts:633](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L633)
+
+***
+
+### typing {#typing}
+
+```ts
+typing: boolean;
+```
+
+Defined in: [core/provider.ts:634](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L634)
+
+***
+
+### presence {#presence}
+
+```ts
+presence: boolean;
+```
+
+Defined in: [core/provider.ts:635](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L635)
+
+***
+
+### readReceipts {#readreceipts}
+
+```ts
+readReceipts: boolean;
+```
+
+Defined in: [core/provider.ts:636](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L636)
+
+***
+
+### groups {#groups}
+
+```ts
+groups: boolean;
+```
+
+Defined in: [core/provider.ts:637](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L637)
+
+***
+
+### templates {#templates}
+
+```ts
+templates: boolean;
+```
+
+Defined in: [core/provider.ts:638](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L638)
+
+***
+
+### interactionsRequireAck {#interactionsrequireack}
+
+```ts
+interactionsRequireAck: boolean;
+```
+
+Defined in: [core/provider.ts:644](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L644)
+
+Interactions carry a hard ack deadline (Discord): the core then acknowledges each
+interaction on its own (see [InboundInteraction](/api/core/interfaces/InboundInteraction)). `false` when an ack is
+optional (Telegram's spinner) or meaningless; then only `ctx.acknowledge()` acks.
+
+***
+
+### pushIngress {#pushingress}
+
+```ts
+pushIngress: boolean;
+```
+
+Defined in: [core/provider.ts:646](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L646)
+
+Delivery is push-to-us (webhook) rather than a socket the provider owns.
+
+***
+
+### exclusiveSession? {#exclusivesession}
+
+```ts
+exclusiveSession?: boolean;
+```
+
+Defined in: [core/provider.ts:659](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L659)
+
+Set it when two live replicas of the bot would each receive EVERY event, or fight
+for the one connection the account allows: a WhatsApp Web socket (Baileys, a second
+connection logs the first out), Telegram long polling (two `getUpdates` loops get
+409), a Discord gateway without sharding (every connection gets every event), an
+IMAP IDLE mailbox (both replicas fetch the same unseen mail). NOT for webhook or
+REST-gateway transports (Cloud API, Messenger, Instagram, Twilio, Gupshup,
+GoHighLevel, Evolution, WPPConnect, TikTok): the platform holds the session and a
+webhook fans out to whichever replica is behind the load balancer. With multi-replica
+coordination (`BotConfig.coordination`, `providerSession: 'auto'`) only the elected
+replica starts a provider that sets it. Omitted → `false`.
+
+***
+
+### forms? {#forms}
+
+```ts
+forms?: "native" | "degraded";
+```
+
+Defined in: [core/provider.ts:666](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L666)
+
+How `flow().form()` renders: `'native'` = the provider accepts `form`
+OutboundContent and emits `'form'` inbound messages with the submission
+(WhatsApp Flows on the Cloud API); `'degraded'` (or absent) = the core asks
+field by field with plain text messages.
+
+***
+
+### streaming? {#streaming}
+
+```ts
+streaming?: StreamingMode;
+```
+
+Defined in: [core/provider.ts:675](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L675)
+
+How `ctx.stream()` renders a reply that is still being generated:
+`'draft'` — native ephemeral draft previews ([IProvider.sendDraft](/api/core/interfaces/IProvider#senddraft)) then
+one final send (Telegram `sendMessageDraft`); `'edit'` — send once, then
+throttled [IProvider.editMessage](/api/core/interfaces/IProvider#editmessage) calls (Discord, Telegram groups);
+`'none'` — no live preview: sentence-sized chunks with typing (WhatsApp).
+Omitted → treated as `'none'`.
+
+***
+
+### textFormat? {#textformat}
+
+```ts
+textFormat?: TextFormat;
+```
+
+Defined in: [core/provider.ts:684](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L684)
+
+Rich-text dialect the channel renders in plain text messages, so producers
+of Markdown (e.g. `@botmesh/ai` replies) can convert it: `'whatsapp'` —
+`*bold*`, `_italic_`, `~strike~`, `` `code` ``; `'markdown'` — Markdown is
+rendered as is (Discord); `'html'` — a small HTML subset; `'plain'` — no
+formatting at all (markers are shown literally, so strip them). Omitted →
+unknown: text is sent untouched.

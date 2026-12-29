@@ -1,0 +1,32 @@
+---
+title: "MockMediaToken"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/MockProvider.ts:65](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L65)
+
+Bytes or URL behind a simulated inbound media (the `MediaRef.token` the mock builds).
+
+## Properties
+
+### bytes? {#bytes}
+
+```ts
+bytes?: Uint8Array<ArrayBufferLike> | Buffer<ArrayBufferLike>;
+```
+
+Defined in: [testing/MockProvider.ts:67](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L67)
+
+What [MockProvider.downloadMedia](/api/core/testing/classes/MockProvider#downloadmedia) returns (a copy). Absent: the download rejects.
+
+***
+
+### url? {#url}
+
+```ts
+url?: string;
+```
+
+Defined in: [testing/MockProvider.ts:69](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/MockProvider.ts#L69)
+
+Metadata only — the mock never fetches it.

@@ -1,0 +1,32 @@
+---
+title: "MemoryCoordinatorOptions"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [coordination/MemoryCoordinator.ts:141](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/MemoryCoordinator.ts#L141)
+
+Options of [MemoryCoordinator](/api/core/testing/classes/MemoryCoordinator).
+
+## Properties
+
+### hub? {#hub}
+
+```ts
+hub?: MemoryCoordinationHub;
+```
+
+Defined in: [coordination/MemoryCoordinator.ts:143](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/MemoryCoordinator.ts#L143)
+
+Share state with other replicas of this process. Default: a private hub.
+
+***
+
+### replicaId? {#replicaid}
+
+```ts
+replicaId?: string;
+```
+
+Defined in: [coordination/MemoryCoordinator.ts:145](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/MemoryCoordinator.ts#L145)
+
+This replica's id. Default: a random UUID.

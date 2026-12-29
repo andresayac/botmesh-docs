@@ -1,0 +1,156 @@
+---
+title: "RecordedSpan"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/recordingTracer.ts:28](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L28)
+
+One recorded span.
+
+## Properties
+
+### name {#name}
+
+```ts
+readonly name: string;
+```
+
+Defined in: [testing/recordingTracer.ts:29](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L29)
+
+***
+
+### kind {#kind}
+
+```ts
+readonly kind: SpanKind;
+```
+
+Defined in: [testing/recordingTracer.ts:30](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L30)
+
+***
+
+### traceId {#traceid}
+
+```ts
+readonly traceId: string;
+```
+
+Defined in: [testing/recordingTracer.ts:31](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L31)
+
+***
+
+### spanId {#spanid}
+
+```ts
+readonly spanId: string;
+```
+
+Defined in: [testing/recordingTracer.ts:32](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L32)
+
+***
+
+### parentId? {#parentid}
+
+```ts
+readonly parentId?: string;
+```
+
+Defined in: [testing/recordingTracer.ts:34](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L34)
+
+`spanId` of the parent; `undefined` for a root span.
+
+***
+
+### attributes {#attributes}
+
+```ts
+readonly attributes: Record<string, TraceAttributeValue>;
+```
+
+Defined in: [testing/recordingTracer.ts:35](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L35)
+
+***
+
+### events {#events}
+
+```ts
+readonly events: object[];
+```
+
+Defined in: [testing/recordingTracer.ts:36](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L36)
+
+#### name
+
+```ts
+name: string;
+```
+
+#### attributes?
+
+```ts
+attributes?: TraceAttributes;
+```
+
+***
+
+### exceptions {#exceptions}
+
+```ts
+readonly exceptions: SpanException[];
+```
+
+Defined in: [testing/recordingTracer.ts:37](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L37)
+
+***
+
+### links {#links}
+
+```ts
+readonly links: SpanLink[];
+```
+
+Defined in: [testing/recordingTracer.ts:38](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L38)
+
+***
+
+### status {#status}
+
+```ts
+status: SpanStatus;
+```
+
+Defined in: [testing/recordingTracer.ts:39](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L39)
+
+***
+
+### startOrder {#startorder}
+
+```ts
+readonly startOrder: number;
+```
+
+Defined in: [testing/recordingTracer.ts:41](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L41)
+
+Order of `startSpan` calls (0-based).
+
+***
+
+### endOrder? {#endorder}
+
+```ts
+endOrder?: number;
+```
+
+Defined in: [testing/recordingTracer.ts:43](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L43)
+
+Order of `end` calls; `undefined` while the span is open.
+
+***
+
+### ended {#ended}
+
+```ts
+readonly ended: boolean;
+```
+
+Defined in: [testing/recordingTracer.ts:44](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/recordingTracer.ts#L44)

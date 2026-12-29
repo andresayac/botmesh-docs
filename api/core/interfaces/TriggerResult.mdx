@@ -1,0 +1,61 @@
+---
+title: "TriggerResult"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [ops/trigger.ts:60](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/trigger.ts#L60)
+
+What `bot.trigger()` resolves to once the conversation is entered, or the
+`reason` it was not.
+
+## Properties
+
+### started {#started}
+
+```ts
+started: boolean;
+```
+
+Defined in: [ops/trigger.ts:62](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/trigger.ts#L62)
+
+`true` when the conversation was entered (it keeps running after this resolves).
+
+***
+
+### name {#name}
+
+```ts
+name: string;
+```
+
+Defined in: [ops/trigger.ts:63](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/trigger.ts#L63)
+
+***
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [ops/trigger.ts:64](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/trigger.ts#L64)
+
+***
+
+### userId {#userid}
+
+```ts
+userId: string;
+```
+
+Defined in: [ops/trigger.ts:65](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/trigger.ts#L65)
+
+***
+
+### reason? {#reason}
+
+```ts
+reason?: TriggerSkipReason;
+```
+
+Defined in: [ops/trigger.ts:66](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/trigger.ts#L66)

@@ -1,0 +1,59 @@
+---
+title: "TranscriptMessageSource"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [testing/transcripts/format.ts:379](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L379)
+
+Minimal slice of `IStore` needed by [transcriptFromStore](/api/core/functions/transcriptFromStore).
+
+## Methods
+
+### getMessagesByChat() {#getmessagesbychat}
+
+```ts
+getMessagesByChat(chatId, limit?): Promise<StoredMessage[]>;
+```
+
+Defined in: [testing/transcripts/format.ts:380](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L380)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+| `limit?` | `number` |
+
+#### Returns
+
+`Promise`\<[`StoredMessage`](/api/core/interfaces/StoredMessage)[]\>
+
+***
+
+### getChat()? {#getchat}
+
+```ts
+getChat?(chatId): Promise<
+  | {
+  kind?: string;
+}
+| undefined>;
+```
+
+Defined in: [testing/transcripts/format.ts:382](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L382)
+
+Used to detect group chats when `isGroup` is not given.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `chatId` | `string` |
+
+#### Returns
+
+`Promise`\<
+  \| \{
+  `kind?`: `string`;
+\}
+  \| `undefined`\>

@@ -1,0 +1,34 @@
+---
+title: "LoadMediaOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/context.ts:291](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/context.ts#L291)
+
+Options of [loadMediaOf](/api/core/functions/loadMediaOf).
+
+## Properties
+
+### maxBytes? {#maxbytes}
+
+```ts
+maxBytes?: number;
+```
+
+Defined in: [core/context.ts:297](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/context.ts#L297)
+
+Refuse media larger than this many bytes with a `MediaTooLargeError`: checked
+against the size the provider declared (before downloading anything) and
+while reading the download, which is cut as soon as it goes over. Default: no cap.
+
+***
+
+### throwOnError? {#throwonerror}
+
+```ts
+throwOnError?: boolean;
+```
+
+Defined in: [core/context.ts:299](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/context.ts#L299)
+
+Reject with the download error instead of resolving `undefined`. Default `false`.

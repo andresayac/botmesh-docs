@@ -1,0 +1,90 @@
+---
+title: "FlowGraphFlow"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [flows/describe.ts:228](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L228)
+
+A registered conversation: a DSL flow or an opaque async conversation.
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [flows/describe.ts:230](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L230)
+
+Graph id (`f0`, `f1`, …) — also the Mermaid subgraph/node id.
+
+***
+
+### name {#name}
+
+```ts
+name: string;
+```
+
+Defined in: [flows/describe.ts:232](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L232)
+
+Conversation name (`CompiledFlow.id` for DSL flows).
+
+***
+
+### kind {#kind}
+
+```ts
+kind: "conversation" | "flow";
+```
+
+Defined in: [flows/describe.ts:233](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L233)
+
+***
+
+### entry {#entry}
+
+```ts
+entry: string;
+```
+
+Defined in: [flows/describe.ts:235](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L235)
+
+Node id where the flow starts (`f0_in` for flows, the single node for conversations).
+
+***
+
+### triggers {#triggers}
+
+```ts
+triggers: TriggerInfo[];
+```
+
+Defined in: [flows/describe.ts:237](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L237)
+
+Triggers routed to this conversation (empty = no trigger).
+
+***
+
+### timeoutMs? {#timeoutms}
+
+```ts
+timeoutMs?: number;
+```
+
+Defined in: [flows/describe.ts:239](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L239)
+
+Flow-level `.timeout()` in ms.
+
+***
+
+### persistent {#persistent}
+
+```ts
+persistent: boolean;
+```
+
+Defined in: [flows/describe.ts:241](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L241)
+
+Whether the flow is `.persistent()`.

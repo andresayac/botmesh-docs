@@ -1,0 +1,77 @@
+---
+title: "PluralForms"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [i18n/types.ts:28](https://github.com/andresayac/botmesh/blob/main/packages/core/src/i18n/types.ts#L28)
+
+Plural variants of one message, picked with `params.count`
+(`Intl.PluralRules` of the active language). `other` is required; `zero`
+also matches an exact `count === 0` even in languages whose rules have no
+zero category (es, en).
+
+## Example
+
+```ts
+{ zero: 'Sin artículos', one: '{count} artículo', other: '{count} artículos' }
+```
+
+## Properties
+
+### zero? {#zero}
+
+```ts
+zero?: string;
+```
+
+Defined in: [i18n/types.ts:29](https://github.com/andresayac/botmesh/blob/main/packages/core/src/i18n/types.ts#L29)
+
+***
+
+### one? {#one}
+
+```ts
+one?: string;
+```
+
+Defined in: [i18n/types.ts:30](https://github.com/andresayac/botmesh/blob/main/packages/core/src/i18n/types.ts#L30)
+
+***
+
+### two? {#two}
+
+```ts
+two?: string;
+```
+
+Defined in: [i18n/types.ts:31](https://github.com/andresayac/botmesh/blob/main/packages/core/src/i18n/types.ts#L31)
+
+***
+
+### few? {#few}
+
+```ts
+few?: string;
+```
+
+Defined in: [i18n/types.ts:32](https://github.com/andresayac/botmesh/blob/main/packages/core/src/i18n/types.ts#L32)
+
+***
+
+### many? {#many}
+
+```ts
+many?: string;
+```
+
+Defined in: [i18n/types.ts:33](https://github.com/andresayac/botmesh/blob/main/packages/core/src/i18n/types.ts#L33)
+
+***
+
+### other {#other}
+
+```ts
+other: string;
+```
+
+Defined in: [i18n/types.ts:34](https://github.com/andresayac/botmesh/blob/main/packages/core/src/i18n/types.ts#L34)

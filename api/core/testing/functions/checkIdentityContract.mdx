@@ -1,0 +1,30 @@
+---
+title: "checkIdentityContract()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function checkIdentityContract(
+   events, 
+   expectations?, 
+   options?
+): IdentityViolation[];
+```
+
+Defined in: [testing/identityContract.ts:150](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/identityContract.ts#L150)
+
+Check normalized events against the identity stability contract and return
+every violation (empty array = conforming). Non-identity events (connection,
+status, …) are skipped but keep their index.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `events` | readonly [`IdentityEventInput`](/api/core/testing/type-aliases/IdentityEventInput)[] |
+| `expectations?` | [`IdentityExpectations`](/api/core/testing/type-aliases/IdentityExpectations) |
+| `options?` | [`IdentityContractOptions`](/api/core/testing/interfaces/IdentityContractOptions) |
+
+## Returns
+
+[`IdentityViolation`](/api/core/testing/interfaces/IdentityViolation)[]

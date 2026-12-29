@@ -1,0 +1,22 @@
+---
+title: "checkCapabilityContract()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function checkCapabilityContract(provider): CapabilityViolation[];
+```
+
+Defined in: [testing/capabilityContract.ts:70](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/capabilityContract.ts#L70)
+
+Check a provider instance against the capability contract; empty array = conforming.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `provider` | `Pick`\<[`IProvider`](/api/core/interfaces/IProvider)\<`unknown`\>, `"capabilities"`\> & `Partial`\<[`IProvider`](/api/core/interfaces/IProvider)\<`unknown`\>\> |
+
+## Returns
+
+[`CapabilityViolation`](/api/core/testing/interfaces/CapabilityViolation)[]

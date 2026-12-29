@@ -1,0 +1,80 @@
+---
+title: "TRACE_ATTR"
+description: "Variable exported by @botmesh/core."
+---
+
+```ts
+const TRACE_ATTR: object;
+```
+
+Defined in: [telemetry/attributes.ts:12](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L12)
+
+Every span name and attribute key the core and `@botmesh/ai` write, in one place (so a
+rename of the OpenTelemetry semantic conventions is a one-line change). The `gen_ai.*`
+keys follow the OpenTelemetry GenAI conventions (experimental).
+
+## Type Declaration
+
+| Name | Type | Default value | Description | Defined in |
+| ------ | ------ | ------ | ------ | ------ |
+| <a id="property-botid"></a> `botId` | `"bot.id"` | `'bot.id'` | - | [telemetry/attributes.ts:14](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L14) |
+| <a id="property-providerid"></a> `providerId` | `"bot.provider.id"` | `'bot.provider.id'` | - | [telemetry/attributes.ts:15](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L15) |
+| <a id="property-eventkind"></a> `eventKind` | `"bot.event.kind"` | `'bot.event.kind'` | - | [telemetry/attributes.ts:16](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L16) |
+| <a id="property-messagetype"></a> `messageType` | `"bot.message.type"` | `'bot.message.type'` | - | [telemetry/attributes.ts:17](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L17) |
+| <a id="property-chatkind"></a> `chatKind` | `"bot.chat.kind"` | `'bot.chat.kind'` | - | [telemetry/attributes.ts:18](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L18) |
+| <a id="property-chatid"></a> `chatId` | `"bot.chat.id"` | `'bot.chat.id'` | - | [telemetry/attributes.ts:19](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L19) |
+| <a id="property-senderid"></a> `senderId` | `"bot.sender.id"` | `'bot.sender.id'` | - | [telemetry/attributes.ts:20](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L20) |
+| <a id="property-messageid"></a> `messageId` | `"bot.message.id"` | `'bot.message.id'` | - | [telemetry/attributes.ts:21](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L21) |
+| <a id="property-inboundoutcome"></a> `inboundOutcome` | `"bot.inbound.outcome"` | `'bot.inbound.outcome'` | - | [telemetry/attributes.ts:22](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L22) |
+| <a id="property-queuewaitms"></a> `queueWaitMs` | `"bot.queue.wait_ms"` | `'bot.queue.wait_ms'` | - | [telemetry/attributes.ts:23](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L23) |
+| <a id="property-dispatchstage"></a> `dispatchStage` | `"bot.dispatch.stage"` | `'bot.dispatch.stage'` | - | [telemetry/attributes.ts:24](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L24) |
+| <a id="property-handlerstage"></a> `handlerStage` | `"bot.handler.stage"` | `'bot.handler.stage'` | - | [telemetry/attributes.ts:25](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L25) |
+| <a id="property-matcherkind"></a> `matcherKind` | `"bot.matcher.kind"` | `'bot.matcher.kind'` | - | [telemetry/attributes.ts:26](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L26) |
+| <a id="property-commandname"></a> `commandName` | `"bot.command.name"` | `'bot.command.name'` | - | [telemetry/attributes.ts:27](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L27) |
+| <a id="property-flowid"></a> `flowId` | `"bot.flow.id"` | `'bot.flow.id'` | - | [telemetry/attributes.ts:28](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L28) |
+| <a id="property-conversationid"></a> `conversationId` | `"bot.conversation.id"` | `'bot.conversation.id'` | - | [telemetry/attributes.ts:29](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L29) |
+| <a id="property-conversationname"></a> `conversationName` | `"bot.conversation.name"` | `'bot.conversation.name'` | - | [telemetry/attributes.ts:30](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L30) |
+| <a id="property-conversationreason"></a> `conversationReason` | `"bot.conversation.reason"` | `'bot.conversation.reason'` | - | [telemetry/attributes.ts:31](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L31) |
+| <a id="property-conversationoutcome"></a> `conversationOutcome` | `"bot.conversation.outcome"` | `'bot.conversation.outcome'` | - | [telemetry/attributes.ts:32](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L32) |
+| <a id="property-conversationparked"></a> `conversationParked` | `"bot.conversation.parked"` | `'bot.conversation.parked'` | - | [telemetry/attributes.ts:33](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L33) |
+| <a id="property-conversationgoto"></a> `conversationGoto` | `"bot.conversation.goto"` | `'bot.conversation.goto'` | - | [telemetry/attributes.ts:34](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L34) |
+| <a id="property-triggername"></a> `triggerName` | `"bot.trigger.name"` | `'bot.trigger.name'` | - | [telemetry/attributes.ts:35](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L35) |
+| <a id="property-triggerresult"></a> `triggerResult` | `"bot.trigger.result"` | `'bot.trigger.result'` | - | [telemetry/attributes.ts:36](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L36) |
+| <a id="property-broadcastrecipients"></a> `broadcastRecipients` | `"bot.broadcast.recipients"` | `'bot.broadcast.recipients'` | - | [telemetry/attributes.ts:37](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L37) |
+| <a id="property-pacems"></a> `paceMs` | `"bot.pace.ms"` | `'bot.pace.ms'` | - | [telemetry/attributes.ts:38](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L38) |
+| <a id="property-contentkind"></a> `contentKind` | `"bot.content.kind"` | `'bot.content.kind'` | - | [telemetry/attributes.ts:39](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L39) |
+| <a id="property-sendorigin"></a> `sendOrigin` | `"bot.send.origin"` | `'bot.send.origin'` | - | [telemetry/attributes.ts:40](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L40) |
+| <a id="property-sendoutcome"></a> `sendOutcome` | `"bot.send.outcome"` | `'bot.send.outcome'` | - | [telemetry/attributes.ts:41](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L41) |
+| <a id="property-sendedit"></a> `sendEdit` | `"bot.send.edit"` | `'bot.send.edit'` | - | [telemetry/attributes.ts:42](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L42) |
+| <a id="property-sendstream"></a> `sendStream` | `"bot.send.stream"` | `'bot.send.stream'` | - | [telemetry/attributes.ts:43](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L43) |
+| <a id="property-errortype"></a> `errorType` | `"error.type"` | `'error.type'` | - | [telemetry/attributes.ts:44](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L44) |
+| <a id="property-lifecyclestep"></a> `lifecycleStep` | `"bot.lifecycle.step"` | `'bot.lifecycle.step'` | Lifecycle step (`storage`, `transport`, `durability`…) and what it was doing. | [telemetry/attributes.ts:46](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L46) |
+| <a id="property-lifecyclephase"></a> `lifecyclePhase` | `"bot.lifecycle.phase"` | `'bot.lifecycle.phase'` | - | [telemetry/attributes.ts:47](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L47) |
+| <a id="property-linkreason"></a> `linkReason` | `"bot.link.reason"` | `'bot.link.reason'` | Attribute of a span LINK: why it was linked (`'resume'`: a checkpoint carried from another process). | [telemetry/attributes.ts:49](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L49) |
+| <a id="property-taskid"></a> `taskId` | `"bot.task.id"` | `'bot.task.id'` | - | [telemetry/attributes.ts:51](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L51) |
+| <a id="property-taskkind"></a> `taskKind` | `"bot.task.kind"` | `'bot.task.kind'` | - | [telemetry/attributes.ts:52](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L52) |
+| <a id="property-taskdurable"></a> `taskDurable` | `"bot.task.durable"` | `'bot.task.durable'` | - | [telemetry/attributes.ts:53](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L53) |
+| <a id="property-taskcron"></a> `taskCron` | `"bot.task.cron"` | `'bot.task.cron'` | - | [telemetry/attributes.ts:54](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L54) |
+| <a id="property-taskintervalms"></a> `taskIntervalMs` | `"bot.task.interval_ms"` | `'bot.task.interval_ms'` | - | [telemetry/attributes.ts:55](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L55) |
+| <a id="property-tasktimezone"></a> `taskTimeZone` | `"bot.task.time_zone"` | `'bot.task.time_zone'` | - | [telemetry/attributes.ts:56](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L56) |
+| <a id="property-taskscheduledat"></a> `taskScheduledAt` | `"bot.task.scheduled_at"` | `'bot.task.scheduled_at'` | - | [telemetry/attributes.ts:57](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L57) |
+| <a id="property-taskmissed"></a> `taskMissed` | `"bot.task.missed"` | `'bot.task.missed'` | - | [telemetry/attributes.ts:58](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L58) |
+| <a id="property-taskfencingtoken"></a> `taskFencingToken` | `"bot.task.fencing_token"` | `'bot.task.fencing_token'` | - | [telemetry/attributes.ts:59](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L59) |
+| <a id="property-schedulerrole"></a> `schedulerRole` | `"bot.scheduler.role"` | `'bot.scheduler.role'` | - | [telemetry/attributes.ts:60](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L60) |
+| <a id="property-schedulerowner"></a> `schedulerOwner` | `"bot.scheduler.owner"` | `'bot.scheduler.owner'` | - | [telemetry/attributes.ts:61](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L61) |
+| <a id="property-genaioperation"></a> `genAiOperation` | `"gen_ai.operation.name"` | `'gen_ai.operation.name'` | - | [telemetry/attributes.ts:63](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L63) |
+| <a id="property-genaiprovider"></a> `genAiProvider` | `"gen_ai.provider.name"` | `'gen_ai.provider.name'` | - | [telemetry/attributes.ts:64](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L64) |
+| <a id="property-genairequestmodel"></a> `genAiRequestModel` | `"gen_ai.request.model"` | `'gen_ai.request.model'` | - | [telemetry/attributes.ts:65](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L65) |
+| <a id="property-genairequestmaxtokens"></a> `genAiRequestMaxTokens` | `"gen_ai.request.max_tokens"` | `'gen_ai.request.max_tokens'` | - | [telemetry/attributes.ts:66](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L66) |
+| <a id="property-genairesponsemodel"></a> `genAiResponseModel` | `"gen_ai.response.model"` | `'gen_ai.response.model'` | - | [telemetry/attributes.ts:67](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L67) |
+| <a id="property-genaiinputtokens"></a> `genAiInputTokens` | `"gen_ai.usage.input_tokens"` | `'gen_ai.usage.input_tokens'` | - | [telemetry/attributes.ts:68](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L68) |
+| <a id="property-genaioutputtokens"></a> `genAiOutputTokens` | `"gen_ai.usage.output_tokens"` | `'gen_ai.usage.output_tokens'` | - | [telemetry/attributes.ts:69](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L69) |
+| <a id="property-genaifinishreasons"></a> `genAiFinishReasons` | `"gen_ai.response.finish_reasons"` | `'gen_ai.response.finish_reasons'` | - | [telemetry/attributes.ts:70](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L70) |
+| <a id="property-genaitoolname"></a> `genAiToolName` | `"gen_ai.tool.name"` | `'gen_ai.tool.name'` | - | [telemetry/attributes.ts:71](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L71) |
+| <a id="property-genaitoolcallid"></a> `genAiToolCallId` | `"gen_ai.tool.call.id"` | `'gen_ai.tool.call.id'` | - | [telemetry/attributes.ts:72](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L72) |
+| <a id="property-aipurpose"></a> `aiPurpose` | `"bot.ai.purpose"` | `'bot.ai.purpose'` | - | [telemetry/attributes.ts:73](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L73) |
+| <a id="property-aistep"></a> `aiStep` | `"bot.ai.step"` | `'bot.ai.step'` | - | [telemetry/attributes.ts:74](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L74) |
+| <a id="property-aistreamed"></a> `aiStreamed` | `"bot.ai.streamed"` | `'bot.ai.streamed'` | - | [telemetry/attributes.ts:75](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L75) |
+| <a id="property-aicancelled"></a> `aiCancelled` | `"bot.ai.cancelled"` | `'bot.ai.cancelled'` | - | [telemetry/attributes.ts:76](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L76) |
+| <a id="property-aitooloutcome"></a> `aiToolOutcome` | `"bot.ai.tool.outcome"` | `'bot.ai.tool.outcome'` | - | [telemetry/attributes.ts:77](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L77) |
+| <a id="property-airagchunks"></a> `aiRagChunks` | `"bot.ai.rag.chunks"` | `'bot.ai.rag.chunks'` | - | [telemetry/attributes.ts:78](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/attributes.ts#L78) |

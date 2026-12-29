@@ -1,0 +1,54 @@
+---
+title: "SubjectDataHandler"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/subjectData.ts:39](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L39)
+
+How a plugin (or any host code) takes part in `bot.exportSubject()` and
+`bot.deleteSubject()` with the personal data it keeps itself. Register it with
+`ctx.onSubjectData()` inside `install()`.
+
+## Methods
+
+### export()? {#export}
+
+```ts
+export?(subject): unknown;
+```
+
+Defined in: [core/subjectData.ts:41](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L41)
+
+What is kept about the person, as JSON-friendly data; `undefined` for nothing.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `subject` | [`SubjectRef`](/api/core/interfaces/SubjectRef) |
+
+#### Returns
+
+`unknown`
+
+***
+
+### erase() {#erase}
+
+```ts
+erase(subject): number | Promise<number>;
+```
+
+Defined in: [core/subjectData.ts:43](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/subjectData.ts#L43)
+
+Erase it. Resolves with how many records went.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `subject` | [`SubjectRef`](/api/core/interfaces/SubjectRef) |
+
+#### Returns
+
+`number` \| `Promise`\<`number`\>

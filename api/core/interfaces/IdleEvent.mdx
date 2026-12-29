@@ -1,0 +1,44 @@
+---
+title: "IdleEvent"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/idle.ts:36](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/idle.ts#L36)
+
+What an idle handler learns about the quiet chat.
+
+## Properties
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [core/idle.ts:38](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/idle.ts#L38)
+
+Chat that went quiet (`ctx.from` of its last processed inbound message).
+
+***
+
+### idleMs {#idlems}
+
+```ts
+idleMs: number;
+```
+
+Defined in: [core/idle.ts:40](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/idle.ts#L40)
+
+The registered idle period, in milliseconds.
+
+***
+
+### lastActivityAt {#lastactivityat}
+
+```ts
+lastActivityAt: number;
+```
+
+Defined in: [core/idle.ts:42](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/idle.ts#L42)
+
+Epoch ms when that last inbound message was processed (the period started then).

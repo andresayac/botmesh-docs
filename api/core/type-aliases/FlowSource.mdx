@@ -1,0 +1,19 @@
+---
+title: "FlowSource"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type FlowSource = 
+  | FlowInventoryProvider
+  | FlowInventory
+  | ReadonlyArray<
+  | FlowBuilder
+| CompiledFlow>;
+```
+
+Defined in: [flows/inventory.ts:65](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/inventory.ts#L65)
+
+What `describeFlows()` / `lintFlows()` accept: a `Bot` (or any
+[FlowInventoryProvider](/api/core/interfaces/FlowInventoryProvider)), a ready [FlowInventory](/api/core/interfaces/FlowInventory), or a plain list of
+flows — each one is then treated as `bot.use(flow)` (routed by its own trigger).

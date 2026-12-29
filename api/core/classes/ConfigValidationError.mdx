@@ -1,0 +1,72 @@
+---
+title: "ConfigValidationError"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [utils/validateConfig.ts:28](https://github.com/andresayac/botmesh/blob/main/packages/core/src/utils/validateConfig.ts#L28)
+
+A `BotConfig` option with an invalid value; `field` is the option's dotted path (`'durability.pollMs'`).
+
+## Extends
+
+- `Error`
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new ConfigValidationError(
+   field, 
+   expected, 
+   received
+): ConfigValidationError;
+```
+
+Defined in: [utils/validateConfig.ts:29](https://github.com/andresayac/botmesh/blob/main/packages/core/src/utils/validateConfig.ts#L29)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `field` | `string` |
+| `expected` | `string` |
+| `received` | `unknown` |
+
+#### Returns
+
+`ConfigValidationError`
+
+#### Overrides
+
+`Error.constructor`
+
+## Properties
+
+### field {#field}
+
+```ts
+readonly field: string;
+```
+
+Defined in: [utils/validateConfig.ts:30](https://github.com/andresayac/botmesh/blob/main/packages/core/src/utils/validateConfig.ts#L30)
+
+***
+
+### expected {#expected}
+
+```ts
+readonly expected: string;
+```
+
+Defined in: [utils/validateConfig.ts:31](https://github.com/andresayac/botmesh/blob/main/packages/core/src/utils/validateConfig.ts#L31)
+
+***
+
+### received {#received}
+
+```ts
+readonly received: unknown;
+```
+
+Defined in: [utils/validateConfig.ts:32](https://github.com/andresayac/botmesh/blob/main/packages/core/src/utils/validateConfig.ts#L32)

@@ -1,0 +1,78 @@
+---
+title: "HandoverContext"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [coordination/types.ts:294](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L294)
+
+The minimal context a [HandoverFallback](/api/core/type-aliases/HandoverFallback) receives (in a Bot it is the full `MessageContext`).
+
+## Properties
+
+### from {#from}
+
+```ts
+from: string;
+```
+
+Defined in: [coordination/types.ts:295](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L295)
+
+***
+
+### sender {#sender}
+
+```ts
+sender: string;
+```
+
+Defined in: [coordination/types.ts:296](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L296)
+
+***
+
+### body {#body}
+
+```ts
+body: string;
+```
+
+Defined in: [coordination/types.ts:297](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L297)
+
+***
+
+### type {#type}
+
+```ts
+type: string;
+```
+
+Defined in: [coordination/types.ts:298](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L298)
+
+***
+
+### isGroup {#isgroup}
+
+```ts
+isGroup: boolean;
+```
+
+Defined in: [coordination/types.ts:299](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L299)
+
+## Methods
+
+### reply() {#reply}
+
+```ts
+reply(text): Promise<unknown>;
+```
+
+Defined in: [coordination/types.ts:300](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L300)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `text` | `string` |
+
+#### Returns
+
+`Promise`\<`unknown`\>

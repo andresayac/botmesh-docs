@@ -1,0 +1,32 @@
+---
+title: "LintOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [flows/lint.ts:94](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/lint.ts#L94)
+
+Options for [lintFlows](/api/core/functions/lintFlows) / `bot.lint()`.
+
+## Properties
+
+### minSeverity? {#minseverity}
+
+```ts
+minSeverity?: LintSeverity;
+```
+
+Defined in: [flows/lint.ts:96](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/lint.ts#L96)
+
+Drop diagnostics below this severity (default `'info'`: keep everything).
+
+***
+
+### rules? {#rules}
+
+```ts
+rules?: Partial<Record<LintCode, boolean>>;
+```
+
+Defined in: [flows/lint.ts:98](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/lint.ts#L98)
+
+Turn individual rules off, e.g. `{ 'missing-timeout': false }`. Rules are on by default.

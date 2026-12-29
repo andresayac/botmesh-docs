@@ -1,0 +1,102 @@
+---
+title: "BroadcastResult"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [ops/broadcast.ts:78](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L78)
+
+What `bot.broadcast()` resolves to: counts, failures and the accepted sends.
+
+## Properties
+
+### total {#total}
+
+```ts
+total: number;
+```
+
+Defined in: [ops/broadcast.ts:80](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L80)
+
+Distinct chats targeted (duplicate ids are sent once).
+
+***
+
+### sent {#sent}
+
+```ts
+sent: number;
+```
+
+Defined in: [ops/broadcast.ts:82](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L82)
+
+Chats the provider accepted.
+
+***
+
+### failed {#failed}
+
+```ts
+failed: number;
+```
+
+Defined in: [ops/broadcast.ts:84](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L84)
+
+Chats whose send failed for good.
+
+***
+
+### skipped {#skipped}
+
+```ts
+skipped: number;
+```
+
+Defined in: [ops/broadcast.ts:86](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L86)
+
+Chats a `before('send')` hook skipped (counted neither as sent nor failed).
+
+***
+
+### errors {#errors}
+
+```ts
+errors: BroadcastFailure[];
+```
+
+Defined in: [ops/broadcast.ts:87](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L87)
+
+***
+
+### messages {#messages}
+
+```ts
+messages: SentMessage<unknown>[];
+```
+
+Defined in: [ops/broadcast.ts:89](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L89)
+
+The accepted sends, in completion order.
+
+***
+
+### cancelled {#cancelled}
+
+```ts
+cancelled: boolean;
+```
+
+Defined in: [ops/broadcast.ts:91](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L91)
+
+`true` when `signal` aborted the broadcast before every chat was attempted.
+
+***
+
+### pending {#pending}
+
+```ts
+pending: string[];
+```
+
+Defined in: [ops/broadcast.ts:93](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/broadcast.ts#L93)
+
+Chats never attempted because of the abort.

@@ -1,0 +1,243 @@
+---
+title: "StoredMessage"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:1385](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1385)
+
+A message as kept in the store's per-chat log.
+
+## Properties
+
+### ref {#ref}
+
+```ts
+ref: MessageRef;
+```
+
+Defined in: [core/provider.ts:1386](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1386)
+
+***
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [core/provider.ts:1387](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1387)
+
+***
+
+### senderId? {#senderid}
+
+```ts
+senderId?: string;
+```
+
+Defined in: [core/provider.ts:1388](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1388)
+
+***
+
+### tenantId? {#tenantid}
+
+```ts
+tenantId?: string;
+```
+
+Defined in: [core/provider.ts:1389](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1389)
+
+***
+
+### environmentId? {#environmentid}
+
+```ts
+environmentId?: string;
+```
+
+Defined in: [core/provider.ts:1390](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1390)
+
+***
+
+### botId? {#botid}
+
+```ts
+botId?: string;
+```
+
+Defined in: [core/provider.ts:1391](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1391)
+
+***
+
+### providerId? {#providerid}
+
+```ts
+providerId?: string;
+```
+
+Defined in: [core/provider.ts:1392](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1392)
+
+***
+
+### connectionId? {#connectionid}
+
+```ts
+connectionId?: string;
+```
+
+Defined in: [core/provider.ts:1393](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1393)
+
+***
+
+### timestamp {#timestamp}
+
+```ts
+timestamp: number;
+```
+
+Defined in: [core/provider.ts:1394](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1394)
+
+***
+
+### type {#type}
+
+```ts
+type: 
+  | MessageType
+  | "reaction"
+  | "native"
+  | "card"
+  | "template";
+```
+
+Defined in: [core/provider.ts:1395](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1395)
+
+***
+
+### body? {#body}
+
+```ts
+body?: string;
+```
+
+Defined in: [core/provider.ts:1396](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1396)
+
+***
+
+### fromMe? {#fromme}
+
+```ts
+fromMe?: boolean;
+```
+
+Defined in: [core/provider.ts:1397](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1397)
+
+***
+
+### direction? {#direction}
+
+```ts
+direction?: "inbound" | "outbound";
+```
+
+Defined in: [core/provider.ts:1398](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1398)
+
+***
+
+### status? {#status}
+
+```ts
+status?: "failed" | "sent" | "delivered" | "read" | "received" | "queued";
+```
+
+Defined in: [core/provider.ts:1399](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1399)
+
+***
+
+### error? {#error}
+
+```ts
+error?: object;
+```
+
+Defined in: [core/provider.ts:1400](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1400)
+
+#### code?
+
+```ts
+code?: string | number;
+```
+
+#### message?
+
+```ts
+message?: string;
+```
+
+***
+
+### quoted? {#quoted}
+
+```ts
+quoted?: MessageRef;
+```
+
+Defined in: [core/provider.ts:1401](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1401)
+
+***
+
+### location? {#location}
+
+```ts
+location?: InboundLocation;
+```
+
+Defined in: [core/provider.ts:1403](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1403)
+
+Normalized shared location of an inbound `location` message (see [InboundMessage.location](/api/core/interfaces/InboundMessage#location)).
+
+***
+
+### contacts? {#contacts}
+
+```ts
+contacts?: InboundContact[];
+```
+
+Defined in: [core/provider.ts:1405](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1405)
+
+Contact cards of an inbound `contact` message (see [InboundMessage.contacts](/api/core/interfaces/InboundMessage#contacts)).
+
+***
+
+### threadId? {#threadid}
+
+```ts
+threadId?: string;
+```
+
+Defined in: [core/provider.ts:1407](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1407)
+
+Topic or thread of the chat (see [ChatInfo.threadId](/api/core/interfaces/ChatInfo#threadid)).
+
+***
+
+### deletedAt? {#deletedat}
+
+```ts
+deletedAt?: number;
+```
+
+Defined in: [core/provider.ts:1409](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1409)
+
+When the message was deleted for everyone (epoch ms); its content is gone unless `BotConfig.deletedMessages` is `'keep'`.
+
+***
+
+### raw? {#raw}
+
+```ts
+raw?: unknown;
+```
+
+Defined in: [core/provider.ts:1410](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L1410)

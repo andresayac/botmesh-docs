@@ -1,0 +1,60 @@
+---
+title: "SendResult<TRaw>"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:583](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L583)
+
+Result of a send. Opaque `ref` — no faked remoteJid/fromMe triple.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-traw"></a> `TRaw` | `unknown` |
+
+## Properties
+
+### ref {#ref}
+
+```ts
+ref: MessageRef;
+```
+
+Defined in: [core/provider.ts:584](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L584)
+
+***
+
+### raw? {#raw}
+
+```ts
+raw?: TRaw;
+```
+
+Defined in: [core/provider.ts:585](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L585)
+
+***
+
+### skipped? {#skipped}
+
+```ts
+skipped?: boolean;
+```
+
+Defined in: [core/provider.ts:587](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L587)
+
+True when a before('send') hook aborted; nothing was transmitted.
+
+***
+
+### parts? {#parts}
+
+```ts
+parts?: MessageRef[];
+```
+
+Defined in: [core/provider.ts:593](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L593)
+
+Set only when the core split a long text into several messages (see
+`BotConfig.splitLongText`): the ref of every part, in send order. `ref` and `raw`
+are then those of the last part.

@@ -1,0 +1,86 @@
+---
+title: "ChatTurn"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [coordination/types.ts:103](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L103)
+
+A granted per-key turn. The holder may run the key's work until [release](#release) or until [signal](#signal) aborts.
+
+## Properties
+
+### key {#key}
+
+```ts
+readonly key: string;
+```
+
+Defined in: [coordination/types.ts:104](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L104)
+
+***
+
+### fence {#fence}
+
+```ts
+readonly fence: number;
+```
+
+Defined in: [coordination/types.ts:105](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L105)
+
+***
+
+### previousHolder {#previousholder}
+
+```ts
+readonly previousHolder: string | null;
+```
+
+Defined in: [coordination/types.ts:111](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L111)
+
+Replica that held the previous turn of this key, `null` when unknown (first turn,
+or the key's history expired). When it is not this replica, any in-memory state
+this replica kept for the key (a waiting conversation) may be stale.
+
+***
+
+### signal {#signal}
+
+```ts
+readonly signal: AbortSignal;
+```
+
+Defined in: [coordination/types.ts:113](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L113)
+
+Aborts (with a [LeaseLostError](/api/core/classes/LeaseLostError) reason) when the turn is lost before release.
+
+## Methods
+
+### assertHeld() {#assertheld}
+
+```ts
+assertHeld(): void;
+```
+
+Defined in: [coordination/types.ts:115](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L115)
+
+Throws [LeaseLostError](/api/core/classes/LeaseLostError) when the turn was lost (cheap local check).
+
+#### Returns
+
+`void`
+
+***
+
+### release() {#release}
+
+```ts
+release(): Promise<void>;
+```
+
+Defined in: [coordination/types.ts:117](https://github.com/andresayac/botmesh/blob/main/packages/core/src/coordination/types.ts#L117)
+
+Hand the key to the next ticket (idempotent).
+
+#### Returns
+
+`Promise`\<`void`\>

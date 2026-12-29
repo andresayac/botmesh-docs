@@ -1,0 +1,26 @@
+---
+title: "assertInboundContract()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+```ts
+function assertInboundContract(events, options?): void;
+```
+
+Defined in: [testing/inboundContract.ts:166](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/inboundContract.ts#L166)
+
+Throw an [InboundContractError](/api/core/testing/classes/InboundContractError) listing every violation unless the events satisfy
+the inbound shape contract (see [checkInboundContract](/api/core/testing/functions/checkInboundContract)).
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `events` | readonly [`InboundContractInput`](/api/core/testing/type-aliases/InboundContractInput)[] |
+| `options?` | [`InboundContractOptions`](/api/core/testing/interfaces/InboundContractOptions) |
+
+## Returns
+
+`void`
+
+## Throws

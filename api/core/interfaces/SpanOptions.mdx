@@ -1,0 +1,61 @@
+---
+title: "SpanOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [telemetry/types.ts:103](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L103)
+
+Options of [BotTracer.startSpan](/api/core/interfaces/BotTracer#startspan) / [BotTracing.startSpan](/api/core/interfaces/BotTracing#startspan).
+
+## Properties
+
+### kind? {#kind}
+
+```ts
+kind?: SpanKind;
+```
+
+Defined in: [telemetry/types.ts:104](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L104)
+
+***
+
+### attributes? {#attributes}
+
+```ts
+attributes?: TraceAttributes;
+```
+
+Defined in: [telemetry/types.ts:105](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L105)
+
+***
+
+### parent? {#parent}
+
+```ts
+parent?: BotSpan | null;
+```
+
+Defined in: [telemetry/types.ts:110](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L110)
+
+`undefined` = the active span (the core's own context first, then the backend's);
+`null` = force a new root span.
+
+***
+
+### links? {#links}
+
+```ts
+links?: SpanLink[];
+```
+
+Defined in: [telemetry/types.ts:111](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L111)
+
+***
+
+### startTimeMs? {#starttimems}
+
+```ts
+startTimeMs?: number;
+```
+
+Defined in: [telemetry/types.ts:112](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L112)

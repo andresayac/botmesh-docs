@@ -1,0 +1,91 @@
+---
+title: "FormFieldBase"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [forms/types.ts:33](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L33)
+
+Properties shared by every [FormField](/api/core/type-aliases/FormField) variant.
+
+## Extended by
+
+- [`TextFormField`](/api/core/interfaces/TextFormField)
+- [`NumberFormField`](/api/core/interfaces/NumberFormField)
+- [`EmailFormField`](/api/core/interfaces/EmailFormField)
+- [`DateFormField`](/api/core/interfaces/DateFormField)
+- [`SelectFormField`](/api/core/interfaces/SelectFormField)
+- [`MultiSelectFormField`](/api/core/interfaces/MultiSelectFormField)
+- [`OptInFormField`](/api/core/interfaces/OptInFormField)
+
+## Properties
+
+### name {#name}
+
+```ts
+name: string;
+```
+
+Defined in: [forms/types.ts:38](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L38)
+
+Key of the answer in the form's values (and in `c.state` with `flatten`).
+Letters, digits and `_`, starting with a letter or `_` (`/^[A-Za-z_][A-Za-z0-9_]*$/`).
+
+***
+
+### label {#label}
+
+```ts
+label: string;
+```
+
+Defined in: [forms/types.ts:40](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L40)
+
+Short label shown next to the input (native) or used as the question (degraded).
+
+***
+
+### required? {#required}
+
+```ts
+required?: boolean;
+```
+
+Defined in: [forms/types.ts:42](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L42)
+
+Whether an answer is mandatory. Default `true` (`false` for `optin`).
+
+***
+
+### helper? {#helper}
+
+```ts
+helper?: string;
+```
+
+Defined in: [forms/types.ts:44](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L44)
+
+Extra hint under the input (native) / appended to the question (degraded).
+
+***
+
+### prompt? {#prompt}
+
+```ts
+prompt?: string;
+```
+
+Defined in: [forms/types.ts:46](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L46)
+
+Degraded mode only: full question text instead of `label` (+ `helper`).
+
+***
+
+### error? {#error}
+
+```ts
+error?: string;
+```
+
+Defined in: [forms/types.ts:48](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L48)
+
+Error message used when an answer for this field is invalid (overrides the built-in ones).

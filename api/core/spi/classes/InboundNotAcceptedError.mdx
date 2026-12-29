@@ -1,0 +1,61 @@
+---
+title: "InboundNotAcceptedError"
+description: "Class exported by @botmesh/core/spi."
+---
+
+Defined in: [core/inboundFeed.ts:21](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/inboundFeed.ts#L21)
+
+The bot did not take responsibility for an inbound event: the platform should deliver it again.
+
+- `'stopped'`: the bot is not running (or is stopping without a journal to keep the event).
+- `'failed'`: the event could not be recorded (the store or the journal is down); see `cause`.
+
+## Extends
+
+- `Error`
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new InboundNotAcceptedError(reason, options?): InboundNotAcceptedError;
+```
+
+Defined in: [core/inboundFeed.ts:24](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/inboundFeed.ts#L24)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `reason` | `"stopped"` \| `"failed"` |
+| `options?` | \{ `cause?`: `unknown`; \} |
+| `options.cause?` | `unknown` |
+
+#### Returns
+
+`InboundNotAcceptedError`
+
+#### Overrides
+
+`Error.constructor`
+
+## Properties
+
+### code {#code}
+
+```ts
+readonly code: "INBOUND_NOT_ACCEPTED" = 'INBOUND_NOT_ACCEPTED';
+```
+
+Defined in: [core/inboundFeed.ts:22](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/inboundFeed.ts#L22)
+
+***
+
+### reason {#reason}
+
+```ts
+readonly reason: "stopped" | "failed";
+```
+
+Defined in: [core/inboundFeed.ts:23](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/inboundFeed.ts#L23)

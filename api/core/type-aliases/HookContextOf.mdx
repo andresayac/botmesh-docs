@@ -1,0 +1,19 @@
+---
+title: "HookContextOf<E, TCtx>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type HookContextOf<E, TCtx> = E extends keyof HookContextMap ? HookContextMap[E] : TCtx;
+```
+
+Defined in: [core/types.ts:187](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L187)
+
+The context a hook on `E` receives: the [HookContextMap](/api/core/interfaces/HookContextMap) entry, else `TCtx` (default `unknown`).
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-e"></a> `E` *extends* [`HookEvent`](/api/core/type-aliases/HookEvent) | - |
+| <a id="type-parameter-tctx"></a> `TCtx` | `unknown` |

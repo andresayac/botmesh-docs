@@ -1,0 +1,34 @@
+---
+title: "addKeyword"
+description: "Variable exported by @botmesh/core."
+tag: "Deprecated"
+---
+
+```ts
+const addKeyword: <S>(trigger) => FlowBuilder<S> = flow;
+```
+
+Defined in: [flows/FlowBuilder.ts:261](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L261)
+
+Start a DSL flow. `S` optionally declares state the flow expects up front; `.ask()`,
+`.choose()` and `.use()` add the keys they capture, so `c.state` is typed without casts.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-__types"></a> `S` *extends* `object` | [`EmptyFlowState`](/api/core/type-aliases/EmptyFlowState) |
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `trigger` | [`Trigger`](/api/core/type-aliases/Trigger) |
+
+## Returns
+
+[`FlowBuilder`](/api/core/classes/FlowBuilder)\<`S`\>
+
+## Deprecated
+
+Use [flow](/api/core/functions/flow) (same function; the name kept for code migrated from bot-whatsapp/BuilderBot).

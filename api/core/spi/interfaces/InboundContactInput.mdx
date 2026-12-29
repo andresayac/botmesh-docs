@@ -1,0 +1,76 @@
+---
+title: "InboundContactInput"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [core/contacts.ts:13](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/contacts.ts#L13)
+
+Raw fields a provider read from its transport payload (any of them may be missing or junk).
+
+## Properties
+
+### name? {#name}
+
+```ts
+name?: unknown;
+```
+
+Defined in: [core/contacts.ts:14](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/contacts.ts#L14)
+
+***
+
+### phones? {#phones}
+
+```ts
+phones?: unknown;
+```
+
+Defined in: [core/contacts.ts:16](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/contacts.ts#L16)
+
+One phone or a list of them.
+
+***
+
+### userId? {#userid}
+
+```ts
+userId?: unknown;
+```
+
+Defined in: [core/contacts.ts:18](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/contacts.ts#L18)
+
+The contact's id on this transport, when it has one there.
+
+***
+
+### vcard? {#vcard}
+
+```ts
+vcard?: unknown;
+```
+
+Defined in: [core/contacts.ts:20](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/contacts.ts#L20)
+
+A vCard: fills the name and the phones the other fields do not give.
+
+***
+
+### userIdOf? {#useridof}
+
+```ts
+userIdOf?: (waId) => string;
+```
+
+Defined in: [core/contacts.ts:22](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/contacts.ts#L22)
+
+Builds `userId` from the WhatsApp id of the vCard (`TEL;waid=…`).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `waId` | `string` |
+
+#### Returns
+
+`string`

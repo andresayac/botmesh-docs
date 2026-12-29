@@ -1,0 +1,20 @@
+---
+title: "FieldCheck"
+description: "Type alias exported by @botmesh/core/spi."
+---
+
+```ts
+type FieldCheck = 
+  | {
+  ok: true;
+  value: FormValue | undefined;
+}
+  | {
+  ok: false;
+  message: string;
+};
+```
+
+Defined in: [forms/validate.ts:144](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/validate.ts#L144)
+
+Result of checking one answer.

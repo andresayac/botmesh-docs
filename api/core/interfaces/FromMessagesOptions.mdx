@@ -1,0 +1,45 @@
+---
+title: "FromMessagesOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [testing/transcripts/format.ts:322](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L322)
+
+Options for [transcriptFromMessages](/api/core/functions/transcriptFromMessages).
+
+## Properties
+
+### name? {#name}
+
+```ts
+name?: string;
+```
+
+Defined in: [testing/transcripts/format.ts:323](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L323)
+
+***
+
+### includeFailed? {#includefailed}
+
+```ts
+includeFailed?: boolean;
+```
+
+Defined in: [testing/transcripts/format.ts:325](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L325)
+
+Keep outbound messages whose status is `'failed'` (default `false`).
+
+***
+
+### isGroup? {#isgroup}
+
+```ts
+isGroup?: boolean | ((chatId) => boolean);
+```
+
+Defined in: [testing/transcripts/format.ts:332](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/format.ts#L332)
+
+Chat kind of the inbound turns. The message log has no chat kind, so pass it
+here (a flag for all chats, or a predicate per chat id) to replay group
+conversations as groups. [transcriptFromStore](/api/core/functions/transcriptFromStore) reads it from the stored
+chat (`getChat(chatId).kind === 'group'`) when this is omitted.

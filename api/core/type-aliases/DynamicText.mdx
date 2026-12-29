@@ -1,0 +1,30 @@
+---
+title: "DynamicText<S>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type DynamicText<S> = (ctx, c) => string | Promise<string>;
+```
+
+Defined in: [flows/FlowBuilder.ts:78](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L78)
+
+Text computed when the step runs, from the message and the flow controls,
+for example `(ctx, c) => 'Hi ' + c.state.name`.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-s"></a> `S` *extends* `object` | [`EmptyFlowState`](/api/core/type-aliases/EmptyFlowState) |
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ctx` | [`RuntimeMessage`](/api/core/interfaces/RuntimeMessage) |
+| `c` | [`FlowControls`](/api/core/type-aliases/FlowControls)\<`S`\> |
+
+## Returns
+
+`string` \| `Promise`\<`string`\>

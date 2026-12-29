@@ -1,0 +1,15 @@
+---
+title: "InboundContractInput"
+description: "Type alias exported by @botmesh/core/testing."
+---
+
+```ts
+type InboundContractInput = 
+  | InboundEvent
+  | InboundMessage
+  | InboundInteraction;
+```
+
+Defined in: [testing/inboundContract.ts:34](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/inboundContract.ts#L34)
+
+Anything a provider test may hold: the `InboundEvent` wrapper or a bare message/interaction.

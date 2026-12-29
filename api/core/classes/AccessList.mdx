@@ -1,0 +1,221 @@
+---
+title: "AccessList"
+description: "Class exported by @botmesh/core."
+---
+
+Defined in: [gates/accessList.ts:115](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L115)
+
+A set of opaque ids with change notifications. Used as `bot.blacklist`; the
+[Whitelist](/api/core/classes/Whitelist) subclass adds the enable/disable switch.
+
+## Extended by
+
+- [`Whitelist`](/api/core/classes/Whitelist)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new AccessList(name): AccessList;
+```
+
+Defined in: [gates/accessList.ts:119](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L119)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | [`AccessListName`](/api/core/type-aliases/AccessListName) |
+
+#### Returns
+
+`AccessList`
+
+## Properties
+
+### name {#name}
+
+```ts
+readonly name: AccessListName;
+```
+
+Defined in: [gates/accessList.ts:119](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L119)
+
+## Methods
+
+### add() {#add}
+
+```ts
+add(ids): this;
+```
+
+Defined in: [gates/accessList.ts:122](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L122)
+
+Add one id or many. Duplicates are ignored. Throws `TypeError` on an empty/non-string id.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ids` | `string` \| readonly `string`[] |
+
+#### Returns
+
+`this`
+
+***
+
+### remove() {#remove}
+
+```ts
+remove(ids): this;
+```
+
+Defined in: [gates/accessList.ts:134](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L134)
+
+Remove one id or many. Unknown ids are ignored. Throws `TypeError` on an empty/non-string id.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ids` | `string` \| readonly `string`[] |
+
+#### Returns
+
+`this`
+
+***
+
+### has() {#has}
+
+```ts
+has(id): boolean;
+```
+
+Defined in: [gates/accessList.ts:144](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L144)
+
+Is `id` on the list? Exact, case-sensitive match. Never throws.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+
+#### Returns
+
+`boolean`
+
+***
+
+### list() {#list}
+
+```ts
+list(): string[];
+```
+
+Defined in: [gates/accessList.ts:149](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L149)
+
+The ids on the list, in insertion order (a copy).
+
+#### Returns
+
+`string`[]
+
+***
+
+### clear() {#clear}
+
+```ts
+clear(): this;
+```
+
+Defined in: [gates/accessList.ts:159](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L159)
+
+Remove every id.
+
+#### Returns
+
+`this`
+
+***
+
+### load() {#load}
+
+```ts
+load(snapshot): this;
+```
+
+Defined in: [gates/accessList.ts:171](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L171)
+
+Replace the contents with a snapshot from [export](#export) (or a bare id array).
+Always notifies `onChange` listeners with action `'load'`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `snapshot` | \| readonly `string`[] \| [`AccessListSnapshot`](/api/core/interfaces/AccessListSnapshot) |
+
+#### Returns
+
+`this`
+
+***
+
+### export() {#export}
+
+```ts
+export(): AccessListSnapshot;
+```
+
+Defined in: [gates/accessList.ts:180](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L180)
+
+JSON-serializable snapshot for host-side persistence.
+
+#### Returns
+
+[`AccessListSnapshot`](/api/core/interfaces/AccessListSnapshot)
+
+***
+
+### onChange() {#onchange}
+
+```ts
+onChange(listener): () => void;
+```
+
+Defined in: [gates/accessList.ts:188](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L188)
+
+Subscribe to effective mutations (no-op calls do not notify). Returns an
+unsubscriber. A throwing listener never breaks the mutation that triggered it.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `listener` | (`change`) => `void` |
+
+#### Returns
+
+() => `void`
+
+## Accessors
+
+### size {#size}
+
+#### Get Signature
+
+```ts
+get size(): number;
+```
+
+Defined in: [gates/accessList.ts:154](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L154)
+
+Number of ids on the list.
+
+##### Returns
+
+`number`

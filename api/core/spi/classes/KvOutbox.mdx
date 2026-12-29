@@ -1,0 +1,410 @@
+---
+title: "KvOutbox"
+description: "Class exported by @botmesh/core/spi."
+---
+
+Defined in: [durability/journal.ts:242](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L242)
+
+[OutboxJournal](/api/core/spi/interfaces/OutboxJournal) over a [DurableKv](/api/core/interfaces/DurableKv).
+
+## Implements
+
+- [`OutboxJournal`](/api/core/spi/interfaces/OutboxJournal)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new KvOutbox(kv, table?): KvOutbox;
+```
+
+Defined in: [durability/journal.ts:244](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L244)
+
+#### Parameters
+
+| Parameter | Type | Default value | Description |
+| ------ | ------ | ------ | ------ |
+| `kv` | [`DurableKv`](/api/core/interfaces/DurableKv) | `undefined` | - |
+| `table?` | `string` | `'outbox'` | The KV table (`'outbox'`, or `'outbox:<scope>'` for a scoped view). |
+
+#### Returns
+
+`KvOutbox`
+
+## Methods
+
+### put() {#put}
+
+```ts
+put(
+   input, 
+   now, 
+   lease?
+): Promise<{
+  status: "created" | "exists";
+  record: OutboxRecord;
+}>;
+```
+
+Defined in: [durability/journal.ts:250](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L250)
+
+Insert-if-absent by `key`; on conflict the existing record is returned unchanged (`'exists'`).
+With `lease`, a new record is created already begun (`sending`, token 1, 1 attempt).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `input` | [`OutboxPut`](/api/core/spi/type-aliases/OutboxPut) |
+| `now` | `number` |
+| `lease?` | [`LeaseOptions`](/api/core/spi/interfaces/LeaseOptions) |
+
+#### Returns
+
+`Promise`\<\{
+  `status`: `"created"` \| `"exists"`;
+  `record`: [`OutboxRecord`](/api/core/spi/interfaces/OutboxRecord);
+\}\>
+
+#### Implementation of
+
+[`OutboxJournal`](/api/core/spi/interfaces/OutboxJournal).[`put`](/api/core/spi/interfaces/OutboxJournal#put)
+
+***
+
+### begin() {#begin}
+
+```ts
+begin(key, o): Promise<OutboxRecord | null>;
+```
+
+Defined in: [durability/journal.ts:272](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L272)
+
+`pending`/`failed` (due or not) → `sending` under a fresh token: the persisted
+"about to call the provider" marker. `null` when the record is missing or in another state.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `o` | [`LeaseOptions`](/api/core/spi/interfaces/LeaseOptions) |
+
+#### Returns
+
+`Promise`\<[`OutboxRecord`](/api/core/spi/interfaces/OutboxRecord) \| `null`\>
+
+#### Implementation of
+
+[`OutboxJournal`](/api/core/spi/interfaces/OutboxJournal).[`begin`](/api/core/spi/interfaces/OutboxJournal#begin)
+
+***
+
+### markSent() {#marksent}
+
+```ts
+markSent(
+   key, 
+   token, 
+   result, 
+   now
+): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:286](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L286)
+
+`sending` → `sent` with the provider ref.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `token` | `number` |
+| `result` | \{ `ref`: [`MessageRef`](/api/core/interfaces/MessageRef); \} |
+| `result.ref` | [`MessageRef`](/api/core/interfaces/MessageRef) |
+| `now` | `number` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Throws
+
+#### Implementation of
+
+[`OutboxJournal`](/api/core/spi/interfaces/OutboxJournal).[`markSent`](/api/core/spi/interfaces/OutboxJournal#marksent)
+
+***
+
+### extend() {#extend}
+
+```ts
+extend(
+   key, 
+   token, 
+   leaseUntil
+): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:290](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L290)
+
+Extend the lease of a `sending` record (heartbeat while the provider call runs).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `token` | `number` |
+| `leaseUntil` | `number` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Throws
+
+#### Implementation of
+
+[`OutboxJournal`](/api/core/spi/interfaces/OutboxJournal).[`extend`](/api/core/spi/interfaces/OutboxJournal#extend)
+
+***
+
+### markFailed() {#markfailed}
+
+```ts
+markFailed(
+   key, 
+   token, 
+   error, 
+   o
+): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:294](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L294)
+
+`sending` → `failed` (due at `retryAt`) or `dead`. With `refund`, the claim made no
+provider call (a split part deferred behind an earlier one): the attempt it counted is
+given back, so waiting never uses up the record's retries.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `token` | `number` |
+| `error` | [`OutboxError`](/api/core/spi/interfaces/OutboxError) |
+| `o` | \{ `now`: `number`; `retryAt?`: `number`; `dead?`: `boolean`; `refund?`: `boolean`; \} |
+| `o.now` | `number` |
+| `o.retryAt?` | `number` |
+| `o.dead?` | `boolean` |
+| `o.refund?` | `boolean` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Throws
+
+#### Implementation of
+
+[`OutboxJournal`](/api/core/spi/interfaces/OutboxJournal).[`markFailed`](/api/core/spi/interfaces/OutboxJournal#markfailed)
+
+***
+
+### claimDue() {#claimdue}
+
+```ts
+claimDue(o): Promise<ClaimedSend[]>;
+```
+
+Defined in: [durability/journal.ts:303](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L303)
+
+Lease due `pending`/`failed` records and `sending` records whose lease expired
+(returned with `ambiguous: true`), oldest `createdAt` first. Claimed records come back
+`sending` under a fresh token.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `o` | [`OutboxClaimOptions`](/api/core/spi/interfaces/OutboxClaimOptions) |
+
+#### Returns
+
+`Promise`\<[`ClaimedSend`](/api/core/spi/interfaces/ClaimedSend)[]\>
+
+#### Implementation of
+
+[`OutboxJournal`](/api/core/spi/interfaces/OutboxJournal).[`claimDue`](/api/core/spi/interfaces/OutboxJournal#claimdue)
+
+***
+
+### resolveAmbiguous() {#resolveambiguous}
+
+```ts
+resolveAmbiguous(
+   key, 
+   token, 
+   to, 
+   now
+): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:330](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L330)
+
+Settle an ambiguous claim: `'unknown'` (terminal) or `'pending'` (send again).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `token` | `number` |
+| `to` | `"unknown"` \| `"pending"` |
+| `now` | `number` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Throws
+
+#### Implementation of
+
+[`OutboxJournal`](/api/core/spi/interfaces/OutboxJournal).[`resolveAmbiguous`](/api/core/spi/interfaces/OutboxJournal#resolveambiguous)
+
+***
+
+### get() {#get}
+
+```ts
+get(key): Promise<OutboxRecord | undefined>;
+```
+
+Defined in: [durability/journal.ts:336](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L336)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<[`OutboxRecord`](/api/core/spi/interfaces/OutboxRecord) \| `undefined`\>
+
+#### Implementation of
+
+[`OutboxJournal`](/api/core/spi/interfaces/OutboxJournal).[`get`](/api/core/spi/interfaces/OutboxJournal#get)
+
+***
+
+### list() {#list}
+
+```ts
+list(filter?): Promise<OutboxRecord[]>;
+```
+
+Defined in: [durability/journal.ts:341](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L341)
+
+Records, optionally by state and chat, oldest `createdAt` first.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `filter?` | \{ `state?`: [`OutboxState`](/api/core/spi/type-aliases/OutboxState); `chatId?`: `string`; `limit?`: `number`; \} |
+| `filter.state?` | [`OutboxState`](/api/core/spi/type-aliases/OutboxState) |
+| `filter.chatId?` | `string` |
+| `filter.limit?` | `number` |
+
+#### Returns
+
+`Promise`\<[`OutboxRecord`](/api/core/spi/interfaces/OutboxRecord)[]\>
+
+#### Implementation of
+
+[`OutboxJournal`](/api/core/spi/interfaces/OutboxJournal).[`list`](/api/core/spi/interfaces/OutboxJournal#list)
+
+***
+
+### retry() {#retry}
+
+```ts
+retry(key, now): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:348](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L348)
+
+Operator retry: `failed`/`dead`/`unknown` → `pending`, due now.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `now` | `number` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`OutboxJournal`](/api/core/spi/interfaces/OutboxJournal).[`retry`](/api/core/spi/interfaces/OutboxJournal#retry)
+
+***
+
+### discard() {#discard}
+
+```ts
+discard(key): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:354](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L354)
+
+Operator discard: delete the record (a later send with the same key goes out again).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`OutboxJournal`](/api/core/spi/interfaces/OutboxJournal).[`discard`](/api/core/spi/interfaces/OutboxJournal#discard)
+
+***
+
+### purge() {#purge}
+
+```ts
+purge(o): Promise<number>;
+```
+
+Defined in: [durability/journal.ts:356](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L356)
+
+Delete terminal records completed before `before`. Returns the count.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `o` | \{ `before`: `number`; \} |
+| `o.before` | `number` |
+
+#### Returns
+
+`Promise`\<`number`\>
+
+#### Implementation of
+
+[`OutboxJournal`](/api/core/spi/interfaces/OutboxJournal).[`purge`](/api/core/spi/interfaces/OutboxJournal#purge)

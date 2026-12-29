@@ -1,0 +1,157 @@
+---
+title: "AskStepOptions<T>"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [flows/FlowBuilder.ts:111](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L111)
+
+Options of `.ask(text, key, opts)`: every wait option plus a zod-compatible `schema` and a `delay`.
+
+## Extends
+
+- [`WaitOptions`](/api/core/interfaces/WaitOptions)
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-t"></a> `T` | `string` |
+
+## Properties
+
+### timeout? {#timeout}
+
+```ts
+timeout?: string | number;
+```
+
+Defined in: [core/types.ts:507](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L507)
+
+#### Inherited from
+
+[`WaitOptions`](/api/core/interfaces/WaitOptions).[`timeout`](/api/core/interfaces/WaitOptions#timeout)
+
+***
+
+### validate? {#validate}
+
+```ts
+validate?: (body, ctx) => string | true | Promise<string | true>;
+```
+
+Defined in: [core/types.ts:508](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L508)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `body` | `string` |
+| `ctx` | [`RuntimeMessage`](/api/core/interfaces/RuntimeMessage) |
+
+#### Returns
+
+`string` \| `true` \| `Promise`\<`string` \| `true`\>
+
+#### Inherited from
+
+[`WaitOptions`](/api/core/interfaces/WaitOptions).[`validate`](/api/core/interfaces/WaitOptions#validate)
+
+***
+
+### maxAttempts? {#maxattempts}
+
+```ts
+maxAttempts?: number;
+```
+
+Defined in: [core/types.ts:514](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L514)
+
+Total answers the wait accepts, the first one included, before the conversation ends
+with the "too many attempts" message (`RetriesExceeded`). Invalid answers and
+`c.retry()` calls count. Default `3`; `Infinity` = unlimited.
+
+#### Inherited from
+
+[`WaitOptions`](/api/core/interfaces/WaitOptions).[`maxAttempts`](/api/core/interfaces/WaitOptions#maxattempts)
+
+***
+
+### retries? {#retries}
+
+```ts
+retries?: number;
+```
+
+Defined in: [core/types.ts:522](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L522)
+
+Retries AFTER the first answer: `retries: N` is `maxAttempts: N + 1`. Pass one of the two.
+
+Breaking in 2.0: during the alphas `retries: N` meant N total attempts; use
+`maxAttempts: N` to keep that behaviour. A wait that sets `retries` without
+`maxAttempts` logs one warning per bot (`logger.warn`) to flag the change.
+
+#### Inherited from
+
+[`WaitOptions`](/api/core/interfaces/WaitOptions).[`retries`](/api/core/interfaces/WaitOptions#retries)
+
+***
+
+### otherwise? {#otherwise}
+
+```ts
+otherwise?: string;
+```
+
+Defined in: [core/types.ts:523](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L523)
+
+#### Inherited from
+
+[`WaitOptions`](/api/core/interfaces/WaitOptions).[`otherwise`](/api/core/interfaces/WaitOptions#otherwise)
+
+***
+
+### filter? {#filter}
+
+```ts
+filter?: (ctx) => boolean;
+```
+
+Defined in: [core/types.ts:524](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L524)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ctx` | [`RuntimeMessage`](/api/core/interfaces/RuntimeMessage) |
+
+#### Returns
+
+`boolean`
+
+#### Inherited from
+
+[`WaitOptions`](/api/core/interfaces/WaitOptions).[`filter`](/api/core/interfaces/WaitOptions#filter)
+
+***
+
+### schema? {#schema}
+
+```ts
+schema?: SchemaLike<T>;
+```
+
+Defined in: [flows/FlowBuilder.ts:117](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L117)
+
+Validate (and transform) the answer with any `safeParse()` schema (zod-compatible). The parsed
+value is stored in `c.state[key]`; a rejected answer re-prompts with `otherwise`, else the
+schema's first issue message. Runs after `validate`.
+
+***
+
+### delay? {#delay}
+
+```ts
+delay?: FlowDelay;
+```
+
+Defined in: [flows/FlowBuilder.ts:118](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L118)

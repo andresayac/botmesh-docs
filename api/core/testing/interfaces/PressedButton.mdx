@@ -1,0 +1,54 @@
+---
+title: "PressedButton"
+description: "Interface exported by @botmesh/core/testing."
+---
+
+Defined in: [testing/testChat.ts:68](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/testChat.ts#L68)
+
+What [TestChat.pressButton](/api/core/testing/interfaces/TestChat#pressbutton) pressed.
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [testing/testChat.ts:70](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/testChat.ts#L70)
+
+Button / row id (what the bot receives as `ctx.body` and `ctx.interaction.data`).
+
+***
+
+### title {#title}
+
+```ts
+title: string;
+```
+
+Defined in: [testing/testChat.ts:71](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/testChat.ts#L71)
+
+***
+
+### index {#index}
+
+```ts
+index: number;
+```
+
+Defined in: [testing/testChat.ts:73](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/testChat.ts#L73)
+
+1-based position among the message's choices.
+
+***
+
+### kind {#kind}
+
+```ts
+kind: "list" | "button";
+```
+
+Defined in: [testing/testChat.ts:75](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/testChat.ts#L75)
+
+Interaction kind emitted: `'list'` for a list row, `'button'` otherwise.

@@ -1,0 +1,97 @@
+---
+title: "ChatInfo"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:82](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L82)
+
+The chat a message belongs to: its id, its kind and, when the transport knows it, its name.
+
+## Properties
+
+### id {#id}
+
+```ts
+id: string;
+```
+
+Defined in: [core/provider.ts:83](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L83)
+
+***
+
+### kind {#kind}
+
+```ts
+kind: ChatKind;
+```
+
+Defined in: [core/provider.ts:84](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L84)
+
+***
+
+### name? {#name}
+
+```ts
+name?: string;
+```
+
+Defined in: [core/provider.ts:85](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L85)
+
+***
+
+### isGroup {#isgroup}
+
+```ts
+isGroup: boolean;
+```
+
+Defined in: [core/provider.ts:87](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L87)
+
+Convenience mirror of `kind === 'group'`; provider sets it, core only reads.
+
+***
+
+### isBroadcast {#isbroadcast}
+
+```ts
+isBroadcast: boolean;
+```
+
+Defined in: [core/provider.ts:88](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L88)
+
+***
+
+### threadId? {#threadid}
+
+```ts
+threadId?: string;
+```
+
+Defined in: [core/provider.ts:95](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L95)
+
+Topic or thread the message was written in, when one chat holds several (Telegram
+topics). Opaque. Replies through `ctx` go to the same thread, and conversations and AI
+history are separate per thread. A transport whose threads are chats of their own
+(Discord) leaves it out.
+
+***
+
+### participants? {#participants}
+
+```ts
+participants?: string[];
+```
+
+Defined in: [core/provider.ts:96](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L96)
+
+***
+
+### platformData? {#platformdata}
+
+```ts
+platformData?: Record<string, unknown>;
+```
+
+Defined in: [core/provider.ts:98](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L98)
+
+Transport-native extras (WA group subject cache, Discord guildId, ...).

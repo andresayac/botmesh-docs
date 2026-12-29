@@ -1,0 +1,22 @@
+---
+title: "parseFormReply()"
+description: "Function exported by @botmesh/core/spi."
+---
+
+```ts
+function parseFormReply(body): FormReply | undefined;
+```
+
+Defined in: [forms/reply.ts:30](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/reply.ts#L30)
+
+Parse the `body` of a `'form'` inbound message; `undefined` when it is not a form reply.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `body` | `string` |
+
+## Returns
+
+[`FormReply`](/api/core/interfaces/FormReply) \| `undefined`

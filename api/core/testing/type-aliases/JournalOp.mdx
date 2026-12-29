@@ -1,0 +1,14 @@
+---
+title: "JournalOp"
+description: "Type alias exported by @botmesh/core/testing."
+---
+
+```ts
+type JournalOp = 
+  | `inbox.${"append" | "claim" | "claimOne" | "ack" | "fail" | "release" | "extend" | "replay" | "get" | "list" | "discard" | "purge"}`
+  | `outbox.${"put" | "begin" | "extend" | "markSent" | "markFailed" | "claimDue" | "resolveAmbiguous" | "get" | "list" | "retry" | "discard" | "purge"}`;
+```
+
+Defined in: [testing/crash.ts:34](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/crash.ts#L34)
+
+A journal operation, as `'inbox.append'`, `'outbox.markSent'`, …

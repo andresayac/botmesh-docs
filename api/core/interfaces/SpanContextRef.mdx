@@ -1,0 +1,63 @@
+---
+title: "SpanContextRef"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [telemetry/types.ts:46](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L46)
+
+Opaque identity of a span (adapters fill it; the core never parses it).
+
+## Properties
+
+### traceId {#traceid}
+
+```ts
+readonly traceId: string;
+```
+
+Defined in: [telemetry/types.ts:47](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L47)
+
+***
+
+### spanId {#spanid}
+
+```ts
+readonly spanId: string;
+```
+
+Defined in: [telemetry/types.ts:48](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L48)
+
+***
+
+### traceFlags? {#traceflags}
+
+```ts
+readonly traceFlags?: number;
+```
+
+Defined in: [telemetry/types.ts:49](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L49)
+
+***
+
+### traceState? {#tracestate}
+
+```ts
+readonly traceState?: string;
+```
+
+Defined in: [telemetry/types.ts:51](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L51)
+
+W3C `tracestate` (serialized), when the tracer reports one; carried across replicas with the ids.
+
+***
+
+### isRemote? {#isremote}
+
+```ts
+readonly isRemote?: boolean;
+```
+
+Defined in: [telemetry/types.ts:56](https://github.com/andresayac/botmesh/blob/main/packages/core/src/telemetry/types.ts#L56)
+
+`true` for a context that came from another process (a checkpoint resumed after a
+hand-over or a restart, see `FlowCheckpoint.trace`). Adapters map it to their own flag.

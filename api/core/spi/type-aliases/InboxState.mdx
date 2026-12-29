@@ -1,0 +1,14 @@
+---
+title: "InboxState"
+description: "Type alias exported by @botmesh/core/spi."
+---
+
+```ts
+type InboxState = "pending" | "processing" | "failed" | "done" | "dead";
+```
+
+Defined in: [durability/types.ts:42](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L42)
+
+Lifecycle of an inbound record:
+`pending` → (claim) `processing` → `done` (ack) | `failed` (retry later) | `dead` (gave up) |
+`pending` (release, not charged). An expired `processing` lease is claimable again.

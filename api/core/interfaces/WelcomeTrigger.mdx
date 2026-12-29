@@ -1,0 +1,30 @@
+---
+title: "WelcomeTrigger"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/triggers.ts:62](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/triggers.ts#L62)
+
+The first-contact trigger. Use the [WELCOME](/api/core/variables/WELCOME) constant.
+
+## Properties
+
+### kind {#kind}
+
+```ts
+readonly kind: "welcome";
+```
+
+Defined in: [core/triggers.ts:63](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/triggers.ts#L63)
+
+***
+
+### scope? {#scope}
+
+```ts
+readonly scope?: TriggerScope;
+```
+
+Defined in: [core/triggers.ts:65](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/triggers.ts#L65)
+
+Restrict to DMs or groups, like `TriggerObject.scope`. Default `'all'`.

@@ -1,0 +1,46 @@
+---
+title: "DescribeOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [flows/describe.ts:263](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L263)
+
+Options for [describeFlows](/api/core/functions/describeFlows) / `bot.describe()`.
+
+## Properties
+
+### format? {#format}
+
+```ts
+format?: "mermaid" | "json";
+```
+
+Defined in: [flows/describe.ts:265](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L265)
+
+`'mermaid'` (default) returns a Mermaid flowchart string; `'json'` returns a [FlowGraph](/api/core/interfaces/FlowGraph).
+
+***
+
+### direction? {#direction}
+
+```ts
+direction?: "TD" | "TB" | "BT" | "LR" | "RL";
+```
+
+Defined in: [flows/describe.ts:267](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L267)
+
+Mermaid layout direction (default `'TD'`, top-down).
+
+***
+
+### maxLabelLength? {#maxlabellength}
+
+```ts
+maxLabelLength?: number;
+```
+
+Defined in: [flows/describe.ts:273](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/describe.ts#L273)
+
+Max characters of each piece of user text (message, prompt, option, trigger)
+in Mermaid labels; longer text is cut with `…`. Default `60`; `Infinity` keeps
+everything. The JSON graph is never truncated.

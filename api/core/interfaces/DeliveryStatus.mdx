@@ -1,0 +1,85 @@
+---
+title: "DeliveryStatus"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:331](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L331)
+
+Neutral delivery/read receipt — replaces piggybacking on Baileys' ack shape.
+
+## Properties
+
+### ref {#ref}
+
+```ts
+ref: MessageRef;
+```
+
+Defined in: [core/provider.ts:332](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L332)
+
+***
+
+### status {#status}
+
+```ts
+status: "failed" | "sent" | "delivered" | "read";
+```
+
+Defined in: [core/provider.ts:333](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L333)
+
+***
+
+### recipient? {#recipient}
+
+```ts
+recipient?: string;
+```
+
+Defined in: [core/provider.ts:334](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L334)
+
+***
+
+### error? {#error}
+
+```ts
+error?: object;
+```
+
+Defined in: [core/provider.ts:335](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L335)
+
+#### code?
+
+```ts
+code?: string | number;
+```
+
+#### message?
+
+```ts
+message?: string;
+```
+
+***
+
+### timestamp {#timestamp}
+
+```ts
+timestamp: number;
+```
+
+Defined in: [core/provider.ts:337](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L337)
+
+When the transport recorded the status, in epoch milliseconds (receive time when it sends none).
+
+***
+
+### platformData? {#platformdata}
+
+```ts
+platformData?: Record<string, unknown>;
+```
+
+Defined in: [core/provider.ts:342](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L342)
+
+Transport-specific receipt data the core never interprets (e.g. the
+Cloud API `pricing` / `conversation` objects of a status webhook).

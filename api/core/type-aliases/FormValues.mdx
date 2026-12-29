@@ -1,0 +1,14 @@
+---
+title: "FormValues"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type FormValues = Record<string, FormValue>;
+```
+
+Defined in: [forms/types.ts:188](https://github.com/andresayac/botmesh/blob/main/packages/core/src/forms/types.ts#L188)
+
+Answers of a completed form, keyed by field name. Optional fields the user
+skipped are absent. Types: `text`/`email`/`date`/`select` → `string`,
+`number` → `number`, `multiselect` → `string[]`, `optin` → `boolean`.

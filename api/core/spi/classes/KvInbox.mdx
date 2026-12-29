@@ -1,0 +1,406 @@
+---
+title: "KvInbox"
+description: "Class exported by @botmesh/core/spi."
+---
+
+Defined in: [durability/journal.ts:96](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L96)
+
+[InboxJournal](/api/core/spi/interfaces/InboxJournal) over a [DurableKv](/api/core/interfaces/DurableKv).
+
+## Implements
+
+- [`InboxJournal`](/api/core/spi/interfaces/InboxJournal)
+
+## Constructors
+
+### Constructor {#constructor}
+
+```ts
+new KvInbox(kv, table?): KvInbox;
+```
+
+Defined in: [durability/journal.ts:98](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L98)
+
+#### Parameters
+
+| Parameter | Type | Default value | Description |
+| ------ | ------ | ------ | ------ |
+| `kv` | [`DurableKv`](/api/core/interfaces/DurableKv) | `undefined` | - |
+| `table?` | `string` | `'inbox'` | The KV table (`'inbox'`, or `'inbox:<scope>'` for a scoped view). |
+
+#### Returns
+
+`KvInbox`
+
+## Methods
+
+### append() {#append}
+
+```ts
+append(
+   input, 
+   now, 
+   lease?
+): Promise<{
+  status: "appended" | "duplicate";
+  record: InboxRecord;
+}>;
+```
+
+Defined in: [durability/journal.ts:104](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L104)
+
+Insert-if-absent by `id`. `'duplicate'` means the id is already known (any state);
+the existing record is returned unchanged. With `lease`, a new record is created
+already claimed (`processing`, token 1, 1 attempt), so no other claimer can take it
+between the append and the claim.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `input` | [`InboxAppend`](/api/core/spi/type-aliases/InboxAppend) |
+| `now` | `number` |
+| `lease?` | [`LeaseOptions`](/api/core/spi/interfaces/LeaseOptions) |
+
+#### Returns
+
+`Promise`\<\{
+  `status`: `"appended"` \| `"duplicate"`;
+  `record`: [`InboxRecord`](/api/core/spi/interfaces/InboxRecord);
+\}\>
+
+#### Implementation of
+
+[`InboxJournal`](/api/core/spi/interfaces/InboxJournal).[`append`](/api/core/spi/interfaces/InboxJournal#append)
+
+***
+
+### claim() {#claim}
+
+```ts
+claim(o): Promise<InboxRecord[]>;
+```
+
+Defined in: [durability/journal.ts:123](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L123)
+
+Lease due records: `pending`/`failed` whose `nextAttemptAt <= now`, plus `processing`
+records whose lease expired. Oldest `receivedAt` first. Each claimed record comes back
+`processing` with a fresh `fencingToken` and `attempts + 1`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `o` | [`ClaimOptions`](/api/core/spi/interfaces/ClaimOptions) |
+
+#### Returns
+
+`Promise`\<[`InboxRecord`](/api/core/spi/interfaces/InboxRecord)[]\>
+
+#### Implementation of
+
+[`InboxJournal`](/api/core/spi/interfaces/InboxJournal).[`claim`](/api/core/spi/interfaces/InboxJournal#claim)
+
+***
+
+### claimOne() {#claimone}
+
+```ts
+claimOne(id, o): Promise<InboxRecord | null>;
+```
+
+Defined in: [durability/journal.ts:146](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L146)
+
+Lease one specific record when it is claimable (as [claim](/api/core/spi/interfaces/InboxJournal#claim)); `null` when it is not.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+| `o` | [`LeaseOptions`](/api/core/spi/interfaces/LeaseOptions) |
+
+#### Returns
+
+`Promise`\<[`InboxRecord`](/api/core/spi/interfaces/InboxRecord) \| `null`\>
+
+#### Implementation of
+
+[`InboxJournal`](/api/core/spi/interfaces/InboxJournal).[`claimOne`](/api/core/spi/interfaces/InboxJournal#claimone)
+
+***
+
+### ack() {#ack}
+
+```ts
+ack(
+   id, 
+   token, 
+   now
+): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:162](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L162)
+
+`processing` → `done`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+| `token` | `number` |
+| `now` | `number` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Throws
+
+when `token` is not the current claim.
+
+#### Implementation of
+
+[`InboxJournal`](/api/core/spi/interfaces/InboxJournal).[`ack`](/api/core/spi/interfaces/InboxJournal#ack)
+
+***
+
+### fail() {#fail}
+
+```ts
+fail(
+   id, 
+   token, 
+   error, 
+   o
+): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:166](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L166)
+
+`processing` → `failed` (due at `retryAt`, default now) or `dead` (`dead: true`).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+| `token` | `number` |
+| `error` | `string` |
+| `o` | \{ `now`: `number`; `retryAt?`: `number`; `dead?`: `boolean`; \} |
+| `o.now` | `number` |
+| `o.retryAt?` | `number` |
+| `o.dead?` | `boolean` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Throws
+
+#### Implementation of
+
+[`InboxJournal`](/api/core/spi/interfaces/InboxJournal).[`fail`](/api/core/spi/interfaces/InboxJournal#fail)
+
+***
+
+### release() {#release}
+
+```ts
+release(
+   id, 
+   token, 
+   now
+): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:172](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L172)
+
+`processing` → `pending`, due now; the claim's attempt is not charged.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+| `token` | `number` |
+| `now` | `number` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Throws
+
+#### Implementation of
+
+[`InboxJournal`](/api/core/spi/interfaces/InboxJournal).[`release`](/api/core/spi/interfaces/InboxJournal#release)
+
+***
+
+### extend() {#extend}
+
+```ts
+extend(
+   id, 
+   token, 
+   leaseUntil
+): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:176](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L176)
+
+Extend the current lease (heartbeat).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+| `token` | `number` |
+| `leaseUntil` | `number` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Throws
+
+#### Implementation of
+
+[`InboxJournal`](/api/core/spi/interfaces/InboxJournal).[`extend`](/api/core/spi/interfaces/InboxJournal#extend)
+
+***
+
+### replay() {#replay}
+
+```ts
+replay(id, now): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:180](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L180)
+
+Operator replay: any record → `pending`, due now, attempts reset. No-op for an unknown id.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+| `now` | `number` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`InboxJournal`](/api/core/spi/interfaces/InboxJournal).[`replay`](/api/core/spi/interfaces/InboxJournal#replay)
+
+***
+
+### get() {#get}
+
+```ts
+get(id): Promise<InboxRecord | undefined>;
+```
+
+Defined in: [durability/journal.ts:186](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L186)
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+
+#### Returns
+
+`Promise`\<[`InboxRecord`](/api/core/spi/interfaces/InboxRecord) \| `undefined`\>
+
+#### Implementation of
+
+[`InboxJournal`](/api/core/spi/interfaces/InboxJournal).[`get`](/api/core/spi/interfaces/InboxJournal#get)
+
+***
+
+### list() {#list}
+
+```ts
+list(filter?): Promise<InboxRecord[]>;
+```
+
+Defined in: [durability/journal.ts:191](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L191)
+
+Records, optionally by state, oldest `receivedAt` first.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `filter?` | \{ `state?`: [`InboxState`](/api/core/spi/type-aliases/InboxState); `limit?`: `number`; \} |
+| `filter.state?` | [`InboxState`](/api/core/spi/type-aliases/InboxState) |
+| `filter.limit?` | `number` |
+
+#### Returns
+
+`Promise`\<[`InboxRecord`](/api/core/spi/interfaces/InboxRecord)[]\>
+
+#### Implementation of
+
+[`InboxJournal`](/api/core/spi/interfaces/InboxJournal).[`list`](/api/core/spi/interfaces/InboxJournal#list)
+
+***
+
+### discard() {#discard}
+
+```ts
+discard(id): Promise<void>;
+```
+
+Defined in: [durability/journal.ts:197](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L197)
+
+Remove a record whatever its state (data-subject erasure). Optional: without it,
+`bot.deleteSubject()` reports the journal under `failures`.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `id` | `string` |
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Implementation of
+
+[`InboxJournal`](/api/core/spi/interfaces/InboxJournal).[`discard`](/api/core/spi/interfaces/InboxJournal#discard)
+
+***
+
+### purge() {#purge}
+
+```ts
+purge(o): Promise<number>;
+```
+
+Defined in: [durability/journal.ts:199](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L199)
+
+Delete `done` records completed before `doneBefore` (and `dead` ones when `includeDead`). Returns the count.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `o` | \{ `doneBefore`: `number`; `includeDead?`: `boolean`; \} |
+| `o.doneBefore` | `number` |
+| `o.includeDead?` | `boolean` |
+
+#### Returns
+
+`Promise`\<`number`\>
+
+#### Implementation of
+
+[`InboxJournal`](/api/core/spi/interfaces/InboxJournal).[`purge`](/api/core/spi/interfaces/InboxJournal#purge)

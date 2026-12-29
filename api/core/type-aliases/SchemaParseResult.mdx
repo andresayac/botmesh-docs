@@ -1,0 +1,30 @@
+---
+title: "SchemaParseResult<T>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type SchemaParseResult<T> = 
+  | {
+  success: true;
+  data: T;
+}
+  | {
+  success: false;
+  error?:   | {
+     issues?: ReadonlyArray<SchemaIssueLike>;
+     message?: string;
+   }
+     | unknown;
+};
+```
+
+Defined in: [flows/schema.ts:30](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/schema.ts#L30)
+
+Result of [SchemaLike.safeParse](/api/core/interfaces/SchemaLike#safeparse): zod's `SafeParseReturnType` shape.
+
+## Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-t"></a> `T` |

@@ -1,0 +1,30 @@
+---
+title: "recordTranscript()"
+description: "Function exported by @botmesh/core."
+---
+
+```ts
+function recordTranscript<P>(provider, options?): TranscriptRecorder<P>;
+```
+
+Defined in: [testing/transcripts/record.ts:234](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/transcripts/record.ts#L234)
+
+Wrap `provider` in a [RecordingProvider](/api/core/classes/RecordingProvider). Give `recorder.provider` to the
+bot; read the conversation back with `recorder.transcript()`.
+
+## Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-p"></a> `P` *extends* [`IProvider`](/api/core/interfaces/IProvider)\<`unknown`\> |
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `provider` | `P` |
+| `options?` | [`RecordTranscriptOptions`](/api/core/interfaces/RecordTranscriptOptions) |
+
+## Returns
+
+[`TranscriptRecorder`](/api/core/interfaces/TranscriptRecorder)\<`P`\>

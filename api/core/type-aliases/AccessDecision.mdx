@@ -1,0 +1,12 @@
+---
+title: "AccessDecision"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type AccessDecision = "allowed" | "blacklisted" | "not-whitelisted";
+```
+
+Defined in: [gates/accessList.ts:96](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L96)
+
+Outcome of `checkAccess`. Anything other than `'allowed'` means the message is dropped.

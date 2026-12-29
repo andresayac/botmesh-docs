@@ -1,0 +1,149 @@
+---
+title: "createTestBot()"
+description: "Function exported by @botmesh/core/testing."
+---
+
+## Call Signature
+
+```ts
+function createTestBot(config?, options?): Promise<TestBot>;
+```
+
+Defined in: [testing/createTestBot.ts:90](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/createTestBot.ts#L90)
+
+Starts a [Bot](/api/core/classes/Bot) on a [MockProvider](/api/core/testing/classes/MockProvider): no network and no phone. Resolves to
+the bot, the provider and chat helpers that send inbound messages and check the replies.
+`options.chaos` wraps the provider in a [ChaosProvider](/api/core/testing/classes/ChaosProvider).
+
+### Parameters {#parameters}
+
+| Parameter | Type |
+| ------ | ------ |
+| `config?` | `Omit`\<[`BotConfig`](/api/core/interfaces/BotConfig), `"provider"`\> |
+| `options?` | [`CreateTestBotOptions`](/api/core/testing/interfaces/CreateTestBotOptions) & `object` |
+
+### Returns {#returns}
+
+`Promise`\<[`TestBot`](/api/core/testing/interfaces/TestBot)\>
+
+### Example {#example}
+
+```ts
+import { createTestBot } from '@botmesh/core/testing'
+
+const { bot, chat } = await createTestBot()
+bot.when('hi', (ctx) => ctx.reply('Hello!'))
+
+await chat.send('hi')
+await chat.expectReply('Hello!')
+await bot.stop()
+```
+
+## Call Signature
+
+```ts
+function createTestBot(config, options): Promise<TestBot & object>;
+```
+
+Defined in: [testing/createTestBot.ts:91](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/createTestBot.ts#L91)
+
+Starts a [Bot](/api/core/classes/Bot) on a [MockProvider](/api/core/testing/classes/MockProvider): no network and no phone. Resolves to
+the bot, the provider and chat helpers that send inbound messages and check the replies.
+`options.chaos` wraps the provider in a [ChaosProvider](/api/core/testing/classes/ChaosProvider).
+
+### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `config` | \| `Omit`\<[`BotConfig`](/api/core/interfaces/BotConfig), `"provider"`\> \| `undefined` |
+| `options` | [`CreateTestBotOptions`](/api/core/testing/interfaces/CreateTestBotOptions) & `object` |
+
+### Returns
+
+`Promise`\<[`TestBot`](/api/core/testing/interfaces/TestBot) & `object`\>
+
+### Example
+
+```ts
+import { createTestBot } from '@botmesh/core/testing'
+
+const { bot, chat } = await createTestBot()
+bot.when('hi', (ctx) => ctx.reply('Hello!'))
+
+await chat.send('hi')
+await chat.expectReply('Hello!')
+await bot.stop()
+```
+
+## Call Signature
+
+```ts
+function createTestBot(factory, options?): Promise<TestBot>;
+```
+
+Defined in: [testing/createTestBot.ts:111](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/createTestBot.ts#L111)
+
+Test the bot a defineBot factory builds: the factory is called with the
+[MockProvider](/api/core/testing/classes/MockProvider) (or its chaos wrapper) and the bot it returns is started.
+
+### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `factory` | [`BotFactory`](/api/core/type-aliases/BotFactory) |
+| `options?` | [`CreateTestBotOptions`](/api/core/testing/interfaces/CreateTestBotOptions) & `object` |
+
+### Returns
+
+`Promise`\<[`TestBot`](/api/core/testing/interfaces/TestBot)\>
+
+### Example
+
+```ts
+import createBot from '../src/bot.js'
+
+const { bot, chat } = await createTestBot(createBot)
+await chat.send('hola')
+await chat.expectReply(/Hola/)
+await bot.stop()
+```
+
+### Throws {#throws}
+
+when the factory does not return a Bot built around the provider it was given.
+
+## Call Signature
+
+```ts
+function createTestBot(factory, options): Promise<TestBot & object>;
+```
+
+Defined in: [testing/createTestBot.ts:112](https://github.com/andresayac/botmesh/blob/main/packages/core/src/testing/createTestBot.ts#L112)
+
+Starts a [Bot](/api/core/classes/Bot) on a [MockProvider](/api/core/testing/classes/MockProvider): no network and no phone. Resolves to
+the bot, the provider and chat helpers that send inbound messages and check the replies.
+`options.chaos` wraps the provider in a [ChaosProvider](/api/core/testing/classes/ChaosProvider).
+
+### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `factory` | [`BotFactory`](/api/core/type-aliases/BotFactory) |
+| `options` | [`CreateTestBotOptions`](/api/core/testing/interfaces/CreateTestBotOptions) & `object` |
+
+### Returns
+
+`Promise`\<[`TestBot`](/api/core/testing/interfaces/TestBot) & `object`\>
+
+### Example
+
+```ts
+import { createTestBot } from '@botmesh/core/testing'
+
+const { bot, chat } = await createTestBot()
+bot.when('hi', (ctx) => ctx.reply('Hello!'))
+
+await chat.send('hi')
+await chat.expectReply('Hello!')
+await bot.stop()
+```

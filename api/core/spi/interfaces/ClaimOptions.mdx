@@ -1,0 +1,112 @@
+---
+title: "ClaimOptions"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [durability/types.ts:103](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L103)
+
+Options of [InboxJournal.claim](/api/core/spi/interfaces/InboxJournal#claim) / [OutboxJournal.claimDue](/api/core/spi/interfaces/OutboxJournal#claimdue).
+
+## Extends
+
+- [`LeaseOptions`](/api/core/spi/interfaces/LeaseOptions)
+
+## Extended by
+
+- [`OutboxClaimOptions`](/api/core/spi/interfaces/OutboxClaimOptions)
+
+## Properties
+
+### owner {#owner}
+
+```ts
+owner: string;
+```
+
+Defined in: [durability/types.ts:91](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L91)
+
+Who takes the lease.
+
+#### Inherited from
+
+[`LeaseOptions`](/api/core/spi/interfaces/LeaseOptions).[`owner`](/api/core/spi/interfaces/LeaseOptions#owner)
+
+***
+
+### leaseMs {#leasems}
+
+```ts
+leaseMs: number;
+```
+
+Defined in: [durability/types.ts:93](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L93)
+
+Lease duration in ms.
+
+#### Inherited from
+
+[`LeaseOptions`](/api/core/spi/interfaces/LeaseOptions).[`leaseMs`](/api/core/spi/interfaces/LeaseOptions#leasems)
+
+***
+
+### now {#now}
+
+```ts
+now: number;
+```
+
+Defined in: [durability/types.ts:95](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L95)
+
+Current time (epoch ms).
+
+#### Inherited from
+
+[`LeaseOptions`](/api/core/spi/interfaces/LeaseOptions).[`now`](/api/core/spi/interfaces/LeaseOptions#now)
+
+***
+
+### limit {#limit}
+
+```ts
+limit: number;
+```
+
+Defined in: [durability/types.ts:105](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L105)
+
+Max records to claim.
+
+***
+
+### reclaimOwn? {#reclaimown}
+
+```ts
+reclaimOwn?: boolean;
+```
+
+Defined in: [durability/types.ts:111](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L111)
+
+Also take records leased by `owner` itself whose lease has not expired yet: a
+restarted process with a stable `instanceId` reclaims what its previous
+incarnation left in flight, without waiting for the lease to expire.
+
+***
+
+### partitions? {#partitions}
+
+```ts
+partitions?: (key) => boolean;
+```
+
+Defined in: [durability/types.ts:113](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L113)
+
+Only claim records whose partition (inbox) or chat (outbox) passes this filter (multi-replica ownership).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+#### Returns
+
+`boolean`

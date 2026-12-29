@@ -1,0 +1,20 @@
+---
+title: "DEFAULT_BACKOFF"
+description: "Variable exported by @botmesh/core/spi."
+---
+
+```ts
+const DEFAULT_BACKOFF: object;
+```
+
+Defined in: [durability/backoff.ts:14](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/backoff.ts#L14)
+
+Default retry policy: 1s, 2s, 4s… capped at 60s, ±20% jitter.
+
+## Type Declaration
+
+| Name | Type | Default value | Defined in |
+| ------ | ------ | ------ | ------ |
+| <a id="property-basems"></a> `baseMs` | `1000` | `1_000` | [durability/backoff.ts:14](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/backoff.ts#L14) |
+| <a id="property-capms"></a> `capMs` | `60000` | `60_000` | [durability/backoff.ts:14](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/backoff.ts#L14) |
+| <a id="property-jitter"></a> `jitter` | `0.2` | `0.2` | [durability/backoff.ts:14](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/backoff.ts#L14) |

@@ -1,0 +1,45 @@
+---
+title: "SplitTextOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [streaming/split.ts:18](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/split.ts#L18)
+
+Limits and markup of [splitMessage](/api/core/functions/splitMessage) / `findSplitPoint`.
+
+## Properties
+
+### maxLength? {#maxlength}
+
+```ts
+maxLength?: number;
+```
+
+Defined in: [streaming/split.ts:20](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/split.ts#L20)
+
+Max UTF-16 code units per part (`capabilities.maxTextLength`).
+
+***
+
+### maxBytes? {#maxbytes}
+
+```ts
+maxBytes?: number;
+```
+
+Defined in: [streaming/split.ts:22](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/split.ts#L22)
+
+Max UTF-8 bytes per part (`capabilities.maxTextBytes`, e.g. Instagram).
+
+***
+
+### format? {#format}
+
+```ts
+format?: TextFormat;
+```
+
+Defined in: [streaming/split.ts:27](https://github.com/andresayac/botmesh/blob/main/packages/core/src/streaming/split.ts#L27)
+
+Markup to keep intact (`ctx.textFormat`). Unset = Markdown-like (`*`, `_`, `~`,
+backticks, links); `'plain'` = no markup.

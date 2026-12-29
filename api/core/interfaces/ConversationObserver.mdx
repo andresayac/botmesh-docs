@@ -1,0 +1,47 @@
+---
+title: "ConversationObserver"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [conversations/ConversationRuntime.ts:285](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L285)
+
+Lifecycle observer of ONE live conversation (see `ConversationRuntime.observe`).
+Used by `c.idle()` watchdogs; callbacks must be cheap and must not throw.
+
+## Methods
+
+### inbound()? {#inbound}
+
+```ts
+inbound?(ctx): void;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:287](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L287)
+
+Any inbound message routed to the conversation's key — even one its pending wait filters out.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `ctx` | [`RuntimeMessage`](/api/core/interfaces/RuntimeMessage) |
+
+#### Returns
+
+`void`
+
+***
+
+### end()? {#end}
+
+```ts
+end?(): void;
+```
+
+Defined in: [conversations/ConversationRuntime.ts:289](https://github.com/andresayac/botmesh/blob/main/packages/core/src/conversations/ConversationRuntime.ts#L289)
+
+The conversation ended or was aborted/replaced. Fires at most once.
+
+#### Returns
+
+`void`

@@ -1,0 +1,32 @@
+---
+title: "KvDurabilityOptions"
+description: "Interface exported by @botmesh/core/spi."
+---
+
+Defined in: [durability/journal.ts:374](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L374)
+
+Options of [KvDurability](/api/core/spi/classes/KvDurability).
+
+## Properties
+
+### exclusive? {#exclusive}
+
+```ts
+exclusive?: boolean;
+```
+
+Defined in: [durability/journal.ts:376](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L376)
+
+Only one process uses this storage at a time (see `DurabilityBackend.exclusive`).
+
+***
+
+### scope? {#scope}
+
+```ts
+scope?: string;
+```
+
+Defined in: [durability/journal.ts:378](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/journal.ts#L378)
+
+Store the journals in the tables of this scope (see `DurabilityBackend.scope`).

@@ -1,0 +1,28 @@
+---
+title: "applyScheduleComplete()"
+description: "Function exported by @botmesh/core/spi."
+---
+
+```ts
+function applyScheduleComplete(
+   row, 
+   patch, 
+   now
+): ScheduleRecord;
+```
+
+Defined in: [scheduler/ScheduleStore.ts:251](https://github.com/andresayac/botmesh/blob/main/packages/core/src/scheduler/ScheduleStore.ts#L251)
+
+The record after a successful `complete` (lease cleared), shared by the JS-side backends.
+
+## Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `row` | [`ScheduleRecord`](/api/core/spi/interfaces/ScheduleRecord) |
+| `patch` | [`CompletePatch`](/api/core/spi/interfaces/CompletePatch) |
+| `now` | `number` |
+
+## Returns
+
+[`ScheduleRecord`](/api/core/spi/interfaces/ScheduleRecord)

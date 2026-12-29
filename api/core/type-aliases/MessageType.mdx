@@ -1,0 +1,27 @@
+---
+title: "MessageType"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type MessageType = 
+  | "text"
+  | "image"
+  | "video"
+  | "audio"
+  | "voice"
+  | "document"
+  | "sticker"
+  | "location"
+  | "contact"
+  | "poll"
+  | "buttons"
+  | "list"
+  | "unknown"
+  | "form"
+  | "call";
+```
+
+Defined in: [core/provider.ts:131](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L131)
+
+Normalized type of an inbound message (`ctx.type`).

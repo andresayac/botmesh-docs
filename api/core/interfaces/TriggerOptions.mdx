@@ -1,0 +1,95 @@
+---
+title: "TriggerOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [ops/trigger.ts:18](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/trigger.ts#L18)
+
+Options of `bot.trigger(name, options)`: the target chat and user, the initial
+`c.state` and what to do when that user already has a conversation.
+
+## Properties
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [ops/trigger.ts:20](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/trigger.ts#L20)
+
+Chat to run the conversation in (an opaque transport id, used as-is).
+
+***
+
+### userId? {#userid}
+
+```ts
+userId?: string;
+```
+
+Defined in: [ops/trigger.ts:22](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/trigger.ts#L22)
+
+Subject of the conversation (default: `chatId`). Required to target one participant of a group.
+
+***
+
+### isGroup? {#isgroup}
+
+```ts
+isGroup?: boolean;
+```
+
+Defined in: [ops/trigger.ts:24](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/trigger.ts#L24)
+
+Is `chatId` a group? (default `false`). With `conversationScope: 'participant'` it keys the conversation per `userId`.
+
+***
+
+### threadId? {#threadid}
+
+```ts
+threadId?: string;
+```
+
+Defined in: [ops/trigger.ts:26](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/trigger.ts#L26)
+
+Topic or thread of the chat to run it in (see `ChatInfo.threadId`).
+
+***
+
+### data? {#data}
+
+```ts
+data?: Record<string, unknown>;
+```
+
+Defined in: [ops/trigger.ts:28](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/trigger.ts#L28)
+
+Seeds `c.state` (shallow copy) — e.g. `{ cita: 'mañana 3pm' }` → `c.state.cita`.
+
+***
+
+### ifActive? {#ifactive}
+
+```ts
+ifActive?: "skip" | "replace";
+```
+
+Defined in: [ops/trigger.ts:34](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/trigger.ts#L34)
+
+What to do when the subject already has a live conversation or a dormant
+(persisted) checkpoint: `'skip'` (default) leaves it alone and resolves
+`{ started: false, reason: 'busy' }`; `'replace'` cancels it and starts this one.
+
+***
+
+### body? {#body}
+
+```ts
+body?: string;
+```
+
+Defined in: [ops/trigger.ts:36](https://github.com/andresayac/botmesh/blob/main/packages/core/src/ops/trigger.ts#L36)
+
+`ctx.body` of the synthetic triggering message (default `''`).

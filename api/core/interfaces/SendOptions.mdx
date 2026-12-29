@@ -1,0 +1,82 @@
+---
+title: "SendOptions"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:525](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L525)
+
+Options common to any send.
+
+## Properties
+
+### idempotencyKey? {#idempotencykey}
+
+```ts
+idempotencyKey?: string;
+```
+
+Defined in: [core/provider.ts:533](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L533)
+
+Durability (`BotConfig.durability`): idempotency key of this send in the outbox. A key
+that was already sent is answered from the outbox without sending again. Optional —
+sends made while handling an inbound message get a deterministic key automatically.
+With durability on, core strips it before calling the provider; with it off, it is
+passed through and providers ignore it.
+
+***
+
+### quoted? {#quoted}
+
+```ts
+quoted?: MessageRef;
+```
+
+Defined in: [core/provider.ts:534](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L534)
+
+***
+
+### mentions? {#mentions}
+
+```ts
+mentions?: string[];
+```
+
+Defined in: [core/provider.ts:535](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L535)
+
+***
+
+### threadId? {#threadid}
+
+```ts
+threadId?: string;
+```
+
+Defined in: [core/provider.ts:537](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L537)
+
+Topic or thread of the chat to send to (see [ChatInfo.threadId](/api/core/interfaces/ChatInfo#threadid)); `ctx` sends fill it in.
+
+***
+
+### interactionId? {#interactionid}
+
+```ts
+interactionId?: string;
+```
+
+Defined in: [core/provider.ts:543](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L543)
+
+Reply INTO a time-boxed interaction (Discord interaction token, Telegram
+callback). Providers that lack the concept ignore it. After a deferred ack of a command
+or modal, `ctx` sets it on its first message, which replaces the "thinking" placeholder.
+
+***
+
+### platformData? {#platformdata}
+
+```ts
+platformData?: Record<string, unknown>;
+```
+
+Defined in: [core/provider.ts:545](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L545)
+
+Transport-native passthrough (WA ephemeralExpiration, Discord flags, ...).

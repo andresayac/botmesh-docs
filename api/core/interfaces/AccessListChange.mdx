@@ -1,0 +1,41 @@
+---
+title: "AccessListChange"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [gates/accessList.ts:57](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L57)
+
+Change notification delivered to [AccessList.onChange](/api/core/classes/AccessList#onchange) listeners.
+
+`ids` holds the ids that were actually added (`add`), actually removed (`remove`,
+`clear`), or the full new contents (`load`). It is empty for `enable`/`disable`.
+
+## Properties
+
+### list {#list}
+
+```ts
+list: AccessListName;
+```
+
+Defined in: [gates/accessList.ts:58](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L58)
+
+***
+
+### action {#action}
+
+```ts
+action: AccessListAction;
+```
+
+Defined in: [gates/accessList.ts:59](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L59)
+
+***
+
+### ids {#ids}
+
+```ts
+ids: string[];
+```
+
+Defined in: [gates/accessList.ts:60](https://github.com/andresayac/botmesh/blob/main/packages/core/src/gates/accessList.ts#L60)

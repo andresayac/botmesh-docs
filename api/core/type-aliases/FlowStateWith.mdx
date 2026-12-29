@@ -1,0 +1,22 @@
+---
+title: "FlowStateWith<S, K, V>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type FlowStateWith<S, K, V> = string extends K ? S : { [P in keyof S | K]: P extends K ? V : P extends keyof S ? S[P] : never };
+```
+
+Defined in: [flows/FlowBuilder.ts:54](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/FlowBuilder.ts#L54)
+
+`S` with key `K` set to `V` (replacing any previous type of `K`). A non-literal key
+(`K = string`) cannot be tracked, so `S` is returned unchanged — the value stays reachable
+as `unknown` through the open index signature of [FlowControls](/api/core/type-aliases/FlowControls).
+
+## Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-s"></a> `S` |
+| <a id="type-parameter-k"></a> `K` *extends* `string` |
+| <a id="type-parameter-v"></a> `V` |

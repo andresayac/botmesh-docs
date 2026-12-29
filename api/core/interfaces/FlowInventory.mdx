@@ -1,0 +1,57 @@
+---
+title: "FlowInventory"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [flows/inventory.ts:38](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/inventory.ts#L38)
+
+Snapshot of a bot's flow registrations. Obtain one with `bot.flowInventory()`,
+or build it yourself to lint flows without a Bot.
+
+## Properties
+
+### registrations {#registrations}
+
+```ts
+readonly registrations: readonly ConversationRegistration[];
+```
+
+Defined in: [flows/inventory.ts:40](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/inventory.ts#L40)
+
+Every conversation registration, oldest first (re-registering a name appends; the last one is live).
+
+***
+
+### routes {#routes}
+
+```ts
+readonly routes: readonly FlowRoute[];
+```
+
+Defined in: [flows/inventory.ts:42](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/inventory.ts#L42)
+
+Every live trigger route (unsubscribed routes are gone), in registration order.
+
+***
+
+### defaultTimeoutMs? {#defaulttimeoutms}
+
+```ts
+readonly defaultTimeoutMs?: number;
+```
+
+Defined in: [flows/inventory.ts:44](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/inventory.ts#L44)
+
+Bot-wide wait timeout in ms (`conversation.timeout`), when configured.
+
+***
+
+### durableStore? {#durablestore}
+
+```ts
+readonly durableStore?: boolean;
+```
+
+Defined in: [flows/inventory.ts:46](https://github.com/andresayac/botmesh/blob/main/packages/core/src/flows/inventory.ts#L46)
+
+Whether the bot's store survives a restart. `undefined` = unknown (persistence checks are skipped).

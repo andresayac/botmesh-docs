@@ -1,0 +1,14 @@
+---
+title: "SyncInstallError"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type SyncInstallError = "Plugin.install() must be synchronous and return nothing: bot.plug() does not await it. Do async setup lazily on first use (LazyProvider in @botmesh/ai).";
+```
+
+Defined in: [core/types.ts:283](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L283)
+
+Carried in the return type of [PluginSpec.install](/api/core/interfaces/PluginSpec#install) so an `async install()` fails to
+compile with this text in the error (`Promise<void>` is not assignable to it). Never a
+value: a sync `install` returns nothing.

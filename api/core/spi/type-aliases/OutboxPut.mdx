@@ -1,0 +1,21 @@
+---
+title: "OutboxPut"
+description: "Type alias exported by @botmesh/core/spi."
+---
+
+```ts
+type OutboxPut = Pick<OutboxRecord, "key" | "chatId" | "content" | "createdAt"> & object;
+```
+
+Defined in: [durability/types.ts:253](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L253)
+
+Fields the caller provides to [OutboxJournal.put](/api/core/spi/interfaces/OutboxJournal#put).
+
+## Type Declaration
+
+| Name | Type | Defined in |
+| ------ | ------ | ------ |
+| `causationId?` | `string` | [durability/types.ts:254](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L254) |
+| `options?` | [`JsonValue`](/api/core/type-aliases/JsonValue) | [durability/types.ts:255](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L255) |
+| `fingerprint?` | `string` | [durability/types.ts:256](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L256) |
+| `previousPart?` | `string` | [durability/types.ts:257](https://github.com/andresayac/botmesh/blob/main/packages/core/src/durability/types.ts#L257) |

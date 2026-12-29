@@ -1,0 +1,20 @@
+---
+title: "Plugin<TConfig>"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type Plugin<TConfig> = 
+  | PluginSpec<TConfig>
+  | ((config?) => PluginSpec<TConfig>);
+```
+
+Defined in: [core/types.ts:291](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L291)
+
+A plugin is just a PluginSpec or a factory returning one.
+
+## Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-tconfig"></a> `TConfig` | `Record`\<`string`, `unknown`\> |

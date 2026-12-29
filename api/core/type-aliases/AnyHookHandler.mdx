@@ -1,0 +1,16 @@
+---
+title: "AnyHookHandler"
+description: "Type alias exported by @botmesh/core."
+---
+
+```ts
+type AnyHookHandler = 
+  | HookHandler<never>
+| HookErrorHandler<never>;
+```
+
+Defined in: [core/types.ts:203](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/types.ts#L203)
+
+Registry-side handler type: every [HookHandler](/api/core/type-aliases/HookHandler) and [HookErrorHandler](/api/core/type-aliases/HookErrorHandler) is
+assignable to it (the parameter is `never`), so it can hold handlers of any event. It is
+not callable without a cast; the hook pipeline does that internally.

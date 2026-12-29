@@ -1,0 +1,419 @@
+---
+title: "BotEvents"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/Bot.ts:119](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L119)
+
+Events the bot emits, by name, with their payload type. Listen with
+`bot.on(name, listener)`, e.g. `bot.on('ready', () => …)` or `bot.on('error', (err) => …)`.
+
+## Properties
+
+### ready {#ready}
+
+```ts
+ready: void;
+```
+
+Defined in: [core/Bot.ts:121](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L121)
+
+Emitted once the provider's connection state reaches `'ready'`.
+
+***
+
+### qr {#qr}
+
+```ts
+qr: string;
+```
+
+Defined in: [core/Bot.ts:123](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L123)
+
+Emitted with the provider's auth artifact (QR string / pairing code / OAuth URL).
+
+***
+
+### connection {#connection}
+
+```ts
+connection: ConnectionUpdate;
+```
+
+Defined in: [core/Bot.ts:125](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L125)
+
+Emitted on every provider connection-state transition.
+
+***
+
+### message {#message}
+
+```ts
+message: MessageContext;
+```
+
+Defined in: [core/Bot.ts:127](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L127)
+
+Emitted after every dispatched inbound message finishes its pipeline.
+
+***
+
+### error {#error}
+
+```ts
+error: object;
+```
+
+Defined in: [core/Bot.ts:129](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L129)
+
+Emitted for any internal/handler error.
+
+#### error
+
+```ts
+error: unknown;
+```
+
+#### ctx?
+
+```ts
+ctx?: MessageContext<DefaultTools, unknown>;
+```
+
+***
+
+### started {#started}
+
+```ts
+started: void;
+```
+
+Defined in: [core/Bot.ts:131](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L131)
+
+Emitted once `start()` finishes.
+
+***
+
+### stopping {#stopping}
+
+```ts
+stopping: BotStoppingEvent;
+```
+
+Defined in: [core/Bot.ts:138](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L138)
+
+Emitted once per `stop()` of a running bot, right after inbound is closed and BEFORE the
+drain and the transport stop. Cancel long work here (model calls, downloads): at once, or,
+when `drain` is true, once `signal` aborts, so the replies being prepared still go out.
+A throwing listener is reported on `'error'`.
+
+***
+
+### stopped {#stopped}
+
+```ts
+stopped: void;
+```
+
+Defined in: [core/Bot.ts:140](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L140)
+
+Emitted once `stop()` finishes.
+
+***
+
+### command:unknown
+
+```ts
+"command:unknown": object;
+```
+
+Defined in: [core/Bot.ts:142](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L142)
+
+Emitted by the Dispatcher for an unrecognized `/xyz` command.
+
+#### ctx
+
+```ts
+ctx: MessageContext;
+```
+
+#### command
+
+```ts
+command: string;
+```
+
+***
+
+### reaction {#reaction}
+
+```ts
+reaction: InboundReaction;
+```
+
+Defined in: [core/Bot.ts:144](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L144)
+
+Forwarded provider event: someone reacted to a message.
+
+***
+
+### poll {#poll}
+
+```ts
+poll: PollVote;
+```
+
+Defined in: [core/Bot.ts:146](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L146)
+
+Forwarded provider event: a poll's aggregated votes changed.
+
+***
+
+### call {#call}
+
+```ts
+call: CallEvent;
+```
+
+Defined in: [core/Bot.ts:148](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L148)
+
+Forwarded provider event: a call notification.
+
+***
+
+### group {#group}
+
+```ts
+group: GroupEvent;
+```
+
+Defined in: [core/Bot.ts:150](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L150)
+
+Forwarded provider event: group participants changed.
+
+***
+
+### presence {#presence}
+
+```ts
+presence: PresenceEvent;
+```
+
+Defined in: [core/Bot.ts:152](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L152)
+
+Forwarded provider event: a contact's presence changed.
+
+***
+
+### status {#status}
+
+```ts
+status: DeliveryStatus;
+```
+
+Defined in: [core/Bot.ts:154](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L154)
+
+Forwarded provider event: outbound delivery/read receipt.
+
+***
+
+### message-deleted {#message-deleted}
+
+```ts
+"message-deleted": MessageDeletion;
+```
+
+Defined in: [core/Bot.ts:156](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L156)
+
+Forwarded provider event: a message was deleted for everyone (see `BotConfig.deletedMessages`).
+
+***
+
+### handoff {#handoff}
+
+```ts
+handoff: HandoffState;
+```
+
+Defined in: [core/Bot.ts:158](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L158)
+
+A chat was handed off to a human (`bot.handoff()` / `ctx.handoff()`).
+
+***
+
+### resume {#resume}
+
+```ts
+resume: ResumeEvent;
+```
+
+Defined in: [core/Bot.ts:160](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L160)
+
+A handed-off chat was given back to the bot (`bot.resume()`).
+
+***
+
+### conversation:started
+
+```ts
+"conversation:started": ConversationStartedEvent;
+```
+
+Defined in: [core/Bot.ts:162](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L162)
+
+A conversation/flow was entered (trigger match, `bot.trigger()`, dormant resume, `c.goto()`).
+
+***
+
+### conversation:ended
+
+```ts
+"conversation:ended": ConversationEndedEvent;
+```
+
+Defined in: [core/Bot.ts:164](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L164)
+
+A conversation/flow ended — completed, cancelled, timed out, out of retries or errored.
+
+***
+
+### coordination:leader
+
+```ts
+"coordination:leader": object;
+```
+
+Defined in: [core/Bot.ts:166](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L166)
+
+Multi-replica (`coordination`): this replica was elected for a singleton (`provider:<id>`) and starts it.
+
+#### name
+
+```ts
+name: string;
+```
+
+#### fence
+
+```ts
+fence: number;
+```
+
+***
+
+### coordination:follower
+
+```ts
+"coordination:follower": object;
+```
+
+Defined in: [core/Bot.ts:168](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L168)
+
+Multi-replica: this replica lost (or gave up) a singleton leadership and stands by.
+
+#### name
+
+```ts
+name: string;
+```
+
+#### reason?
+
+```ts
+reason?: LeaseLossReason;
+```
+
+***
+
+### coordination:lease-lost
+
+```ts
+"coordination:lease-lost": LeaseInfo & object;
+```
+
+Defined in: [core/Bot.ts:170](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L170)
+
+Multi-replica: a chat turn or leadership was lost before its release (pause, partition, backend down).
+
+#### Type Declaration
+
+##### reason
+
+```ts
+reason: LeaseLossReason;
+```
+
+***
+
+### coordination:handover
+
+```ts
+"coordination:handover": ConversationHandoverEvent;
+```
+
+Defined in: [core/Bot.ts:175](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L175)
+
+Multi-replica (`coordination.handover`): a conversation another replica ran was taken
+over on this one — resumed, or handled by the hand-over fallback (see `outcome`).
+
+***
+
+### durability:dead
+
+```ts
+"durability:dead": object;
+```
+
+Defined in: [core/Bot.ts:180](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L180)
+
+Durability (`BotConfig.durability`): an inbound event or a send was dead-lettered after its
+retries (`id` is the inbox record id or the outbox key). Replay/retry it through `bot.durability`.
+
+#### kind
+
+```ts
+kind: "inbound" | "outbound";
+```
+
+#### id
+
+```ts
+id: string;
+```
+
+#### chatId?
+
+```ts
+chatId?: string;
+```
+
+#### error
+
+```ts
+error: unknown;
+```
+
+***
+
+### durability:ambiguous
+
+```ts
+"durability:ambiguous": object;
+```
+
+Defined in: [core/Bot.ts:185](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/Bot.ts#L185)
+
+Durability: a send's outcome is unknown after a crash (the provider was called, the result
+was never recorded). Handled per `durability.outbox.onAmbiguous`.
+
+#### key
+
+```ts
+key: string;
+```
+
+#### chatId
+
+```ts
+chatId: string;
+```

@@ -1,0 +1,31 @@
+---
+title: "PresenceEvent"
+description: "Interface exported by @botmesh/core."
+---
+
+Defined in: [core/provider.ts:458](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L458)
+
+Presence updates of a chat's participants, as emitted on `bot.on('presence', …)`.
+
+## Properties
+
+### chatId {#chatid}
+
+```ts
+chatId: string;
+```
+
+Defined in: [core/provider.ts:459](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L459)
+
+***
+
+### presences {#presences}
+
+```ts
+presences: Record<UserId, {
+  lastKnownPresence?: string;
+  lastSeen?: number;
+}>;
+```
+
+Defined in: [core/provider.ts:460](https://github.com/andresayac/botmesh/blob/main/packages/core/src/core/provider.ts#L460)
